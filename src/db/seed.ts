@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { db, pool } from "./index";
+import { getDb, getPool } from "./index";
 import {
   leaders,
   trackRecordItems,
@@ -10,6 +10,7 @@ import {
 } from "./schema";
 
 async function main() {
+  const db = getDb();
   console.log("Clearing existing data…");
   await db.delete(publicSubmissions);
   await db.delete(rumoursClaims);
@@ -1257,7 +1258,7 @@ async function main() {
     db.select().from(publicSubmissions).then((r) => r.length),
   ]);
   console.log(`Seed complete → leaders:${lc} track_record:${tc} cases:${cc} activity:${ac} rumours:${rc} submissions:${ps}`);
-  await pool.end();
+  await getPool().end();
 }
 
 main().catch((err) => {

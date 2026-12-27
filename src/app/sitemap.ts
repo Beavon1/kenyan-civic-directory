@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { leaders } from "@/db/schema";
 import { SITE_URL } from "@/lib/site";
 
@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let profileRoutes: MetadataRoute.Sitemap = [];
   try {
-    const rows = await db
+    const rows = await getDb()
       .select({ slug: leaders.slug, lastVerifiedDate: leaders.lastVerifiedDate })
       .from(leaders);
     profileRoutes = rows.map((r) => ({
