@@ -1,0 +1,54 @@
+{
+  "name": "Know Your Leader — Kenya 2027 · Independent Civic Accountability Directory",
+  "short_name": "Know Your Leader",
+  "description": "Independent, source-linked record of Kenya's 2027 General Election aspirants — careers, achievements, controversies, court cases and verified pledges. Not affiliated with IEBC, the Government of Kenya, any political party, or any candidate.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["news", "politics", "utilities", "education"],
+  "theme_color": "#0f3d2e",
+  "background_color": "#f7f6f3",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Daily Feed",
+      "short_name": "Feed",
+      "description": "Chronological verified activity of 2027 aspirants",
+      "url": "/daily-feed"
+    },
+    {
+      "name": "Compare Leaders",
+      "short_name": "Compare",
+      "description": "Side-by-side aspirant comparison",
+      "url": "/compare"
+    },
+    {
+      "name": "Submit a Tip",
+      "short_name": "Submit",
+      "description": "Send a source-backed correction or update",
+      "url": "/submit-tip"
+    }
+  ]
+}

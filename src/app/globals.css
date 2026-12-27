@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --kyk-green: #0f3d2e;
+  --kyk-green-deep: #155136;
+  --kyk-cream: #f5f1e6;
+  --kyk-paper: #f7f6f3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--kyk-paper);
+  color: #1c1917;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display,
+h1.font-serif,
+h2.font-serif,
+h3.font-serif {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+::selection {
+  background: #e9c767;
+  color: #0f3d2e;
+}
+
+:focus-visible {
+  outline: 3px solid #e9c767;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── News ticker marquee ─────────────────────────────────────────── */
+@keyframes kyk-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: kyk-marquee 55s linear infinite;
+}
+.animate-marquee:hover,
+.animate-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    overflow-x: auto;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── Thin scrollbars for tab content ─────────────────────────────── */
+.nice-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.nice-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+/* ── Card hover sheen (subtle, civic) ────────────────────────────── */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Quarantine hazard stripes for rumours tab ───────────────────── */
+.hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #b45309 0 12px,
+    #fbbf24 12px 24px
+  );
+}

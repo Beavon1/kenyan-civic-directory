@@ -1,0 +1,34 @@
+[
+  {
+    "full_name": "Faith Jerono Chebet",
+    "seat_level": "MP",
+    "current_role_status": "First-Time Aspirant",
+    "current_position_title": "None (Private Citizen)",
+    "current_county": "Uasin Gishu",
+    "current_constituency": "Kapseret",
+    "current_ward": "",
+    "vying_seat_level": "MP",
+    "vying_county": "Uasin Gishu",
+    "vying_constituency": "Kapseret",
+    "vying_ward": "",
+    "party_or_movement": "Independent",
+    "bid_status": "Exploring",
+    "bio_summary": "First-time candidate for the Kapseret parliamentary seat in 2027."
+  },
+  {
+    "full_name": "Hon. Daniel Mwangi Kariuki",
+    "seat_level": "MCA",
+    "current_role_status": "Incumbent",
+    "current_position_title": "MCA, Lang'ata / Mugumo-ini Ward",
+    "current_county": "Nairobi",
+    "current_constituency": "Lang'ata",
+    "current_ward": "Mugumo-ini",
+    "vying_seat_level": "MP",
+    "vying_county": "Nairobi",
+    "vying_constituency": "Lang'ata",
+    "vying_ward": "",
+    "party_or_movement": "Independent",
+    "bid_status": "Declared",
+    "bio_summary": "Sitting MCA for Mugumo-ini Ward seeking the Lang'ata parliamentary seat in 2027."
+  }
+]
