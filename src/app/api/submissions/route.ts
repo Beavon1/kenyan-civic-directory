@@ -1,4 +1,4 @@
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { leaders, publicSubmissions } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
@@ -45,12 +45,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const [leader] = await db.select({ id: leaders.id }).from(leaders).where(eq(leaders.id, leaderId)).limit(1);
+  const [leader] = await getDb().select({ id: leaders.id }).from(leaders).where(eq(leaders.id, leaderId)).limit(1);
   if (!leader) {
     return NextResponse.json({ ok: false, error: "Unknown leader." }, { status: 400 });
   }
 
-  const [inserted] = await db
+  const [inserted] = await getDb()
     .insert(publicSubmissions)
     .values({
       leaderId,

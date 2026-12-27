@@ -1,4 +1,4 @@
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { publicSubmissions } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
@@ -21,7 +21,7 @@ export async function PATCH(request: Request) {
   if (action !== "approve" && action !== "reject") {
     return NextResponse.json({ ok: false, error: "Action must be approve or reject." }, { status: 400 });
   }
-  await db
+  await getDb()
     .update(publicSubmissions)
     .set({ reviewed: true, reviewDecision: action })
     .where(eq(publicSubmissions.id, id));

@@ -1,4 +1,4 @@
-import { db } from "@/db";
+import { getDb } from "@/db";
 import {
   leaders,
   trackRecordItems,
@@ -40,11 +40,11 @@ export function tierFor(
 export async function getLeaderDirectory(): Promise<LeaderCardData[]> {
   const [allLeaders, allTrack, allCases, allRumours, allActivity] =
     await Promise.all([
-      db.select().from(leaders),
-      db.select().from(trackRecordItems),
-      db.select().from(courtCases),
-      db.select().from(rumoursClaims),
-      db.select().from(dailyActivity).orderBy(desc(dailyActivity.activityDate)),
+      getDb().select().from(leaders),
+      getDb().select().from(trackRecordItems),
+      getDb().select().from(courtCases),
+      getDb().select().from(rumoursClaims),
+      getDb().select().from(dailyActivity).orderBy(desc(dailyActivity.activityDate)),
     ]);
 
   return allLeaders
@@ -81,27 +81,27 @@ export interface LeaderDetail {
 }
 
 export async function getLeaderDetail(slug: string): Promise<LeaderDetail | null> {
-  const rows = await db.select().from(leaders).where(eq(leaders.slug, slug)).limit(1);
+  const rows = await getDb().select().from(leaders).where(eq(leaders.slug, slug)).limit(1);
   const leader = rows[0];
   if (!leader) return null;
 
   const [track, cases, activities, rumours] = await Promise.all([
-    db
+    getDb()
       .select()
       .from(trackRecordItems)
       .where(eq(trackRecordItems.leaderId, leader.id))
       .orderBy(desc(trackRecordItems.itemDate)),
-    db
+    getDb()
       .select()
       .from(courtCases)
       .where(eq(courtCases.leaderId, leader.id))
       .orderBy(desc(courtCases.lastUpdated)),
-    db
+    getDb()
       .select()
       .from(dailyActivity)
       .where(eq(dailyActivity.leaderId, leader.id))
       .orderBy(desc(dailyActivity.activityDate)),
-    db
+    getDb()
       .select()
       .from(rumoursClaims)
       .where(eq(rumoursClaims.leaderId, leader.id))
@@ -117,7 +117,7 @@ export interface ActivityWithLeader {
 }
 
 export async function getRecentActivity(limit = 30): Promise<ActivityWithLeader[]> {
-  const rows = await db
+  const rows = await getDb()
     .select({ activity: dailyActivity, leader: leaders })
     .from(dailyActivity)
     .innerJoin(leaders, eq(dailyActivity.leaderId, leaders.id))
@@ -135,7 +135,7 @@ export async function getRecentActivity(limit = 30): Promise<ActivityWithLeader[
 }
 
 export async function getAllActivity(): Promise<ActivityWithLeader[]> {
-  const rows = await db
+  const rows = await getDb()
     .select({ activity: dailyActivity, leader: leaders })
     .from(dailyActivity)
     .innerJoin(leaders, eq(dailyActivity.leaderId, leaders.id))
@@ -152,13 +152,13 @@ export async function getAllActivity(): Promise<ActivityWithLeader[]> {
 }
 
 export async function getLeaderOptions() {
-  return db
+  return getDb()
     .select({ id: leaders.id, slug: leaders.slug, fullName: leaders.fullName })
     .from(leaders);
 }
 
 export async function getFilterOptions() {
-  const rows = await db
+  const rows = await getDb()
     .select({ party: leaders.partyOrMovement })
     .from(leaders);
   const uniq = (xs: (string | null)[]) =>
@@ -231,11 +231,11 @@ export function applyDirectoryFilters(
 
 export async function getDirectoryStats() {
   const [l, t, c, a, r] = await Promise.all([
-    db.select().from(leaders),
-    db.select().from(trackRecordItems),
-    db.select().from(courtCases),
-    db.select().from(dailyActivity),
-    db.select().from(rumoursClaims),
+    getDb().select().from(leaders),
+    getDb().select().from(trackRecordItems),
+    getDb().select().from(courtCases),
+    getDb().select().from(dailyActivity),
+    getDb().select().from(rumoursClaims),
   ]);
   const sourceCount =
     t.length + c.length + a.length + r.length;
@@ -251,7 +251,7 @@ export async function getDirectoryStats() {
 
 /* ── Admin ───────────────────────────────────────────────────────────── */
 export async function getPendingSubmissions() {
-  return db
+  return getDb()
     .select({ submission: publicSubmissions, leader: leaders })
     .from(publicSubmissions)
     .innerJoin(leaders, eq(publicSubmissions.leaderId, leaders.id))
@@ -261,9 +261,9 @@ export async function getPendingSubmissions() {
 
 export async function getAdminOverview() {
   const [subs, pending, acts] = await Promise.all([
-    db.select().from(publicSubmissions),
-    db.select().from(publicSubmissions).where(eq(publicSubmissions.reviewed, false)),
-    db.select().from(dailyActivity),
+    getDb().select().from(publicSubmissions),
+    getDb().select().from(publicSubmissions).where(eq(publicSubmissions.reviewed, false)),
+    getDb().select().from(dailyActivity),
   ]);
   return {
     totalSubmissions: subs.length,
@@ -273,7 +273,7 @@ export async function getAdminOverview() {
 }
 
 export async function getAllCases() {
-  return db
+  return getDb()
     .select({ courtCase: courtCases, leader: leaders })
     .from(courtCases)
     .innerJoin(leaders, eq(courtCases.leaderId, leaders.id))
@@ -282,18 +282,18 @@ export async function getAllCases() {
 
 export async function getLeadersForCompare(slugs: string[]) {
   if (slugs.length === 0) return [];
-  const rows = await db.select().from(leaders).where(inArray(leaders.slug, slugs));
+  const rows = await getDb().select().from(leaders).where(inArray(leaders.slug, slugs));
   const order = new Map(slugs.map((s, i) => [s, i]));
   rows.sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99));
 
   const [allTrack, allCases, allActivity] = await Promise.all([
-    db.select().from(trackRecordItems).where(
+    getDb().select().from(trackRecordItems).where(
       inArray(trackRecordItems.leaderId, rows.map((r) => r.id))
     ),
-    db.select().from(courtCases).where(
+    getDb().select().from(courtCases).where(
       inArray(courtCases.leaderId, rows.map((r) => r.id))
     ),
-    db.select().from(dailyActivity)
+    getDb().select().from(dailyActivity)
       .where(inArray(dailyActivity.leaderId, rows.map((r) => r.id)))
       .orderBy(desc(dailyActivity.activityDate)),
   ]);

@@ -1,4 +1,4 @@
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { courtCases } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
@@ -29,7 +29,7 @@ export async function PATCH(request: Request) {
   if (typeof status !== "string" || !CASE_STATUSES.has(status)) {
     return NextResponse.json({ ok: false, error: "Invalid case status." }, { status: 400 });
   }
-  await db
+  await getDb()
     .update(courtCases)
     .set({ status, lastUpdated: new Date().toISOString().slice(0, 10) })
     .where(eq(courtCases.id, id));
