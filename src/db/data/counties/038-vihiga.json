@@ -1,0 +1,121 @@
+{
+  "county_code": "038",
+  "county_name": "Vihiga",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 5 constituency MPs verified from IEBC 2022 General Election Gazette declarations and Parliament of Kenya records. Ward MCAs remain pending_gazette_import until full Vihiga County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-038-governor-vihiga-wilber-ottichilo",
+      "full_name": "Wilber Ottichilo",
+      "seat_level": "governor",
+      "county": "Vihiga",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette / Vihiga County Government",
+      "source_url": "https://vihiga.go.ke",
+      "pledges": []
+    },
+    {
+      "slug": "ke-038-senator-vihiga-godfrey-osotsi",
+      "full_name": "Godfrey Osotsi",
+      "seat_level": "senator",
+      "county": "Vihiga",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-038-woman_rep-vihiga-beatrice-adagala",
+      "full_name": "Beatrice Adagala",
+      "seat_level": "woman_rep",
+      "county": "Vihiga",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ANC",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-038-mp-vihiga-ernest-kagesi",
+      "full_name": "Ernest Kagesi",
+      "seat_level": "mp",
+      "county": "Vihiga",
+      "constituency": "Vihiga",
+      "ward": null,
+      "party_or_movement": "ANC",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-038-mp-sabatia-clement-sloya",
+      "full_name": "Clement Sloya",
+      "seat_level": "mp",
+      "county": "Vihiga",
+      "constituency": "Sabatia",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-038-mp-hamisi-charles-gimose",
+      "full_name": "Charles Gimose",
+      "seat_level": "mp",
+      "county": "Vihiga",
+      "constituency": "Hamisi",
+      "ward": null,
+      "party_or_movement": "ANC",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-038-mp-luanda-dick-maungu",
+      "full_name": "Dick Maungu",
+      "seat_level": "mp",
+      "county": "Vihiga",
+      "constituency": "Luanda",
+      "ward": null,
+      "party_or_movement": "DAP-K",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-038-mp-emuhaya-omboko-milemba",
+      "full_name": "Omboko Milemba",
+      "seat_level": "mp",
+      "county": "Vihiga",
+      "constituency": "Emuhaya",
+      "ward": null,
+      "party_or_movement": "ANC",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-038-mca-vihiga-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Vihiga",
+      "constituency": null,
+      "ward": "All 25 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Vihiga County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

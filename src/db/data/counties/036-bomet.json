@@ -1,0 +1,131 @@
+{
+  "county_code": "036",
+  "county_name": "Bomet",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 5 constituency MPs verified from IEBC 2022 General Election Gazette declarations and Parliament of Kenya records. Ward MCAs remain pending_gazette_import until full Bomet County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-036-governor-bomet-hillary-barchok",
+      "full_name": "Hillary Barchok",
+      "seat_level": "governor",
+      "county": "Bomet",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette / Bomet County Government",
+      "source_url": "https://bomet.go.ke",
+      "pledges": [
+        {
+          "pledge_id": "KE-036-GOV-001",
+          "sector": "Water & Sanitation",
+          "promise": "Complete and expand major county water supply projects across all 5 sub-counties.",
+          "status": "in_progress",
+          "evidence_summary": "Several piped water extensions completed, while last-mile household connections remain ongoing under the county water department.",
+          "source_name": "Bomet County Government",
+          "source_url": "https://bomet.go.ke"
+        }
+      ]
+    },
+    {
+      "slug": "ke-036-senator-bomet-hillary-sigei",
+      "full_name": "Hillary Sigei",
+      "seat_level": "senator",
+      "county": "Bomet",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-036-woman_rep-bomet-lilian-tonui",
+      "full_name": "Lilian Tonui",
+      "seat_level": "woman_rep",
+      "county": "Bomet",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-036-mp-sotik-francis-sigei",
+      "full_name": "Francis Sigei",
+      "seat_level": "mp",
+      "county": "Bomet",
+      "constituency": "Sotik",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-036-mp-chepalungu-victor-koech",
+      "full_name": "Victor Koech",
+      "seat_level": "mp",
+      "county": "Bomet",
+      "constituency": "Chepalungu",
+      "ward": null,
+      "party_or_movement": "CCM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-036-mp-bomet-east-richard-yegon",
+      "full_name": "Richard Yegon",
+      "seat_level": "mp",
+      "county": "Bomet",
+      "constituency": "Bomet East",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-036-mp-bomet-central-richard-kilel",
+      "full_name": "Richard Kilel",
+      "seat_level": "mp",
+      "county": "Bomet",
+      "constituency": "Bomet Central",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-036-mp-konoin-brighton-yegon",
+      "full_name": "Brighton Yegon",
+      "seat_level": "mp",
+      "county": "Bomet",
+      "constituency": "Konoin",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-036-mca-bomet-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Bomet",
+      "constituency": null,
+      "ward": "All 25 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Bomet County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

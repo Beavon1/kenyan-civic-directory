@@ -1,0 +1,199 @@
+{
+  "county_code": "000",
+  "county_name": "National",
+  "term": "2022-2027",
+  "coverage_status": "verified",
+  "last_verified_date": "2026-12-28",
+  "source_note": "National Executive officeholders verified from official State House, Parliament of Kenya, and Kenya Gazette records. 2027 presidential aspirants compiled from public declarations and mainstream Kenyan news reporting (pre-IEBC nomination).",
+  "leaders": [
+    {
+      "slug": "ke-000-pres-william-ruto",
+      "full_name": "William Samoei Ruto",
+      "seat_level": "president",
+      "county": "National",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA / Kenya Kwanza",
+      "term_status": "incumbent",
+      "office_start_year": "2022",
+      "source_name": "State House Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.president.go.ke",
+      "bio_summary": "William Samoei Ruto is the fifth President of the Republic of Kenya (sworn in September 2022) and leader of the United Democratic Alliance (UDA) / Kenya Kwanza coalition, campaigning on the Bottom-Up Economic Transformation Agenda (BETA).",
+      "pledges": [
+        {
+          "pledge_id": "KE-000-BETA-001",
+          "sector": "Housing",
+          "promise": "Construct 200,000 affordable housing units per year under the Affordable Housing Programme.",
+          "status": "in_progress",
+          "evidence_summary": "Affordable Housing Act 2024 enacted and levy operationalized; tens of thousands of units under construction nationwide, though annual completions remain below the 200,000/year target.",
+          "source_name": "State Department for Housing and Urban Development",
+          "source_url": "https://www.housingandurban.go.ke"
+        },
+        {
+          "pledge_id": "KE-000-BETA-002",
+          "sector": "Healthcare",
+          "promise": "Deliver Universal Health Coverage by replacing NHIF with the Social Health Authority (SHA).",
+          "status": "in_progress",
+          "evidence_summary": "Social Health Insurance Act enacted and SHA rolled out in October 2024, replacing NHIF. Implementation faces registration gaps and transition disputes with private and faith-based facilities.",
+          "source_name": "Social Health Authority / Ministry of Health Kenya",
+          "source_url": "https://www.health.go.ke"
+        },
+        {
+          "pledge_id": "KE-000-BETA-003",
+          "sector": "MSME / Finance",
+          "promise": "Launch a KES 50 billion Hustler Fund to provide affordable credit to micro and small enterprises.",
+          "status": "completed",
+          "evidence_summary": "Financial Inclusion Fund (Hustler Fund) launched in November 2022 with digital loan disbursements to millions of Kenyans; default rates and long-term sustainability remain under audit scrutiny.",
+          "source_name": "National Treasury & Economic Planning",
+          "source_url": "https://www.treasury.go.ke"
+        },
+        {
+          "pledge_id": "KE-000-BETA-004",
+          "sector": "Agriculture",
+          "promise": "Lower the cost of living and boost food security through subsidized fertilizer and farmer registration.",
+          "status": "in_progress",
+          "evidence_summary": "Government fertilizer subsidy programme reduced bag prices to KES 2,500 and expanded e-voucher registration; maize output improved in 2023–2024, though distribution bottlenecks and counterfeit input reports drew parliamentary scrutiny.",
+          "source_name": "Ministry of Agriculture and Livestock Development",
+          "source_url": "https://kilimo.go.ke"
+        },
+        {
+          "pledge_id": "KE-000-BETA-005",
+          "sector": "Digital Economy",
+          "promise": "Roll out 100,000 km of fibre-optic cable, 25,000 public Wi-Fi hotspots, and 1,450 digital village hubs.",
+          "status": "in_progress",
+          "evidence_summary": "Public Wi-Fi hotspots and Jitume digital hubs have expanded across TVETs and markets, while national fibre expansion remains underway and well below the full 100,000 km target.",
+          "source_name": "Ministry of Information, Communications and the Digital Economy",
+          "source_url": "https://ict.go.ke"
+        }
+      ]
+    },
+    {
+      "slug": "ke-000-dp-kithure-kindiki",
+      "full_name": "Kithure Kindiki",
+      "seat_level": "president",
+      "county": "National",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA / Kenya Kwanza",
+      "term_status": "incumbent",
+      "office_start_year": "2024",
+      "source_name": "Office of the Deputy President / Kenya Gazette",
+      "source_url": "https://www.deputypresident.go.ke",
+      "bio_summary": "Kithure Kindiki is the Deputy President of the Republic of Kenya (sworn in November 2024 following Rigathi Gachagua's impeachment), previously serving as Cabinet Secretary for Interior and National Administration (2022–2024) and Senator for Tharaka-Nithi (2013–2022).",
+      "pledges": []
+    },
+    {
+      "slug": "ke-000-pcs-musalia-mudavadi",
+      "full_name": "Musalia Mudavadi",
+      "seat_level": "president",
+      "county": "National",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ANC / UDA / Kenya Kwanza",
+      "term_status": "incumbent",
+      "office_start_year": "2022",
+      "source_name": "Office of the Prime Cabinet Secretary",
+      "source_url": "https://www.opcs.go.ke",
+      "bio_summary": "Wycliffe Musalia Mudavadi is the Prime Cabinet Secretary and Cabinet Secretary for Foreign and Diaspora Affairs of the Republic of Kenya, coordinating government ministries and foreign policy.",
+      "pledges": []
+    }
+  ],
+  "aspirants_2027": [
+    {
+      "slug": "ke-000-asp-david-maraga",
+      "full_name": "David Kenani Maraga",
+      "seat_level": "president",
+      "county": "National",
+      "candidacy_status": "declared_aspirant",
+      "party_or_movement": "UGM (United Green Movement)",
+      "key_platform_points": [
+        "Constitutionalism, rule of law, and judicial independence",
+        "Anti-corruption enforcement and public debt accountability",
+        "Environmental sustainability and equitable devolution"
+      ],
+      "source_name": "Nation Africa / Citizen Digital",
+      "source_url": "https://nation.africa/kenya/news/politics",
+      "bio_summary": "Former Chief Justice of Kenya (2016–2021) who chaired the Supreme Court bench that nullified the 2017 presidential election; declared 2027 presidential aspirant associated with the United Green Movement (UGM)."
+    },
+    {
+      "slug": "ke-000-asp-kalonzo-musyoka",
+      "full_name": "Stephen Kalonzo Musyoka",
+      "seat_level": "president",
+      "county": "National",
+      "candidacy_status": "declared_aspirant",
+      "party_or_movement": "Wiper Democratic Movement",
+      "key_platform_points": [
+        "Lower cost of living and tax relief for households",
+        "Restoring trust in public healthcare and education funding",
+        "Coalition-building for national unity and accountability"
+      ],
+      "source_name": "The Standard / Citizen Digital",
+      "source_url": "https://www.standardmedia.co.ke/politics",
+      "bio_summary": "Former Vice President of Kenya (2008–2013) and Wiper Democratic Movement party leader; declared opposition contender for the 2027 presidential race."
+    },
+    {
+      "slug": "ke-000-asp-fred-matiangi",
+      "full_name": "Fred Okengo Matiang'i",
+      "seat_level": "president",
+      "county": "National",
+      "candidacy_status": "declared_aspirant",
+      "party_or_movement": "Jubilee Party / Opposition Coalition",
+      "key_platform_points": [
+        "Institutional efficiency and disciplined civil service delivery",
+        "Strengthening national security and governance reforms",
+        "Fiscal consolidation and investor confidence"
+      ],
+      "source_name": "Nation Africa",
+      "source_url": "https://nation.africa/kenya/news/politics",
+      "bio_summary": "Former Cabinet Secretary for Interior and Coordination of National Government (2018–2022) and Education; eyeing a 2027 presidential bid on an opposition coalition platform."
+    },
+    {
+      "slug": "ke-000-asp-edwin-sifuna",
+      "full_name": "Edwin Watenya Sifuna",
+      "seat_level": "president",
+      "county": "National",
+      "candidacy_status": "declared_aspirant",
+      "party_or_movement": "ODM",
+      "key_platform_points": [
+        "Defending constitutional safeguards and multi-party democracy",
+        "Youth employment and lowering taxes on young workers",
+        "Transparent county and national budget oversight"
+      ],
+      "source_name": "Parliament of Kenya / The Star",
+      "source_url": "https://www.parliament.go.ke",
+      "bio_summary": "Incumbent Senator for Nairobi City County and Secretary-General of the Orange Democratic Movement (ODM); prominent national voice cited among younger generation 2027 contenders."
+    },
+    {
+      "slug": "ke-000-asp-eugene-wamalwa",
+      "full_name": "Eugene Ludovic Wamalwa",
+      "seat_level": "president",
+      "county": "National",
+      "candidacy_status": "declared_aspirant",
+      "party_or_movement": "DAP-K (Democratic Action Party of Kenya)",
+      "key_platform_points": [
+        "Regional equity and revitalizing Western Kenya agriculture",
+        "Strengthening devolution and county disbursements",
+        "Accountable governance and opposition unity"
+      ],
+      "source_name": "Citizen Digital",
+      "source_url": "https://citizen.digital/news",
+      "bio_summary": "Former Cabinet Secretary for Defence and Devolution, and party leader of the Democratic Action Party of Kenya (DAP-K); actively organizing for the 2027 presidential election."
+    },
+    {
+      "slug": "ke-000-asp-boniface-mwangi",
+      "full_name": "Boniface Mwangi",
+      "seat_level": "president",
+      "county": "National",
+      "candidacy_status": "declared_aspirant",
+      "party_or_movement": "Independent / Civic Movement",
+      "key_platform_points": [
+        "Zero tolerance for corruption and asset recovery",
+        "Civic accountability and youth-led political renewal",
+        "Ending political patronage and police brutality"
+      ],
+      "source_name": "The Star Kenya",
+      "source_url": "https://www.the-star.co.ke/news/",
+      "bio_summary": "Kenyan photojournalist, anti-corruption activist, and former Starehe parliamentary aspirant; publicly declared challenger calling for generational civic reform ahead of 2027."
+    }
+  ]
+}

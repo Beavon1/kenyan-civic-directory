@@ -1,0 +1,168 @@
+{
+  "county_code": "043",
+  "county_name": "Homa Bay",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 8 constituency MPs verified from IEBC 2022 General Election Gazette declarations, Parliament of Kenya records, and the verified November 2025 Kasipul by-election (Boyd Were Ongondo). Ward MCAs remain pending_gazette_import until full Homa Bay County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-043-governor-homa-bay-gladys-wanga",
+      "full_name": "Gladys Wanga",
+      "seat_level": "governor",
+      "county": "Homa Bay",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette / Homa Bay County Government",
+      "source_url": "https://homabay.go.ke",
+      "pledges": [
+        {
+          "pledge_id": "KE-043-GOV-001",
+          "sector": "Blue Economy & Infrastructure",
+          "promise": "Develop Homa Bay Pier, markets, and county referral healthcare facilities to unlock Lake Victoria trade.",
+          "status": "in_progress",
+          "evidence_summary": "County administration delivered modern markets and partnered with national agencies on the Homa Bay Pier and sports infrastructure.",
+          "source_name": "Homa Bay County Government",
+          "source_url": "https://homabay.go.ke"
+        }
+      ]
+    },
+    {
+      "slug": "ke-043-senator-homa-bay-moses-kajwang",
+      "full_name": "Moses Kajwang'",
+      "seat_level": "senator",
+      "county": "Homa Bay",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-043-woman_rep-homa-bay-joyce-bensouda",
+      "full_name": "Joyce Bensouda",
+      "seat_level": "woman_rep",
+      "county": "Homa Bay",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-043-mp-kasipul-boyd-were-ongondo",
+      "full_name": "Boyd Were Ongondo",
+      "seat_level": "mp",
+      "county": "Homa Bay",
+      "constituency": "Kasipul",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "office_start_year": "2025",
+      "source_name": "IEBC November 2025 Kasipul By-Election Declaration",
+      "source_url": "https://www.iebc.or.ke"
+    },
+    {
+      "slug": "ke-043-mp-kabondo-kasipul-eve-obara",
+      "full_name": "Eve Obara",
+      "seat_level": "mp",
+      "county": "Homa Bay",
+      "constituency": "Kabondo Kasipul",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-043-mp-karachuonyo-adipo-okuome",
+      "full_name": "Adipo Okuome",
+      "seat_level": "mp",
+      "county": "Homa Bay",
+      "constituency": "Karachuonyo",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-043-mp-rangwe-lilian-gogo",
+      "full_name": "Lilian Gogo",
+      "seat_level": "mp",
+      "county": "Homa Bay",
+      "constituency": "Rangwe",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-043-mp-homa-bay-town-peter-kaluma",
+      "full_name": "Peter Kaluma",
+      "seat_level": "mp",
+      "county": "Homa Bay",
+      "constituency": "Homa Bay Town",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-043-mp-ndhiwa-martin-owino",
+      "full_name": "Martin Owino",
+      "seat_level": "mp",
+      "county": "Homa Bay",
+      "constituency": "Ndhiwa",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-043-mp-suba-north-millie-odhiambo",
+      "full_name": "Millie Odhiambo",
+      "seat_level": "mp",
+      "county": "Homa Bay",
+      "constituency": "Suba North",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-043-mp-suba-south-caroli-omondi",
+      "full_name": "Caroli Omondi",
+      "seat_level": "mp",
+      "county": "Homa Bay",
+      "constituency": "Suba South",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-043-mca-homa-bay-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Homa Bay",
+      "constituency": null,
+      "ward": "All 40 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Homa Bay County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

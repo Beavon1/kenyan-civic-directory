@@ -95,3 +95,23 @@ h3.font-serif {
     #F59E0B 12px 24px
   );
 }
+
+/* ── Subtle Kenyan flag accent bar on Neutral Civic Slate ────────── */
+.ke-flag-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #111111 0%,
+    #111111 32%,
+    #FFFFFF 32%,
+    #FFFFFF 33.5%,
+    #BB0000 33.5%,
+    #BB0000 66.5%,
+    #FFFFFF 66.5%,
+    #FFFFFF 68%,
+    #006600 68%,
+    #006600 100%
+  );
+  border-bottom: 1px solid rgba(198, 139, 0, 0.35);
+}

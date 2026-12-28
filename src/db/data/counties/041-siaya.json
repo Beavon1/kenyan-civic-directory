@@ -1,0 +1,144 @@
+{
+  "county_code": "041",
+  "county_name": "Siaya",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 6 constituency MPs verified from IEBC 2022 General Election Gazette declarations, Parliament of Kenya records, and the verified November 2025 Ugunja by-election (Moses Okoth Omondi). Ward MCAs remain pending_gazette_import until full Siaya County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-041-governor-siaya-james-orengo",
+      "full_name": "James Orengo",
+      "seat_level": "governor",
+      "county": "Siaya",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette / Siaya County Government",
+      "source_url": "https://siaya.go.ke",
+      "pledges": [
+        {
+          "pledge_id": "KE-041-GOV-001",
+          "sector": "Health & Governance",
+          "promise": "Reform county revenue collection and strengthen healthcare delivery under the Nyalore transformation agenda.",
+          "status": "in_progress",
+          "evidence_summary": "County has rolled out digital revenue systems and facility upgrades, though audit reports note ongoing own-source revenue gaps.",
+          "source_name": "Siaya County Government / Controller of Budget",
+          "source_url": "https://siaya.go.ke"
+        }
+      ]
+    },
+    {
+      "slug": "ke-041-senator-siaya-oburu-odinga",
+      "full_name": "Oburu Odinga",
+      "seat_level": "senator",
+      "county": "Siaya",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-041-woman_rep-siaya-christine-ombaka",
+      "full_name": "Christine Ombaka",
+      "seat_level": "woman_rep",
+      "county": "Siaya",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-041-mp-ugenya-david-ochieng",
+      "full_name": "David Ochieng",
+      "seat_level": "mp",
+      "county": "Siaya",
+      "constituency": "Ugenya",
+      "ward": null,
+      "party_or_movement": "MDG",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-041-mp-ugunja-moses-okoth-omondi",
+      "full_name": "Moses Okoth Omondi",
+      "seat_level": "mp",
+      "county": "Siaya",
+      "constituency": "Ugunja",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "office_start_year": "2025",
+      "source_name": "IEBC November 2025 Ugunja By-Election Declaration",
+      "source_url": "https://www.iebc.or.ke"
+    },
+    {
+      "slug": "ke-041-mp-alego-usonga-samuel-atandi",
+      "full_name": "Samuel Atandi",
+      "seat_level": "mp",
+      "county": "Siaya",
+      "constituency": "Alego Usonga",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-041-mp-gem-elisha-odhis-odhiang",
+      "full_name": "Elisha Odhiambo",
+      "seat_level": "mp",
+      "county": "Siaya",
+      "constituency": "Gem",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-041-mp-bondo-gideon-ochanda",
+      "full_name": "Gideon Ochanda",
+      "seat_level": "mp",
+      "county": "Siaya",
+      "constituency": "Bondo",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-041-mp-rarieda-otiende-amollo",
+      "full_name": "Otiende Amollo",
+      "seat_level": "mp",
+      "county": "Siaya",
+      "constituency": "Rarieda",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-041-mca-siaya-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Siaya",
+      "constituency": null,
+      "ward": "All 30 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Siaya County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

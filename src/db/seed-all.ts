@@ -75,6 +75,20 @@ interface SeedLeaderSnake {
   pledges?: SeedPledge[];
 }
 
+interface SeedAspirant {
+  slug: string;
+  full_name: string;
+  seat_level: string;
+  county?: string;
+  candidacy_status: "declared_aspirant" | "party_flagbearer" | "iebc_cleared";
+  party_or_movement: string;
+  key_platform_points?: string[];
+  source_name?: string;
+  source_url: string;
+  bio_summary?: string;
+  photo_url?: string;
+}
+
 interface CountySeedFile {
   // Existing camelCase schema
   county?: string;
@@ -90,7 +104,7 @@ interface CountySeedFile {
   term?: string;
   coverage_status?: string;
   last_verified_date?: string;
-  aspirants_2027?: unknown[];
+  aspirants_2027?: SeedAspirant[];
   leaders: (SeedLeaderCamel | SeedLeaderSnake)[];
 }
 
@@ -100,6 +114,8 @@ function isSnakeLeader(entry: SeedLeaderCamel | SeedLeaderSnake): entry is SeedL
 
 function formatSeatLevel(seat: string): string {
   switch (seat.toLowerCase()) {
+    case "president":
+      return "President";
     case "governor":
       return "Governor";
     case "senator":
@@ -114,6 +130,60 @@ function formatSeatLevel(seat: string): string {
     default:
       return seat;
   }
+}
+
+function formatCandidacyStatus(status: SeedAspirant["candidacy_status"]): string {
+  switch (status) {
+    case "iebc_cleared":
+      return "IEBC Cleared";
+    case "party_flagbearer":
+      return "Party Nominee";
+    case "declared_aspirant":
+    default:
+      return "Aspirant (Pre-Nomination)";
+  }
+}
+
+function normalizeAspirant(entry: SeedAspirant, fallbackDate: string): SeedLeaderCamel {
+  const seatLabel = formatSeatLevel(entry.seat_level);
+  const county = entry.county ?? "National";
+  const area: ElectoralArea = {
+    country: "Kenya",
+    county,
+    constituency: "",
+    ward: "",
+  };
+  const platformTrack: SeedTrackItem[] = (entry.key_platform_points ?? []).map((pt, idx) => ({
+    type: "policy_pledge",
+    title: `2027 Platform Priority ${idx + 1}`,
+    summary: pt,
+    sourceName: entry.source_name ?? "Public declaration",
+    sourceUrl: entry.source_url,
+    itemDate: fallbackDate,
+    verificationStatus: "Verified",
+  }));
+
+  return {
+    slug: entry.slug,
+    fullName: entry.full_name,
+    photoUrl: entry.photo_url ?? "",
+    seatLevel: seatLabel,
+    currentRoleStatus: "Declared 2027 Aspirant",
+    currentPositionTitle: `2027 ${seatLabel} Aspirant (Pre-IEBC)`,
+    currentElectoralArea: area,
+    vyingSeatLevel: seatLabel,
+    vyingElectoralArea: area,
+    iebcClearanceStatus: formatCandidacyStatus(entry.candidacy_status),
+    partyOrMovement: entry.party_or_movement,
+    bidStatus: "Declared",
+    bioSummary:
+      entry.bio_summary ??
+      `${entry.full_name} is a publicly declared 2027 ${seatLabel} aspirant (${entry.party_or_movement}). Source: ${entry.source_name ?? entry.source_url}.`,
+    education: [],
+    careerTimeline: [],
+    lastVerifiedDate: fallbackDate,
+    trackRecord: platformTrack,
+  };
 }
 
 function mapPledgeStatusToType(status: SeedPledge["status"]): "hit" | "miss" | "audit_flag" {
@@ -215,13 +285,22 @@ async function main() {
     throw new Error(`County data directory not found: ${dataDir}`);
   }
 
-  const files = fs
+  const nationalFile = path.join(process.cwd(), "src", "db", "data", "national.json");
+  const countyFiles = fs
     .readdirSync(dataDir)
     .filter((f) => f.endsWith(".json"))
-    .sort();
+    .sort()
+    .map((f) => ({ label: f, fullPath: path.join(dataDir, f) }));
 
-  if (files.length === 0) {
-    console.log("No county JSON files found in", dataDir);
+  const fileEntries = [
+    ...(fs.existsSync(nationalFile)
+      ? [{ label: "national.json", fullPath: nationalFile }]
+      : []),
+    ...countyFiles,
+  ];
+
+  if (fileEntries.length === 0) {
+    console.log("No seed JSON files found in", dataDir);
     return;
   }
 
@@ -240,8 +319,7 @@ async function main() {
   const duplicateSlugs: string[] = [];
   const duplicatePledgeIds: string[] = [];
 
-  for (const file of files) {
-    const filePath = path.join(dataDir, file);
+  for (const { label: file, fullPath: filePath } of fileEntries) {
     const raw = fs.readFileSync(filePath, "utf8");
     const parsed = JSON.parse(raw) as CountySeedFile;
     const countyLabel = parsed.county_name ?? parsed.county ?? file;
@@ -280,7 +358,21 @@ async function main() {
       }
     }
 
-    const aspirantsCount = Array.isArray(parsed.aspirants_2027) ? parsed.aspirants_2027.length : 0;
+    const aspirants = Array.isArray(parsed.aspirants_2027) ? parsed.aspirants_2027 : [];
+    for (const asp of aspirants) {
+      if (!asp.slug || typeof asp.slug !== "string") {
+        throw new Error(`Missing or invalid aspirant slug in ${file}`);
+      }
+      const prevFile = seenSlugs.get(asp.slug);
+      if (prevFile) {
+        duplicateSlugs.push(`${asp.slug} (in ${prevFile} and ${file})`);
+      } else {
+        seenSlugs.set(asp.slug, file);
+      }
+      verified.push(normalizeAspirant(asp, fallbackDate));
+    }
+
+    const aspirantsCount = aspirants.length;
     console.log(
       `[validate] ${countyLabel} (${file}): ${verified.length} verified, ${pendingCount} pending_gazette_import, ${aspirantsCount} aspirants_2027`
     );

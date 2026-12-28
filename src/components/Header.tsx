@@ -56,6 +56,7 @@ export default function Header() {
           </p>
         </div>
       </div>
+      <div className="ke-flag-bar" aria-hidden />
 
       {/* ── Main navbar ───────────────────────────────────────────────── */}
       <div className="border-b border-[#E2E8F0] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
