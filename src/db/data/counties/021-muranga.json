@@ -1,0 +1,156 @@
+{
+  "county_code": "021",
+  "county_name": "Murang'a",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/muranga/) and InfoHub Kenya (https://infohub.co.ke/list-of-kenyan-governors/). Kandara MP Alice Muthoni Wahome was appointed Cabinet Secretary in 2022; Chege Njuguna (UDA) won the January 2023 by-election. Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-021-governor-muranga-irungu-kangata",
+      "full_name": "Irungu Kang’ata",
+      "seat_level": "governor",
+      "county": "Murang'a",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Murang'a County; Gazette 9949)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/",
+      "pledges": [
+        {
+          "pledge_id": "muranga-021-pending-bills-settlement",
+          "sector": "Public Finance",
+          "promise": "Prioritise settlement of verified eligible pending bills owed to suppliers and contractors.",
+          "status": "completed",
+          "evidence_summary": "Controller of Budget / National Treasury data (April 2023) reported that Murang'a County settled 99.7% of its verified eligible pending bills.",
+          "source_name": "Daily Nation citing Controller of Budget report (February 2024)",
+          "source_url": "https://nation.africa/kenya/news/kiambu-nairobi-top-the-list-of-worst-counties-to-do-business-with-margaret-nyakang-o-report-reveals--4536944"
+        }
+      ]
+    },
+    {
+      "slug": "ke-021-senator-muranga-joe-joseph-nyutu-ngugi",
+      "full_name": "Joe Joseph Nyutu Ngugi",
+      "seat_level": "senator",
+      "county": "Murang'a",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Murang'a County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/"
+    },
+    {
+      "slug": "ke-021-woman_rep-muranga-betty-njeri-maina",
+      "full_name": "Betty Njeri Maina",
+      "seat_level": "woman_rep",
+      "county": "Murang'a",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Murang'a County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/"
+    },
+    {
+      "slug": "ke-021-mp-gatanga-wakili-edward-muriu",
+      "full_name": "Wakili Edward Muriu",
+      "seat_level": "mp",
+      "county": "Murang'a",
+      "constituency": "Gatanga",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Murang'a County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/"
+    },
+    {
+      "slug": "ke-021-mp-kandara-chege-njuguna",
+      "full_name": "Chege Njuguna",
+      "seat_level": "mp",
+      "county": "Murang'a",
+      "constituency": "Kandara",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "office_start_year": "2023",
+      "source_name": "Mzalendo county profile (Murang'a County; 2023 by-election)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/"
+    },
+    {
+      "slug": "ke-021-mp-kangema-peter-irungu-kihungi",
+      "full_name": "Peter Irungu Kihungi",
+      "seat_level": "mp",
+      "county": "Murang'a",
+      "constituency": "Kangema",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Murang'a County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/"
+    },
+    {
+      "slug": "ke-021-mp-kigumo-joseph-kamau-munyoro",
+      "full_name": "Joseph Kamau Munyoro",
+      "seat_level": "mp",
+      "county": "Murang'a",
+      "constituency": "Kigumo",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Murang'a County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/"
+    },
+    {
+      "slug": "ke-021-mp-kiharu-samson-ndindi-nyoro",
+      "full_name": "Samson Ndindi Nyoro",
+      "seat_level": "mp",
+      "county": "Murang'a",
+      "constituency": "Kiharu",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Murang'a County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/"
+    },
+    {
+      "slug": "ke-021-mp-maragwa-mary-wamaua-waithira-njoroge",
+      "full_name": "Mary Wamaua Waithira Njoroge",
+      "seat_level": "mp",
+      "county": "Murang'a",
+      "constituency": "Maragwa",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Murang'a County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/"
+    },
+    {
+      "slug": "ke-021-mp-mathioya-edwin-mugo-gichuki",
+      "full_name": "Edwin Mugo Gichuki",
+      "seat_level": "mp",
+      "county": "Murang'a",
+      "constituency": "Mathioya",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Murang'a County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/muranga/"
+    },
+    {
+      "slug": "ke-021-mca-muranga-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Murang'a",
+      "constituency": null,
+      "ward": "All 35 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

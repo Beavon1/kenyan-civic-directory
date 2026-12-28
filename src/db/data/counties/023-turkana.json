@@ -1,0 +1,133 @@
+{
+  "county_code": "023",
+  "county_name": "Turkana",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/turkana/) and InfoHub Kenya (https://infohub.co.ke/list-of-kenyan-governors/). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-023-governor-turkana-jeremiah-ekamais-lomorukai-napotikan",
+      "full_name": "Jeremiah Ekamais Lomorukai Napotikan",
+      "seat_level": "governor",
+      "county": "Turkana",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Turkana County; Gazette 9949)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/turkana/",
+      "pledges": []
+    },
+    {
+      "slug": "ke-023-senator-turkana-james-lomenen-ekomwa",
+      "full_name": "James Lomenen Ekomwa",
+      "seat_level": "senator",
+      "county": "Turkana",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Turkana County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/turkana/"
+    },
+    {
+      "slug": "ke-023-woman_rep-turkana-cecilia-asinyen-ngitit",
+      "full_name": "Cecilia Asinyen Ngitit",
+      "seat_level": "woman_rep",
+      "county": "Turkana",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Turkana County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/turkana/"
+    },
+    {
+      "slug": "ke-023-mp-loima-protus-ewesit-akujah",
+      "full_name": "Protus Ewesit Akujah",
+      "seat_level": "mp",
+      "county": "Turkana",
+      "constituency": "Loima",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Turkana County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/turkana/"
+    },
+    {
+      "slug": "ke-023-mp-turkana-central-joseph-namuar-emathe",
+      "full_name": "Joseph Namuar Emathe",
+      "seat_level": "mp",
+      "county": "Turkana",
+      "constituency": "Turkana Central",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Turkana County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/turkana/"
+    },
+    {
+      "slug": "ke-023-mp-turkana-east-nicholas-ngikor-nixon-ngikolong",
+      "full_name": "Nicholas Ngikor Nixon Ngikolong",
+      "seat_level": "mp",
+      "county": "Turkana",
+      "constituency": "Turkana East",
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Turkana County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/turkana/"
+    },
+    {
+      "slug": "ke-023-mp-turkana-north-paul-ekwom-nabuin",
+      "full_name": "Paul Ekwom Nabuin",
+      "seat_level": "mp",
+      "county": "Turkana",
+      "constituency": "Turkana North",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Turkana County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/turkana/"
+    },
+    {
+      "slug": "ke-023-mp-turkana-south-john-ariko-namoit",
+      "full_name": "John Ariko Namoit",
+      "seat_level": "mp",
+      "county": "Turkana",
+      "constituency": "Turkana South",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Turkana County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/turkana/"
+    },
+    {
+      "slug": "ke-023-mp-turkana-west-daniel-epuyo-nanok",
+      "full_name": "Daniel Epuyo Nanok",
+      "seat_level": "mp",
+      "county": "Turkana",
+      "constituency": "Turkana West",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Turkana County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/turkana/"
+    },
+    {
+      "slug": "ke-023-mca-turkana-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Turkana",
+      "constituency": null,
+      "ward": "All 30 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

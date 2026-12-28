@@ -1,0 +1,109 @@
+{
+  "county_code": "024",
+  "county_name": "West Pokot",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/west-pokot/). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-024-governor-west-pokot-simon-kachapin-kitalei",
+      "full_name": "Simon Kachapin Kitalei",
+      "seat_level": "governor",
+      "county": "West Pokot",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (West Pokot County; Gazette 9949)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/west-pokot/",
+      "pledges": []
+    },
+    {
+      "slug": "ke-024-senator-west-pokot-julius-murgor-recha",
+      "full_name": "Julius Murgor Recha",
+      "seat_level": "senator",
+      "county": "West Pokot",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (West Pokot County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/west-pokot/"
+    },
+    {
+      "slug": "ke-024-woman_rep-west-pokot-rael-chepkemoi-kasiwai",
+      "full_name": "Rael Chepkemoi Kasiwai",
+      "seat_level": "woman_rep",
+      "county": "West Pokot",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "KUP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (West Pokot County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/west-pokot/"
+    },
+    {
+      "slug": "ke-024-mp-kacheliba-titus-lotee",
+      "full_name": "Titus Lotee",
+      "seat_level": "mp",
+      "county": "West Pokot",
+      "constituency": "Kacheliba",
+      "ward": null,
+      "party_or_movement": "KUP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (West Pokot County)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/west-pokot/"
+    },
+    {
+      "slug": "ke-024-mp-kapenguria-samwel-chumel-moroto",
+      "full_name": "Samwel Chumel Moroto",
+      "seat_level": "mp",
+      "county": "West Pokot",
+      "constituency": "Kapenguria",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (West Pokot County)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/west-pokot/"
+    },
+    {
+      "slug": "ke-024-mp-pokot-south-david-losiakou-pkosing",
+      "full_name": "David Losiakou Pkosing",
+      "seat_level": "mp",
+      "county": "West Pokot",
+      "constituency": "Pokot South",
+      "ward": null,
+      "party_or_movement": "KUP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (West Pokot County)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/west-pokot/"
+    },
+    {
+      "slug": "ke-024-mp-sigor-peter-lochakapong",
+      "full_name": "Peter Lochakapong",
+      "seat_level": "mp",
+      "county": "West Pokot",
+      "constituency": "Sigor",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (West Pokot County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/west-pokot/"
+    },
+    {
+      "slug": "ke-024-mca-west-pokot-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "West Pokot",
+      "constituency": null,
+      "ward": "All 20 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
