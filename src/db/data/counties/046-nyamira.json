@@ -1,0 +1,128 @@
+{
+  "county_code": "046",
+  "county_name": "Nyamira",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/nyamira/) and VotePulse 2022 leaders archive (https://votepulse.co.ke/kenya-elections/leaders). Governor pledges documented from County Government of Nyamira newsroom (https://www.nyamira.go.ke/templates/news_and_events). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-046-governor-nyamira-amos-kimwomi-nyaribo",
+      "full_name": "Amos Kimwomi Nyaribo",
+      "seat_level": "governor",
+      "county": "Nyamira",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UPA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyamira County; Gazette 9949)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyamira/",
+      "pledges": [
+        {
+          "pledge_id": "nyamira-046-healthcare-drug-revolving-fund",
+          "sector": "Healthcare",
+          "promise": "Improve health services as the top development priority, including a Drug Revolving Fund to end medicine shortages.",
+          "status": "in_progress",
+          "evidence_summary": "County restocked the drug store under a Sh500 million Revolving Drugs Fund; 181 medical staff recruitment announced; Masaba Sub-county Hospital upgraded from 30 to 170 beds.",
+          "source_name": "County Government of Nyamira",
+          "source_url": "https://www.nyamira.go.ke/templates/news_and_events"
+        },
+        {
+          "pledge_id": "nyamira-046-roads-murram-upgrade",
+          "sector": "Roads",
+          "promise": "Open and upgrade roads to murram standards across all wards, targeting at least 15 km per ward.",
+          "status": "in_progress",
+          "evidence_summary": "County opened, upgraded and maintained 581 km of roads after purchasing Sh258 million of road machinery in 2024, cutting construction costs by 42% per kilometre.",
+          "source_name": "County Government of Nyamira",
+          "source_url": "https://www.nyamira.go.ke/templates/news_and_events"
+        }
+      ]
+    },
+    {
+      "slug": "ke-046-senator-nyamira-erick-okongo-mogeni",
+      "full_name": "Erick Okongo Mogeni",
+      "seat_level": "senator",
+      "county": "Nyamira",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyamira County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyamira/"
+    },
+    {
+      "slug": "ke-046-woman_rep-nyamira-jerusha-mongina-momanyi",
+      "full_name": "Jerusha Mongina Momanyi",
+      "seat_level": "woman_rep",
+      "county": "Nyamira",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyamira County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyamira/"
+    },
+    {
+      "slug": "ke-046-mp-borabu-patrick-kibagendi-osero",
+      "full_name": "Patrick Kibagendi Osero",
+      "seat_level": "mp",
+      "county": "Nyamira",
+      "constituency": "Borabu",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyamira County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyamira/"
+    },
+    {
+      "slug": "ke-046-mp-kitutu-masaba-clive-ombane-gisairo",
+      "full_name": "Clive Ombane Gisairo",
+      "seat_level": "mp",
+      "county": "Nyamira",
+      "constituency": "Kitutu Masaba",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyamira County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyamira/"
+    },
+    {
+      "slug": "ke-046-mp-north-mugirango-joash-nyamache-nyamoko",
+      "full_name": "Joash Nyamache Nyamoko",
+      "seat_level": "mp",
+      "county": "Nyamira",
+      "constituency": "North Mugirango",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyamira County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyamira/"
+    },
+    {
+      "slug": "ke-046-mp-west-mugirango-stephen-mogaka",
+      "full_name": "Stephen M. Mogaka",
+      "seat_level": "mp",
+      "county": "Nyamira",
+      "constituency": "West Mugirango",
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyamira County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyamira/"
+    },
+    {
+      "slug": "ke-046-mca-nyamira-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Nyamira",
+      "constituency": null,
+      "ward": "All 20 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Nyamira County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

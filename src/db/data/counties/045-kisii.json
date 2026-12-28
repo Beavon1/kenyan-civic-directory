@@ -1,0 +1,206 @@
+{
+  "county_code": "045",
+  "county_name": "Kisii",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/kisii/) and VotePulse 2022 leaders archive (https://votepulse.co.ke/kenya-elections/leaders). Governor pledges documented from County Government of Kisii swearing-in address (https://kisii.go.ke/news_/h-e-hon-paul-simba-arati-sworn-in-as-governor/) and Manifesto Watch (https://manifestowatchglobal.co.ke/governor.php?id=45). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-045-governor-kisii-paul-simba-arati",
+      "full_name": "Paul Simba Arati",
+      "seat_level": "governor",
+      "county": "Kisii",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9949)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/",
+      "pledges": [
+        {
+          "pledge_id": "kisii-045-healthcare-hospitals-upgrade",
+          "sector": "Healthcare",
+          "promise": "Equip, train and upgrade all sub-county hospitals to Level 5 and establish a cancer research and treatment centre.",
+          "status": "in_progress",
+          "evidence_summary": "County has strengthened Level 4 hospitals and a cancer diagnostic and treatment centre is underway; the 350-bed Mother and Child Hospital project has been flagged off.",
+          "source_name": "County Government of Kisii (swearing-in address)",
+          "source_url": "https://kisii.go.ke/news_/h-e-hon-paul-simba-arati-sworn-in-as-governor/"
+        },
+        {
+          "pledge_id": "kisii-045-education-ecde-centres",
+          "sector": "Education",
+          "promise": "Construct and equip ECDE centres across all 45 wards with state-of-the-art facilities, enhanced school feeding, and merit-based bursaries.",
+          "status": "in_progress",
+          "evidence_summary": "County has implemented a school feeding programme to boost enrolment and learning outcomes; ECDE construction and bursary support continue across wards.",
+          "source_name": "County Government of Kisii",
+          "source_url": "https://kisii.go.ke/news_/h-e-hon-paul-simba-arati-sworn-in-as-governor/"
+        },
+        {
+          "pledge_id": "kisii-045-agriculture-value-chains",
+          "sector": "Agriculture",
+          "promise": "Revitalize agriculture through subsidized inputs, extension services and value chains for coffee, bananas and dairy.",
+          "status": "in_progress",
+          "evidence_summary": "County prioritizes subsidized inputs and extension services under CIDP 2023–2027; farmers benefit from the National Value Chain Support Programme.",
+          "source_name": "County Government of Kisii",
+          "source_url": "https://kisii.go.ke/news_/h-e-hon-paul-simba-arati-sworn-in-as-governor/"
+        },
+        {
+          "pledge_id": "kisii-045-infrastructure-roads-airport",
+          "sector": "Infrastructure",
+          "promise": "Increase the tarmacked road network and work with the national government to transform Suneka Airstrip into an airport.",
+          "status": "in_progress",
+          "evidence_summary": "County is investing in road expansion and maintenance across the 45 wards; Suneka Airstrip upgrade remains a flagship infrastructure pledge.",
+          "source_name": "Manifesto Watch",
+          "source_url": "https://manifestowatchglobal.co.ke/governor.php?id=45"
+        }
+      ]
+    },
+    {
+      "slug": "ke-045-senator-kisii-richard-momoima-onyonka",
+      "full_name": "Richard Momoima Onyonka",
+      "seat_level": "senator",
+      "county": "Kisii",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-woman_rep-kisii-dorice-donya-aburi",
+      "full_name": "Dorice Donya Aburi",
+      "seat_level": "woman_rep",
+      "county": "Kisii",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mp-bobasi-innocent-momanyi-obiri",
+      "full_name": "Innocent Momanyi Obiri",
+      "seat_level": "mp",
+      "county": "Kisii",
+      "constituency": "Bobasi",
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mp-bomachoge-borabu-obadiah-nolfason-barongo",
+      "full_name": "Obadiah Nolfason Barongo",
+      "seat_level": "mp",
+      "county": "Kisii",
+      "constituency": "Bomachoge Borabu",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mp-bomachoge-chache-alfah-ondieki-miruka",
+      "full_name": "Alfah Ondieki Miruka",
+      "seat_level": "mp",
+      "county": "Kisii",
+      "constituency": "Bomachoge Chache",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mp-bonchari-charles-mamwacha-onchoke",
+      "full_name": "Charles Mamwacha Onchoke",
+      "seat_level": "mp",
+      "county": "Kisii",
+      "constituency": "Bonchari",
+      "ward": null,
+      "party_or_movement": "UPA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mp-kitutu-chache-north-japheth-mokaya-nyakundi",
+      "full_name": "Japheth Mokaya Nyakundi",
+      "seat_level": "mp",
+      "county": "Kisii",
+      "constituency": "Kitutu Chache North",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mp-kitutu-chache-south-antoney-kibagendi",
+      "full_name": "Antoney Kibagendi",
+      "seat_level": "mp",
+      "county": "Kisii",
+      "constituency": "Kitutu Chache South",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mp-nyaribari-chache-zaheer-jhanda",
+      "full_name": "Zaheer Jhanda",
+      "seat_level": "mp",
+      "county": "Kisii",
+      "constituency": "Nyaribari Chache",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mp-nyaribari-masaba-daniel-ogwoka-manduku",
+      "full_name": "Daniel Ogwoka Manduku",
+      "seat_level": "mp",
+      "county": "Kisii",
+      "constituency": "Nyaribari Masaba",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mp-south-mugirango-silvanus-onyiego-osoro",
+      "full_name": "Silvanus Onyiego Osoro",
+      "seat_level": "mp",
+      "county": "Kisii",
+      "constituency": "South Mugirango",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kisii County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kisii/"
+    },
+    {
+      "slug": "ke-045-mca-kisii-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Kisii",
+      "constituency": null,
+      "ward": "All 45 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Kisii County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
