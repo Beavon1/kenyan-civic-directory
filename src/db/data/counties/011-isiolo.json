@@ -1,0 +1,87 @@
+{
+  "county_code": "011",
+  "county_name": "Isiolo",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Canonical full names use current profiles/reporting; other names retain the Gazette-derived natural order. Documented variants include Bonaya Mumina Gollo/Mumina Gollo Bonaya, Lomwa Joseph Samal/Joseph Samal Lomwa, and Mohamed Tubi Tubi/Tubi Mohamed Tubi. Guyo was elected on a Jubilee ticket in 2022 and joined UDA in June 2023 (https://www.kenyans.co.ke/news/90016-isiolo-governor-abdi-ibrahim-guyo-dumps-uhuru-ruto). Tubi won on 26 February 2026 with 7,352 votes for UDA and was sworn in on 5 March 2026 (https://www.the-star.co.ke/news/2026-03-05-isiolo-south-mp-elect-mohamed-tubi-sworn-in). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty. Gazette cross-checks: MPs and women representatives, https://iebc.or.ke/uploads/resources/p3sivVm8LM.pdf; Senate, https://iebc.or.ke/uploads/resources/t5KQ6O4YGp.pdf.",
+  "leaders": [
+    {
+      "slug": "ke-011-governor-isiolo-abdi-ibrahim-hassan-guyo",
+      "full_name": "Abdi Ibrahim Hassan Guyo",
+      "seat_level": "governor",
+      "county": "Isiolo",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "KDRTV, Isiolo UDA leaders report (20 September 2026)",
+      "source_url": "https://www.kdrtv.co.ke/politics/isiolo-uda-leaders-warn-ruto-could-lose-their-support-in-2027-over-bandit-attacks/",
+      "bio_summary": "Abdi Ibrahim Hassan Guyo is the incumbent Governor of Isiolo County (UDA). Source: KDRTV report."
+    },
+    {
+      "slug": "ke-011-senator-isiolo-fatuma-adan-dullo",
+      "full_name": "Fatuma Adan Dullo",
+      "seat_level": "senator",
+      "county": "Isiolo",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "KenyaMOJA profile (Fatuma Adan Dullo; full name and party)",
+      "source_url": "https://www.kenyamoja.com/government/people/fatuma-adan-dullo"
+    },
+    {
+      "slug": "ke-011-woman_rep-isiolo-mumina-gollo-bonaya",
+      "full_name": "Mumina Gollo Bonaya",
+      "seat_level": "woman_rep",
+      "county": "Isiolo",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya, 13th Parliament membership list (12 August 2026)",
+      "source_url": "https://www.parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
+    },
+    {
+      "slug": "ke-011-mp-isiolo-north-joseph-samal-lomwa",
+      "full_name": "Joseph Samal Lomwa",
+      "seat_level": "mp",
+      "county": "Isiolo",
+      "constituency": "Isiolo North",
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya, 13th Parliament membership list (12 August 2026)",
+      "source_url": "https://www.parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
+    },
+    {
+      "slug": "ke-011-mp-isiolo-south-tubi-mohamed-tubi",
+      "full_name": "Tubi Mohamed Tubi",
+      "seat_level": "mp",
+      "county": "Isiolo",
+      "constituency": "Isiolo South",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "office_start_year": "2026",
+      "source_name": "KenyaMOJA profile (Tubi Mohamed Tubi; current office, party, and by-election)",
+      "source_url": "https://www.kenyamoja.com/government/people/tubi-mohamed-tubi",
+      "bio_summary": "Tubi Mohamed Tubi is the incumbent MP for Isiolo South Constituency, Isiolo County (UDA). He won the 26 February 2026 by-election with 7,352 votes and took the oath of office on 5 March 2026. Source: KenyaMOJA profile."
+    },
+    {
+      "slug": "ke-011-mca-isiolo-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Isiolo",
+      "constituency": null,
+      "ward": "All 10 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

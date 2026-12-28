@@ -47,6 +47,7 @@ interface SeedLeaderSnake {
   verification_status?: string;
   source_name?: string;
   source_url?: string;
+  office_start_year?: string;
   photo_url?: string;
   bio_summary?: string;
 }
@@ -114,6 +115,10 @@ function normalizeLeader(
       ? `${constituency} Constituency, ${entry.county}`
       : `${entry.county} County`;
   const isIncumbent = entry.term_status.toLowerCase() === "incumbent";
+  const officeStartYear = entry.office_start_year ?? "2022";
+  const positionTerm = entry.office_start_year
+    ? `${entry.office_start_year}–2027`
+    : "2022–2027";
 
   return {
     slug: entry.slug,
@@ -121,7 +126,7 @@ function normalizeLeader(
     photoUrl: entry.photo_url ?? "",
     seatLevel: seatLabel,
     currentRoleStatus: isIncumbent ? "Incumbent" : "Former Officeholder",
-    currentPositionTitle: `${seatLabel}, ${areaLabel} (2022–2027)`,
+    currentPositionTitle: `${seatLabel}, ${areaLabel} (${positionTerm})`,
     currentElectoralArea: {
       country: "Kenya",
       county: entry.county,
@@ -143,7 +148,7 @@ function normalizeLeader(
       `${entry.full_name} is the ${isIncumbent ? "incumbent " : ""}${seatLabel} for ${areaLabel} (${entry.party_or_movement ?? "Independent"}). Source: ${entry.source_name ?? "Public record"}.`,
     education: [],
     careerTimeline: isIncumbent
-      ? [{ role: `${seatLabel}, ${areaLabel}`, years: "2022–present" }]
+      ? [{ role: `${seatLabel}, ${areaLabel}`, years: `${officeStartYear}–present` }]
       : [],
     lastVerifiedDate: fallbackDate,
   };

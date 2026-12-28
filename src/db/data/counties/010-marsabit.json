@@ -1,0 +1,109 @@
+{
+  "county_code": "010",
+  "county_name": "Marsabit",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Canonical full names use current profiles where available; other MP and woman-representative names retain the Gazette-derived natural order. Documented variants include Chute Mohamed Said/Mohamed Said Chute, Ali Mohamud Mohamed/Mohamud Mohamed Ali, Waqo Naomi Jillo/Naomi Jillo Waqo, Lekuton Joseph/Joseph Lekuton, Jaldesa Guyo Waqo/Guyo Waqo Jaldesa, Guyo Adhe Wario/Adhe Wario Guyo, and Raso Dido Ali/Dido Ali Raso. Ward MCAs remain pending_gazette_import; aspirants_2027 is empty. Gazette cross-checks: MPs and women representatives, https://iebc.or.ke/uploads/resources/p3sivVm8LM.pdf; Senate, https://iebc.or.ke/uploads/resources/t5KQ6O4YGp.pdf.",
+  "leaders": [
+    {
+      "slug": "ke-010-governor-marsabit-mohamud-mohamed-ali",
+      "full_name": "Mohamud Mohamed Ali",
+      "seat_level": "governor",
+      "county": "Marsabit",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDM",
+      "term_status": "incumbent",
+      "source_name": "Elections.co.ke profile (Mohamud Mohamed Ali; current office and party)",
+      "source_url": "https://www.elections.co.ke/people/mohamud-ali"
+    },
+    {
+      "slug": "ke-010-senator-marsabit-mohamed-said-chute",
+      "full_name": "Mohamed Said Chute",
+      "seat_level": "senator",
+      "county": "Marsabit",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "KenyaMOJA profile (Mohamed Said Chute; current office and party)",
+      "source_url": "https://www.kenyamoja.com/government/people/mohamed-said-chute",
+      "bio_summary": "Mohamed Said Chute is the incumbent Senator for Marsabit County (UDA)."
+    },
+    {
+      "slug": "ke-010-woman_rep-marsabit-naomi-jillo-waqo",
+      "full_name": "Naomi Jillo Waqo",
+      "seat_level": "woman_rep",
+      "county": "Marsabit",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya, 13th Parliament membership list (12 August 2026)",
+      "source_url": "https://www.parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
+    },
+    {
+      "slug": "ke-010-mp-laisamis-joseph-lekuton",
+      "full_name": "Joseph Lekuton",
+      "seat_level": "mp",
+      "county": "Marsabit",
+      "constituency": "Laisamis",
+      "ward": null,
+      "party_or_movement": "UDM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya, 13th Parliament membership list (12 August 2026)",
+      "source_url": "https://www.parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
+    },
+    {
+      "slug": "ke-010-mp-moyale-guyo-waqo-jaldesa",
+      "full_name": "Guyo Waqo Jaldesa",
+      "seat_level": "mp",
+      "county": "Marsabit",
+      "constituency": "Moyale",
+      "ward": null,
+      "party_or_movement": "UPIA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya, 13th Parliament membership list (12 August 2026)",
+      "source_url": "https://www.parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
+    },
+    {
+      "slug": "ke-010-mp-north-horr-adhe-wario-guyo",
+      "full_name": "Adhe Wario Guyo",
+      "seat_level": "mp",
+      "county": "Marsabit",
+      "constituency": "North Horr",
+      "ward": null,
+      "party_or_movement": "KANU",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya, 13th Parliament membership list (12 August 2026)",
+      "source_url": "https://www.parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
+    },
+    {
+      "slug": "ke-010-mp-saku-dido-ali-raso",
+      "full_name": "Dido Ali Raso",
+      "seat_level": "mp",
+      "county": "Marsabit",
+      "constituency": "Saku",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya, 13th Parliament membership list (12 August 2026)",
+      "source_url": "https://www.parliament.go.ke/sites/default/files/2026-08/List%20of%20Members%20by%20Parties%2013th%20Parliament%20as%20at%2012082026_1.pdf"
+    },
+    {
+      "slug": "ke-010-mca-marsabit-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Marsabit",
+      "constituency": null,
+      "ward": "All 20 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
