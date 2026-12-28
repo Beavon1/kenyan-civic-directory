@@ -4,6 +4,13 @@ import path from "node:path";
 import { and, eq } from "drizzle-orm";
 import { getDb, getPool } from "./index";
 import { campaignEvents, leaders, trackRecordItems, type ElectoralArea } from "./schema";
+import {
+  canonicalDisplayName,
+  canonicalSlug,
+  mergeAffiliations,
+  personIdentityKey,
+  shortSlug,
+} from "../lib/identity";
 
 interface SeedPledge {
   pledge_id: string;
@@ -439,6 +446,190 @@ function resolveEvents(
   return { verified, pending };
 }
 
+/* ── Canonical identity merge ────────────────────────────────────────── */
+// The same person can be listed by more than one source file (a county
+// incumbent record and a national 2027 aspirant record, for example). These
+// helpers collapse such cross-listed records into one canonical record while
+// keeping every party/movement affiliation, track-record item, pledge and
+// campaign event instead of inserting duplicate leader rows.
+
+interface NormalizedRecord {
+  entry: SeedLeaderCamel;
+  photo: ResolvedPhoto | null;
+  events: ResolvedEvent[];
+  pendingEvents: number;
+  sourceFile: string;
+}
+
+function seedScore(entry: SeedLeaderCamel): number {
+  const name = entry.fullName ?? "";
+  let score = 0;
+  if (entry.slug === shortSlug(name)) score += 100;
+  if (entry.slug === canonicalSlug(name)) score += 50;
+  const county = entry.currentElectoralArea?.county ?? "";
+  if (county && county !== "National") score += 20;
+  if (entry.officeStatus === "incumbent") score += 10;
+  if (entry.aspirant2027) score += 5;
+  if (entry.vyingSeatLevel !== "Not Vying / Unconfirmed") score += 3;
+  score += Math.min(entry.bioSummary?.length ?? 0, 200) / 200;
+  return score;
+}
+
+function chooseSeedPrimary(entries: SeedLeaderCamel[]): SeedLeaderCamel {
+  return [...entries].sort(
+    (a, b) => seedScore(b) - seedScore(a) || a.slug.localeCompare(b.slug)
+  )[0];
+}
+
+function hasCountySeat(entry: SeedLeaderCamel): boolean {
+  const county = entry.currentElectoralArea?.county ?? "";
+  return Boolean(county) && county !== "National";
+}
+
+function dedupeTrackRecord(items: SeedTrackItem[]): SeedTrackItem[] {
+  const seen = new Set<string>();
+  const out: SeedTrackItem[] = [];
+  for (const item of items) {
+    const key = `${item.type}|${item.title}|${item.itemDate}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+  return out;
+}
+
+function dedupePledges(items: SeedPledge[]): SeedPledge[] {
+  const seen = new Set<string>();
+  const out: SeedPledge[] = [];
+  for (const pledge of items) {
+    if (seen.has(pledge.pledge_id)) continue;
+    seen.add(pledge.pledge_id);
+    out.push(pledge);
+  }
+  return out;
+}
+
+function dedupeEvents(events: ResolvedEvent[]): ResolvedEvent[] {
+  const seen = new Set<string>();
+  const out: ResolvedEvent[] = [];
+  for (const ev of events) {
+    const key = `${ev.title}|${ev.eventDate}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(ev);
+  }
+  return out;
+}
+
+function dedupeCareer(
+  items: { role: string; years: string }[]
+): { role: string; years: string }[] {
+  const seen = new Set<string>();
+  const out: { role: string; years: string }[] = [];
+  for (const item of items) {
+    const key = `${item.role}|${item.years}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+  return out;
+}
+
+function mergeSeedGroup(group: NormalizedRecord[]): NormalizedRecord {
+  const primary = chooseSeedPrimary(group.map((r) => r.entry));
+  const richestBio = [...group].sort(
+    (a, b) => (b.entry.bioSummary?.length ?? 0) - (a.entry.bioSummary?.length ?? 0)
+  )[0];
+  const current = [...group].sort(
+    (a, b) =>
+      Number(hasCountySeat(b.entry)) - Number(hasCountySeat(a.entry)) ||
+      seedScore(b.entry) - seedScore(a.entry)
+  )[0];
+  const vying = [...group].sort((a, b) => {
+    const aBid =
+      a.entry.aspirant2027 && a.entry.vyingSeatLevel !== "Not Vying / Unconfirmed"
+        ? 1
+        : 0;
+    const bBid =
+      b.entry.aspirant2027 && b.entry.vyingSeatLevel !== "Not Vying / Unconfirmed"
+        ? 1
+        : 0;
+    return bBid - aBid || seedScore(b.entry) - seedScore(a.entry);
+  })[0];
+  const dates = group
+    .map((r) => r.entry.lastVerifiedDate)
+    .filter(Boolean)
+    .sort() as string[];
+
+  const entry: SeedLeaderCamel = {
+    ...primary,
+    fullName: canonicalDisplayName(primary.fullName),
+    partyOrMovement: mergeAffiliations(group.map((r) => r.entry.partyOrMovement)),
+    bioSummary: richestBio.entry.bioSummary || primary.bioSummary,
+    photoUrl: group.find((r) => r.photo)?.photo?.url ?? primary.photoUrl ?? "",
+    officeStatus: group.some((r) => r.entry.officeStatus === "incumbent")
+      ? "incumbent"
+      : primary.officeStatus,
+    aspirant2027: group.some((r) => r.entry.aspirant2027),
+    seatLevel: current.entry.seatLevel ?? primary.seatLevel,
+    currentRoleStatus: current.entry.currentRoleStatus ?? primary.currentRoleStatus,
+    currentPositionTitle:
+      current.entry.currentPositionTitle ?? primary.currentPositionTitle,
+    currentElectoralArea:
+      current.entry.currentElectoralArea ?? primary.currentElectoralArea,
+    vyingSeatLevel: vying.entry.vyingSeatLevel ?? primary.vyingSeatLevel,
+    vyingElectoralArea: vying.entry.vyingElectoralArea ?? primary.vyingElectoralArea,
+    iebcClearanceStatus: vying.entry.iebcClearanceStatus ?? primary.iebcClearanceStatus,
+    bidStatus: vying.entry.bidStatus ?? primary.bidStatus,
+    education: [...new Set(group.flatMap((r) => r.entry.education ?? []))],
+    careerTimeline: dedupeCareer(group.flatMap((r) => r.entry.careerTimeline ?? [])),
+    lastVerifiedDate: dates[dates.length - 1] ?? primary.lastVerifiedDate,
+    trackRecord: dedupeTrackRecord(group.flatMap((r) => r.entry.trackRecord ?? [])),
+    pledges: dedupePledges(group.flatMap((r) => r.entry.pledges ?? [])),
+  };
+
+  return {
+    entry,
+    photo: group.find((r) => r.photo)?.photo ?? null,
+    events: dedupeEvents(group.flatMap((r) => r.events)),
+    pendingEvents: group.reduce((n, r) => n + r.pendingEvents, 0),
+    sourceFile:
+      group.find((r) => r.entry === primary)?.sourceFile ?? group[0].sourceFile,
+  };
+}
+
+function mergeRecordsByIdentity(records: NormalizedRecord[]): NormalizedRecord[] {
+  const groups = new Map<string, NormalizedRecord[]>();
+  for (const rec of records) {
+    const key = personIdentityKey(rec.entry.fullName);
+    const group = groups.get(key);
+    if (group) group.push(rec);
+    else groups.set(key, [rec]);
+  }
+
+  const merged: NormalizedRecord[] = [];
+  const crossListed: string[] = [];
+  for (const [key, group] of groups) {
+    if (group.length > 1) {
+      crossListed.push(
+        `${key} (${group
+          .map((r) => `${r.entry.slug} in ${r.sourceFile}`)
+          .join(", ")})`
+      );
+    }
+    merged.push(group.length === 1 ? group[0] : mergeSeedGroup(group));
+  }
+
+  if (crossListed.length > 0) {
+    console.log(
+      `[identity] merged ${crossListed.length} cross-listed person record(s):\n  - ${crossListed.join(
+        "\n  - "
+      )}`
+    );
+  }
+  return merged;
+}
+
 async function main() {
   const dataDir = path.join(process.cwd(), "src", "db", "data", "counties");
   if (!fs.existsSync(dataDir)) {
@@ -474,9 +665,8 @@ async function main() {
     aspirantsCount: number;
   }[] = [];
 
-  const seenSlugs = new Map<string, string>();
+  const allRecords: NormalizedRecord[] = [];
   const seenPledgeIds = new Map<string, string>();
-  const duplicateSlugs: string[] = [];
   const duplicatePledgeIds: string[] = [];
   const seenEventKeys = new Map<string, string>();
   const duplicateEvents: string[] = [];
@@ -494,12 +684,6 @@ async function main() {
     for (const rawEntry of parsed.leaders) {
       if (!rawEntry.slug || typeof rawEntry.slug !== "string") {
         throw new Error(`Missing or invalid slug in ${file}`);
-      }
-      const prevFile = seenSlugs.get(rawEntry.slug);
-      if (prevFile) {
-        duplicateSlugs.push(`${rawEntry.slug} (in ${prevFile} and ${file})`);
-      } else {
-        seenSlugs.set(rawEntry.slug, file);
       }
 
       if (Array.isArray(rawEntry.pledges)) {
@@ -519,7 +703,15 @@ async function main() {
       } else {
         const media = resolvePhoto(rawEntry.photo, `${file}:${rawEntry.slug}`);
         const ev = resolveEvents(rawEntry.events, rawEntry.slug, fileCountyCode, file);
-        verified.push({ entry: normalized, photo: media, events: ev.verified, pendingEvents: ev.pending });
+        const record: NormalizedRecord = {
+          entry: normalized,
+          photo: media,
+          events: ev.verified,
+          pendingEvents: ev.pending,
+          sourceFile: file,
+        };
+        verified.push(record);
+        allRecords.push(record);
       }
     }
 
@@ -528,20 +720,17 @@ async function main() {
       if (!asp.slug || typeof asp.slug !== "string") {
         throw new Error(`Missing or invalid aspirant slug in ${file}`);
       }
-      const prevFile = seenSlugs.get(asp.slug);
-      if (prevFile) {
-        duplicateSlugs.push(`${asp.slug} (in ${prevFile} and ${file})`);
-      } else {
-        seenSlugs.set(asp.slug, file);
-      }
       const media = resolvePhoto(asp.photo, `${file}:${asp.slug}`);
       const ev = resolveEvents(asp.events, asp.slug, fileCountyCode, file);
-      verified.push({
+      const record: NormalizedRecord = {
         entry: normalizeAspirant(asp, fallbackDate),
         photo: media,
         events: ev.verified,
         pendingEvents: ev.pending,
-      });
+        sourceFile: file,
+      };
+      verified.push(record);
+      allRecords.push(record);
     }
 
     // Duplicate natural keys for events would silently overwrite each other.
@@ -564,9 +753,26 @@ async function main() {
     loadedFiles.push({ file, parsed, countyLabel, verified, pendingCount, aspirantsCount });
   }
 
-  if (duplicateSlugs.length > 0) {
+  // Collapse cross-listed records that describe the same person into one
+  // canonical leader before upserting.
+  const mergedRecords = mergeRecordsByIdentity(allRecords);
+
+  // A slug that maps to two different people is a real conflict (the leaders
+  // table has a unique slug); same-person duplicates were merged above.
+  const slugIdentities = new Map<string, Set<string>>();
+  for (const rec of mergedRecords) {
+    const identities = slugIdentities.get(rec.entry.slug) ?? new Set<string>();
+    identities.add(personIdentityKey(rec.entry.fullName));
+    slugIdentities.set(rec.entry.slug, identities);
+  }
+  const conflictingSlugs = [...slugIdentities.entries()]
+    .filter(([, identities]) => identities.size > 1)
+    .map(([slug]) => slug);
+  if (conflictingSlugs.length > 0) {
     throw new Error(
-      `Duplicate leader slugs detected before upsert:\n  - ${duplicateSlugs.join("\n  - ")}`
+      `Leader slugs shared by different people detected before upsert:\n  - ${conflictingSlugs.join(
+        "\n  - "
+      )}`
     );
   }
 
@@ -583,13 +789,13 @@ async function main() {
   }
 
   if (validateOnly) {
-    const totalVerified = loadedFiles.reduce((acc, f) => acc + f.verified.length, 0);
     const totalPending = loadedFiles.reduce((acc, f) => acc + f.pendingCount, 0);
-    const totalPhotos = loadedFiles.reduce((acc, f) => acc + f.verified.filter((v) => v.photo).length, 0);
-    const totalEvents = loadedFiles.reduce((acc, f) => acc + f.verified.reduce((n, v) => n + v.events.length, 0), 0);
-    const totalPendingEvents = loadedFiles.reduce((acc, f) => acc + f.verified.reduce((n, v) => n + v.pendingEvents, 0), 0);
+    const totalPhotos = mergedRecords.filter((v) => v.photo).length;
+    const totalEvents = mergedRecords.reduce((n, v) => n + v.events.length, 0);
+    const totalPendingEvents = mergedRecords.reduce((n, v) => n + v.pendingEvents, 0);
+    const crossListed = allRecords.length - mergedRecords.length;
     console.log(
-      `Validation passed across ${loadedFiles.length} files: ${totalVerified} verified leaders, ${totalPending} pending slots, ${seenPledgeIds.size} pledges, ${totalPhotos} verified photos, ${totalEvents} verified campaign events (${totalPendingEvents} pending_review, not seeded), 0 duplicate slugs.`
+      `Validation passed across ${loadedFiles.length} files: ${mergedRecords.length} canonical leaders (${crossListed} cross-listed record(s) merged), ${totalPending} pending slots, ${seenPledgeIds.size} pledges, ${totalPhotos} verified photos, ${totalEvents} verified campaign events (${totalPendingEvents} pending_review, not seeded), 0 conflicting slugs.`
     );
     return;
   }
@@ -605,8 +811,15 @@ async function main() {
       `Processing ${countyLabel} (${file}) — ${verified.length} verified records (${pendingCount} pending skipped)…`
     );
 
-    for (const rec of verified) {
-      const entry = rec.entry;
+    if (parsed.pendingSlots && parsed.pendingSlots.length > 0) {
+      for (const slot of parsed.pendingSlots) {
+        console.log(`  [pending/unverified] ${slot.level}: ${slot.note}`);
+      }
+    }
+  }
+
+  for (const rec of mergedRecords) {
+    const entry = rec.entry;
       const [upserted] = await db
         .insert(leaders)
         .values({
@@ -736,13 +949,6 @@ async function main() {
         }
       }
     }
-
-    if (parsed.pendingSlots && parsed.pendingSlots.length > 0) {
-      for (const slot of parsed.pendingSlots) {
-        console.log(`  [pending/unverified] ${slot.level}: ${slot.note}`);
-      }
-    }
-  }
 
   console.log(
     `Done. Upserted ${leadersUpserted} leaders; inserted ${trackItemsInserted} track_record_items (${trackItemsSkipped} already existed); upserted ${eventsUpserted} verified campaign_events.`
