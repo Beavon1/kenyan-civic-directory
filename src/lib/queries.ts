@@ -215,9 +215,14 @@ export function applyDirectoryFilters(
   return directory.filter((card) => {
     const { leader } = card;
     if (f.seat && leader.vyingSeatLevel !== f.seat) return false;
-    if (f.status === "incumbents" && leader.currentRoleStatus !== "Incumbent") return false;
-    if (f.status === "aspirants" && leader.vyingSeatLevel === "Not Vying / Unconfirmed")
-      return false;
+    if (f.status === "incumbents" || f.status === "Incumbent") {
+      if (leader.officeStatus !== "incumbent" && leader.currentRoleStatus !== "Incumbent")
+        return false;
+    }
+    if (f.status === "aspirants" || f.status === "Declared 2027 Aspirant") {
+      if (!leader.aspirant2027 && leader.vyingSeatLevel === "Not Vying / Unconfirmed")
+        return false;
+    }
     if (f.tier === "verified" && card.tier !== "verified") return false;
     if (f.tier === "caution" && card.tier !== "caution") return false;
     if (f.county || f.constituency || f.ward) {

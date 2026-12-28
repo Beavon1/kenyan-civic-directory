@@ -11,7 +11,9 @@ type AreaLeader = Pick<
   | "vyingSeatLevel"
   | "vyingElectoralArea"
   | "iebcClearanceStatus"
->;
+> & {
+  officeStatus?: string;
+};
 
 /**
  * The two mandatory badges: where the leader leads TODAY vs where they are
@@ -25,25 +27,33 @@ export default function ElectoralBadges({
   variant?: "card" | "profile";
 }) {
   const notVying = leader.vyingSeatLevel === "Not Vying / Unconfirmed";
+  const isFormer =
+    leader.officeStatus === "former_officeholder" ||
+    leader.currentRoleStatus === "Former Officeholder";
+  const isNoSeat =
+    leader.officeStatus === "no_current_seat" ||
+    leader.currentRoleStatus === "No Current Seat";
+  const standingLabel = isFormer ? "Background" : isNoSeat ? "Standing" : "Currently";
+  const pillLabel = isFormer ? "Former Officeholder" : isNoSeat ? "No Current Seat" : leader.currentRoleStatus;
   const pad = variant === "profile" ? "px-3 py-2.5" : "px-2.5 py-1.5";
   const titleCls = variant === "profile" ? "text-[10px]" : "text-[8px]";
   const bodyCls = variant === "profile" ? "text-xs" : "text-[10px]";
 
   return (
     <div className={`grid gap-1.5 ${variant === "profile" ? "sm:grid-cols-2" : ""}`}>
-      {/* ── CURRENTLY ── */}
+      {/* ── CURRENTLY / BACKGROUND / STANDING ── */}
       <div
         className={`rounded-lg border border-slate-200 bg-slate-100/80 ${pad}`}
-        title="Where this person currently leads"
+        title={isFormer ? "Past office held (not currently sitting)" : isNoSeat ? "Holds no current elective office" : "Where this person currently leads"}
       >
         <p className={`flex items-center gap-1 font-black uppercase tracking-[0.14em] text-slate-500 ${titleCls}`}>
           <MapPin className="h-3 w-3" aria-hidden />
-          Currently
+          {standingLabel}
         </p>
         <p className={`mt-0.5 flex flex-wrap items-center gap-1.5 font-bold leading-snug text-slate-800 ${bodyCls}`}>
           <span className="line-clamp-2">{leader.currentPositionTitle}</span>
           <span className={`inline-flex items-center whitespace-nowrap rounded-full border px-1.5 py-0.5 text-[8px] font-black uppercase ${roleStatusTone(leader.currentRoleStatus)}`}>
-            {leader.currentRoleStatus}
+            {pillLabel}
           </span>
         </p>
         <p className="mt-0.5 line-clamp-1 text-[9px] font-semibold text-slate-500">

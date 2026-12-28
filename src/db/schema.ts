@@ -25,10 +25,13 @@ export const leaders = pgTable("leaders", {
   slug: text("slug").notNull().unique(),
   fullName: text("full_name").notNull(),
   photoUrl: text("photo_url").notNull().default(""),
-  photoSource: text("photo_source").notNull().default(""), // e.g. Wikimedia Commons, Government of Kenya
+  photoSource: text("photo_source").notNull().default("none"), // wikimedia | parliament_ke | county_assembly | official_press | none
   photoCredit: text("photo_credit").notNull().default(""), // photographer / rights holder
   photoVerifiedAt: timestamp("photo_verified_at", { withTimezone: true }), // null = not verified, never shown
+  photoStatus: text("photo_status").notNull().default("none"), // verified | unverified_portrait | none
   // ── CURRENT role (where they lead TODAY) ───────────────────────────
+  officeStatus: text("office_status").notNull().default("no_current_seat"), // incumbent | former_officeholder | no_current_seat
+  aspirant2027: boolean("aspirant_2027").notNull().default(false),
   seatLevel: text("seat_level").notNull(), // President | Governor | Senator | Woman Representative | MP | MCA
   currentRoleStatus: text("current_role_status").notNull(), // Incumbent | Former Officeholder | First-Time Aspirant | Appointed Official
   currentPositionTitle: text("current_position_title")

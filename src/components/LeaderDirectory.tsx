@@ -32,7 +32,15 @@ export default async function LeaderDirectory({
   const ward = pick(searchParams.ward);
   const tier = pick(searchParams.tier);
 
-  const directory = await getLeaderDirectory();
+  const directoryRaw = await getLeaderDirectory();
+  // Deduplicate by canonical slug so figures never appear as duplicate cards.
+  const seenSlugs = new Set<string>();
+  const directory = directoryRaw.filter((card) => {
+    const key = card.leader.slug;
+    if (seenSlugs.has(key)) return false;
+    seenSlugs.add(key);
+    return true;
+  });
   const filteredAll = applyDirectoryFilters(directory, {
     q: q || undefined,
     seat: seat || undefined,
