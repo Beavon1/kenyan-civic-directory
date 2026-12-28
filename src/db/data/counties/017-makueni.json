@@ -1,0 +1,132 @@
+{
+  "county_code": "017",
+  "county_name": "Makueni",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/makueni/) and VotePulse 2022 winners (https://votepulse.co.ke/kenya-elections/results/2022/president/makueni). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-017-governor-makueni-mutula-kilonzo-junior",
+      "full_name": "Mutula Kilonzo Junior",
+      "seat_level": "governor",
+      "county": "Makueni",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Makueni County; Gazette 9949)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/makueni/"
+    },
+    {
+      "slug": "ke-017-senator-makueni-daniel-kitonga-maanzo",
+      "full_name": "Daniel Kitonga Maanzo",
+      "seat_level": "senator",
+      "county": "Makueni",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Makueni County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/makueni/"
+    },
+    {
+      "slug": "ke-017-woman_rep-makueni-rose-museo-mumo",
+      "full_name": "Rose Museo Mumo",
+      "seat_level": "woman_rep",
+      "county": "Makueni",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Makueni County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/makueni/"
+    },
+    {
+      "slug": "ke-017-mp-kaiti-joshua-kivinda-kimilu",
+      "full_name": "Joshua Kivinda Kimilu",
+      "seat_level": "mp",
+      "county": "Makueni",
+      "constituency": "Kaiti",
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Makueni County)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/makueni/"
+    },
+    {
+      "slug": "ke-017-mp-kibwezi-east-jessica-nduku-kiko-mbalu",
+      "full_name": "Jessica Nduku Kiko Mbalu",
+      "seat_level": "mp",
+      "county": "Makueni",
+      "constituency": "Kibwezi East",
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Makueni County)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/makueni/"
+    },
+    {
+      "slug": "ke-017-mp-kibwezi-west-eckomas-mwengi-mutuse",
+      "full_name": "Eckomas Mwengi Mutuse",
+      "seat_level": "mp",
+      "county": "Makueni",
+      "constituency": "Kibwezi West",
+      "ward": null,
+      "party_or_movement": "MCCP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Makueni County)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/makueni/"
+    },
+    {
+      "slug": "ke-017-mp-kilome-thuddeus-kithua-nzambia",
+      "full_name": "Thuddeus Kithua Nzambia",
+      "seat_level": "mp",
+      "county": "Makueni",
+      "constituency": "Kilome",
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Makueni County)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/makueni/"
+    },
+    {
+      "slug": "ke-017-mp-makueni-suzanne-ndunge-kiamba",
+      "full_name": "Suzanne Ndunge Kiamba",
+      "seat_level": "mp",
+      "county": "Makueni",
+      "constituency": "Makueni",
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Makueni County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/makueni/"
+    },
+    {
+      "slug": "ke-017-mp-mbooni-erastus-kivasu-nzioka",
+      "full_name": "Erastus Kivasu Nzioka",
+      "seat_level": "mp",
+      "county": "Makueni",
+      "constituency": "Mbooni",
+      "ward": null,
+      "party_or_movement": "WDM-K",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Makueni County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/makueni/"
+    },
+    {
+      "slug": "ke-017-mca-makueni-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Makueni",
+      "constituency": null,
+      "ward": "All 30 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

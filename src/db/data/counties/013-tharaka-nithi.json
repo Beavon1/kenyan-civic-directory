@@ -1,0 +1,97 @@
+{
+  "county_code": "013",
+  "county_name": "Tharaka-Nithi",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/tharaka-nithi/), VotePulse 2022 winners (https://votepulse.co.ke/kenya-elections/leaders), and Tharaka Nithi County Government profile (https://tharakanithi.go.ke/governor/). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-013-governor-tharaka-nithi-onesmus-muthomi-njuki",
+      "full_name": "Onesmus Muthomi Njuki",
+      "seat_level": "governor",
+      "county": "Tharaka-Nithi",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Tharaka Nithi County Government (The Governor)",
+      "source_url": "https://tharakanithi.go.ke/governor/",
+      "bio_summary": "Onesmus Muthomi Njuki is the second and incumbent Governor of Tharaka-Nithi County (UDA), serving his second term after re-election in 2022."
+    },
+    {
+      "slug": "ke-013-senator-tharaka-nithi-mwenda-julius-gataya",
+      "full_name": "Mwenda Julius Gataya",
+      "seat_level": "senator",
+      "county": "Tharaka-Nithi",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Tharaka Nithi County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/tharaka-nithi/"
+    },
+    {
+      "slug": "ke-013-woman_rep-tharaka-nithi-susan-ngugi-nduyo",
+      "full_name": "Susan Ngugi Nduyo",
+      "seat_level": "woman_rep",
+      "county": "Tharaka-Nithi",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "TSP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Tharaka Nithi County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/tharaka-nithi/"
+    },
+    {
+      "slug": "ke-013-mp-chuka-igambangombe-patrick-munene-ntwiga",
+      "full_name": "Patrick Munene Ntwiga",
+      "seat_level": "mp",
+      "county": "Tharaka-Nithi",
+      "constituency": "Chuka/Igambang'ombe",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Tharaka Nithi County)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/tharaka-nithi/"
+    },
+    {
+      "slug": "ke-013-mp-maara-japhet-miriti-kareke-mbiuki",
+      "full_name": "Japhet Miriti Kareke Mbiuki",
+      "seat_level": "mp",
+      "county": "Tharaka-Nithi",
+      "constituency": "Maara",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Tharaka Nithi County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/tharaka-nithi/"
+    },
+    {
+      "slug": "ke-013-mp-tharaka-george-gitonga-murugara",
+      "full_name": "George Gitonga Murugara",
+      "seat_level": "mp",
+      "county": "Tharaka-Nithi",
+      "constituency": "Tharaka",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Tharaka Nithi County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/tharaka-nithi/"
+    },
+    {
+      "slug": "ke-013-mca-tharaka-nithi-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Tharaka-Nithi",
+      "constituency": null,
+      "ward": "All 15 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
