@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    // Verified leader photos are only rendered from these origins (see src/lib/media.ts).
+    remotePatterns: [
+      { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/**" },
+    ],
+  },
   async headers() {
     return [
       {

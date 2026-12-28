@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { and, eq } from "drizzle-orm";
 import { getDb, getPool } from "./index";
-import { leaders, trackRecordItems, type ElectoralArea } from "./schema";
+import { campaignEvents, leaders, trackRecordItems, type ElectoralArea } from "./schema";
 
 interface SeedPledge {
   pledge_id: string;
@@ -36,6 +36,55 @@ interface SeedTrackItem {
   verificationStatus: "Verified" | "Disputed";
 }
 
+/* ── Optional media: leader photo + campaign events ─────────────────── */
+// Photos only render when verification_status is "verified" AND verified_at is set.
+interface RawPhoto {
+  url: string;
+  source: string;
+  credit?: string;
+  verified_at?: string;
+  verification_status: "verified" | "pending_review";
+}
+
+// Events only reach the database when verification_status is "verified".
+interface RawCampaignEvent {
+  title: string;
+  event_type: string;
+  event_date: string; // YYYY-MM-DD
+  status: "completed" | "upcoming" | "postponed" | "unconfirmed";
+  county_code?: string; // 3-digit code; defaults to the file's county_code
+  venue?: string;
+  summary?: string;
+  source_url: string;
+  verification_status: "verified" | "pending_review";
+}
+
+interface ResolvedPhoto {
+  url: string;
+  source: string;
+  credit: string;
+  verifiedAt: string;
+}
+
+interface ResolvedEvent {
+  leaderSlug: string;
+  title: string;
+  eventType: string;
+  eventDate: string;
+  status: RawCampaignEvent["status"];
+  countyCode: string;
+  venue: string;
+  summary: string;
+  sourceUrl: string;
+}
+
+interface VerifiedRecord {
+  entry: SeedLeaderCamel;
+  photo: ResolvedPhoto | null;
+  events: ResolvedEvent[];
+  pendingEvents: number;
+}
+
 interface SeedLeaderCamel {
   slug: string;
   fullName: string;
@@ -55,6 +104,8 @@ interface SeedLeaderCamel {
   lastVerifiedDate: string;
   trackRecord?: SeedTrackItem[];
   pledges?: SeedPledge[];
+  photo?: RawPhoto;
+  events?: RawCampaignEvent[];
 }
 
 interface SeedLeaderSnake {
@@ -73,6 +124,8 @@ interface SeedLeaderSnake {
   photo_url?: string;
   bio_summary?: string;
   pledges?: SeedPledge[];
+  photo?: RawPhoto;
+  events?: RawCampaignEvent[];
 }
 
 interface SeedAspirant {
@@ -87,6 +140,8 @@ interface SeedAspirant {
   source_url: string;
   bio_summary?: string;
   photo_url?: string;
+  photo?: RawPhoto;
+  events?: RawCampaignEvent[];
 }
 
 interface CountySeedFile {
@@ -279,6 +334,80 @@ function normalizeLeader(
   };
 }
 
+/* ── Media validation (photos + events) ─────────────────────────────── */
+const PLACEHOLDER_RE = /\bsample\b|placeholder|lorem ipsum/i;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const EVENT_STATUSES: RawCampaignEvent["status"][] = ["completed", "upcoming", "postponed", "unconfirmed"];
+
+function isHttpsUrl(v: string | undefined): boolean {
+  if (!v) return false;
+  try {
+    return new URL(v).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function assertNoPlaceholder(where: string, text: string) {
+  if (PLACEHOLDER_RE.test(text)) {
+    throw new Error(`${where}: placeholder text is not allowed in seed data ("${text.slice(0, 80)}")`);
+  }
+}
+
+function resolvePhoto(raw: RawPhoto | undefined, where: string): ResolvedPhoto | null {
+  if (!raw || raw.verification_status !== "verified") return null;
+  if (!isHttpsUrl(raw.url)) throw new Error(`${where}: photo.url must be an https URL`);
+  if (!raw.source?.trim()) throw new Error(`${where}: photo.source is required for verified photos`);
+  if (!raw.verified_at || !DATE_RE.test(raw.verified_at)) {
+    throw new Error(`${where}: photo.verified_at (YYYY-MM-DD) is required for verified photos`);
+  }
+  assertNoPlaceholder(`${where} photo`, [raw.url, raw.source, raw.credit ?? ""].join(" "));
+  return { url: raw.url, source: raw.source, credit: raw.credit ?? "", verifiedAt: raw.verified_at };
+}
+
+function resolveEvents(
+  raw: RawCampaignEvent[] | undefined,
+  leaderSlug: string,
+  fileCountyCode: string,
+  where: string
+): { verified: ResolvedEvent[]; pending: number } {
+  const verified: ResolvedEvent[] = [];
+  let pending = 0;
+  for (const ev of raw ?? []) {
+    const label = `${where} event "${ev.title}" (${leaderSlug})`;
+    if (!ev.title?.trim()) throw new Error(`${label}: title is required`);
+    if (!ev.event_type?.trim()) throw new Error(`${label}: event_type is required`);
+    if (!DATE_RE.test(ev.event_date ?? "")) throw new Error(`${label}: event_date must be YYYY-MM-DD`);
+    if (!EVENT_STATUSES.includes(ev.status)) {
+      throw new Error(`${label}: status must be one of ${EVENT_STATUSES.join(", ")}`);
+    }
+    if (!["verified", "pending_review"].includes(ev.verification_status)) {
+      throw new Error(`${label}: verification_status must be verified or pending_review`);
+    }
+    const countyCode = ev.county_code ?? fileCountyCode;
+    if (countyCode && !/^\d{3}$/.test(countyCode)) throw new Error(`${label}: county_code must be 3 digits`);
+    if (!isHttpsUrl(ev.source_url)) throw new Error(`${label}: source_url must be an https URL`);
+    assertNoPlaceholder(label, [ev.title, ev.event_type, ev.venue ?? "", ev.summary ?? "", ev.source_url].join(" "));
+
+    if (ev.verification_status !== "verified") {
+      pending++;
+      continue;
+    }
+    verified.push({
+      leaderSlug,
+      title: ev.title.trim(),
+      eventType: ev.event_type.trim(),
+      eventDate: ev.event_date,
+      status: ev.status,
+      countyCode,
+      venue: ev.venue ?? "",
+      summary: ev.summary ?? "",
+      sourceUrl: ev.source_url,
+    });
+  }
+  return { verified, pending };
+}
+
 async function main() {
   const dataDir = path.join(process.cwd(), "src", "db", "data", "counties");
   if (!fs.existsSync(dataDir)) {
@@ -309,7 +438,7 @@ async function main() {
     file: string;
     parsed: CountySeedFile;
     countyLabel: string;
-    verified: SeedLeaderCamel[];
+    verified: VerifiedRecord[];
     pendingCount: number;
     aspirantsCount: number;
   }[] = [];
@@ -318,6 +447,8 @@ async function main() {
   const seenPledgeIds = new Map<string, string>();
   const duplicateSlugs: string[] = [];
   const duplicatePledgeIds: string[] = [];
+  const seenEventKeys = new Map<string, string>();
+  const duplicateEvents: string[] = [];
 
   for (const { label: file, fullPath: filePath } of fileEntries) {
     const raw = fs.readFileSync(filePath, "utf8");
@@ -325,8 +456,9 @@ async function main() {
     const countyLabel = parsed.county_name ?? parsed.county ?? file;
     const fallbackDate = parsed.last_verified_date ?? new Date().toISOString().slice(0, 10);
 
-    const verified: SeedLeaderCamel[] = [];
+    const verified: VerifiedRecord[] = [];
     let pendingCount = 0;
+    const fileCountyCode = parsed.county_code ?? parsed.countyCode ?? "";
 
     for (const rawEntry of parsed.leaders) {
       if (!rawEntry.slug || typeof rawEntry.slug !== "string") {
@@ -354,7 +486,9 @@ async function main() {
       if (normalized === null) {
         pendingCount++;
       } else {
-        verified.push(normalized);
+        const media = resolvePhoto(rawEntry.photo, `${file}:${rawEntry.slug}`);
+        const ev = resolveEvents(rawEntry.events, rawEntry.slug, fileCountyCode, file);
+        verified.push({ entry: normalized, photo: media, events: ev.verified, pendingEvents: ev.pending });
       }
     }
 
@@ -369,7 +503,27 @@ async function main() {
       } else {
         seenSlugs.set(asp.slug, file);
       }
-      verified.push(normalizeAspirant(asp, fallbackDate));
+      const media = resolvePhoto(asp.photo, `${file}:${asp.slug}`);
+      const ev = resolveEvents(asp.events, asp.slug, fileCountyCode, file);
+      verified.push({
+        entry: normalizeAspirant(asp, fallbackDate),
+        photo: media,
+        events: ev.verified,
+        pendingEvents: ev.pending,
+      });
+    }
+
+    // Duplicate natural keys for events would silently overwrite each other.
+    for (const rec of verified) {
+      for (const ev of rec.events) {
+        const key = `${ev.leaderSlug}|${ev.title}|${ev.eventDate}`;
+        const prev = seenEventKeys.get(key);
+        if (prev) {
+          duplicateEvents.push(`${key} (in ${prev} and ${file})`);
+        } else {
+          seenEventKeys.set(key, file);
+        }
+      }
     }
 
     const aspirantsCount = aspirants.length;
@@ -385,6 +539,12 @@ async function main() {
     );
   }
 
+  if (duplicateEvents.length > 0) {
+    throw new Error(
+      `Duplicate campaign event keys (leader_slug + title + event_date) detected:\n  - ${duplicateEvents.join("\n  - ")}`
+    );
+  }
+
   if (duplicatePledgeIds.length > 0) {
     throw new Error(
       `Duplicate pledge_id values detected before upsert:\n  - ${duplicatePledgeIds.join("\n  - ")}`
@@ -394,8 +554,11 @@ async function main() {
   if (validateOnly) {
     const totalVerified = loadedFiles.reduce((acc, f) => acc + f.verified.length, 0);
     const totalPending = loadedFiles.reduce((acc, f) => acc + f.pendingCount, 0);
+    const totalPhotos = loadedFiles.reduce((acc, f) => acc + f.verified.filter((v) => v.photo).length, 0);
+    const totalEvents = loadedFiles.reduce((acc, f) => acc + f.verified.reduce((n, v) => n + v.events.length, 0), 0);
+    const totalPendingEvents = loadedFiles.reduce((acc, f) => acc + f.verified.reduce((n, v) => n + v.pendingEvents, 0), 0);
     console.log(
-      `Validation passed across ${loadedFiles.length} files: ${totalVerified} verified leaders, ${totalPending} pending slots, ${seenPledgeIds.size} pledges, 0 duplicate slugs.`
+      `Validation passed across ${loadedFiles.length} files: ${totalVerified} verified leaders, ${totalPending} pending slots, ${seenPledgeIds.size} pledges, ${totalPhotos} verified photos, ${totalEvents} verified campaign events (${totalPendingEvents} pending_review, not seeded), 0 duplicate slugs.`
     );
     return;
   }
@@ -404,19 +567,24 @@ async function main() {
   let leadersUpserted = 0;
   let trackItemsInserted = 0;
   let trackItemsSkipped = 0;
+  let eventsUpserted = 0;
 
   for (const { file, parsed, countyLabel, verified, pendingCount } of loadedFiles) {
     console.log(
       `Processing ${countyLabel} (${file}) — ${verified.length} verified records (${pendingCount} pending skipped)…`
     );
 
-    for (const entry of verified) {
+    for (const rec of verified) {
+      const entry = rec.entry;
       const [upserted] = await db
         .insert(leaders)
         .values({
           slug: entry.slug,
           fullName: entry.fullName,
-          photoUrl: entry.photoUrl ?? "",
+          photoUrl: rec.photo?.url ?? entry.photoUrl ?? "",
+          photoSource: rec.photo?.source ?? "",
+          photoCredit: rec.photo?.credit ?? "",
+          photoVerifiedAt: rec.photo ? new Date(`${rec.photo.verifiedAt}T00:00:00Z`) : null,
           seatLevel: entry.seatLevel,
           currentRoleStatus: entry.currentRoleStatus,
           currentPositionTitle: entry.currentPositionTitle,
@@ -435,6 +603,10 @@ async function main() {
           target: leaders.slug,
           set: {
             fullName: entry.fullName,
+            photoUrl: rec.photo?.url ?? entry.photoUrl ?? "",
+            photoSource: rec.photo?.source ?? "",
+            photoCredit: rec.photo?.credit ?? "",
+            photoVerifiedAt: rec.photo ? new Date(`${rec.photo.verifiedAt}T00:00:00Z`) : null,
             seatLevel: entry.seatLevel,
             currentRoleStatus: entry.currentRoleStatus,
             currentPositionTitle: entry.currentPositionTitle,
@@ -453,6 +625,36 @@ async function main() {
         .returning({ id: leaders.id, slug: leaders.slug });
 
       leadersUpserted++;
+
+      for (const ev of rec.events) {
+        await db
+          .insert(campaignEvents)
+          .values({
+            leaderSlug: ev.leaderSlug,
+            title: ev.title,
+            eventType: ev.eventType,
+            eventDate: ev.eventDate,
+            status: ev.status,
+            countyCode: ev.countyCode,
+            venue: ev.venue,
+            summary: ev.summary,
+            sourceUrl: ev.sourceUrl,
+            verificationStatus: "verified",
+          })
+          .onConflictDoUpdate({
+            target: [campaignEvents.leaderSlug, campaignEvents.title, campaignEvents.eventDate],
+            set: {
+              eventType: ev.eventType,
+              status: ev.status,
+              countyCode: ev.countyCode,
+              venue: ev.venue,
+              summary: ev.summary,
+              sourceUrl: ev.sourceUrl,
+              verificationStatus: "verified",
+            },
+          });
+        eventsUpserted++;
+      }
 
       if (entry.trackRecord && entry.trackRecord.length > 0) {
         for (const item of entry.trackRecord) {
@@ -506,7 +708,7 @@ async function main() {
   }
 
   console.log(
-    `Done. Upserted ${leadersUpserted} leaders; inserted ${trackItemsInserted} track_record_items (${trackItemsSkipped} already existed).`
+    `Done. Upserted ${leadersUpserted} leaders; inserted ${trackItemsInserted} track_record_items (${trackItemsSkipped} already existed); upserted ${eventsUpserted} verified campaign_events.`
   );
   await getPool().end();
 }

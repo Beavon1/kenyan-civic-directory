@@ -7,6 +7,7 @@ import {
   boolean,
   jsonb,
   date,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 export interface ElectoralArea {
@@ -24,6 +25,9 @@ export const leaders = pgTable("leaders", {
   slug: text("slug").notNull().unique(),
   fullName: text("full_name").notNull(),
   photoUrl: text("photo_url").notNull().default(""),
+  photoSource: text("photo_source").notNull().default(""), // e.g. Wikimedia Commons, Government of Kenya
+  photoCredit: text("photo_credit").notNull().default(""), // photographer / rights holder
+  photoVerifiedAt: timestamp("photo_verified_at", { withTimezone: true }), // null = not verified, never shown
   // ── CURRENT role (where they lead TODAY) ───────────────────────────
   seatLevel: text("seat_level").notNull(), // President | Governor | Senator | Woman Representative | MP | MCA
   currentRoleStatus: text("current_role_status").notNull(), // Incumbent | Former Officeholder | First-Time Aspirant | Appointed Official
@@ -115,6 +119,33 @@ export const rumoursClaims = pgTable("rumours_claims", {
   sourceUrl: text("source_url").notNull().default(""),
 });
 
+/* ── Campaign trails & events ────────────────────────────────────────── */
+export const campaignEvents = pgTable(
+  "campaign_events",
+  {
+    id: serial("id").primaryKey(),
+    leaderSlug: text("leader_slug").notNull(),
+    title: text("title").notNull(),
+    eventType: text("event_type").notNull(), // Rally | Town Hall | Tour | Media Interview | Debate | Launch | Other
+    eventDate: date("event_date").notNull(),
+    status: text("status").notNull(), // completed | upcoming | postponed | unconfirmed
+    countyCode: text("county_code").notNull().default(""),
+    venue: text("venue").notNull().default(""),
+    summary: text("summary").notNull().default(""),
+    sourceUrl: text("source_url").notNull().default(""),
+    verificationStatus: text("verification_status").notNull(), // verified | pending_review
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    // Natural key used by seed-all.ts for idempotent upserts.
+    leaderEventKey: uniqueIndex("campaign_events_leader_title_date_uq").on(
+      t.leaderSlug,
+      t.title,
+      t.eventDate
+    ),
+  })
+);
+
 /* ── Public submissions ──────────────────────────────────────────────── */
 export const publicSubmissions = pgTable("public_submissions", {
   id: serial("id").primaryKey(),
@@ -135,3 +166,4 @@ export type CourtCase = typeof courtCases.$inferSelect;
 export type DailyActivity = typeof dailyActivity.$inferSelect;
 export type RumourClaim = typeof rumoursClaims.$inferSelect;
 export type PublicSubmission = typeof publicSubmissions.$inferSelect;
+export type CampaignEvent = typeof campaignEvents.$inferSelect;
