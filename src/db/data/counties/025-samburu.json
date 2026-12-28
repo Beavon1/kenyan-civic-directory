@@ -1,0 +1,116 @@
+{
+  "county_code": "025",
+  "county_name": "Samburu",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 3 constituency MPs verified from IEBC 2022 General Election Gazette declarations compiled on VotePulse (https://votepulse.co.ke/kenya-elections/leaders). Ward MCAs remain pending_gazette_import until full Samburu County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-025-governor-samburu-jonathan-lati-lelelit",
+      "full_name": "Jonathan Lati Lelelit",
+      "seat_level": "governor",
+      "county": "Samburu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9949)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/samburu",
+      "pledges": [
+        {
+          "pledge_id": "samburu-025-pending-bills-settlement",
+          "sector": "Public Finance",
+          "promise": "Conduct a forensic audit of inherited pending bills and settle only genuine, verified debts owed to suppliers and contractors.",
+          "status": "stalled",
+          "evidence_summary": "Controller of Budget reported Samburu County had KES 790.9 million in outstanding pending bills as of 30 September 2022, with only KES 3.64 million settled during the quarter; Governor Lelelit ordered a forensic audit and vowed to pay only genuine debts.",
+          "source_name": "Daily Nation citing Controller of Budget report (December 2022)",
+          "source_url": "https://nation.africa/kenya/counties/samburu/controller-of-budget-flags-worsening-pending-bills-in-samburu-4069506"
+        },
+        {
+          "pledge_id": "samburu-025-own-source-revenue",
+          "sector": "Public Finance",
+          "promise": "Expand and strengthen own-source revenue collection to reduce reliance on the national equitable share.",
+          "status": "completed",
+          "evidence_summary": "Controller of Budget FY 2023/24 data showed Samburu County collected 90.7% of its annual own-source revenue target, among the highest-performing counties nationally.",
+          "source_name": "Nation citing Controller of Budget County Budget Implementation Review (June 2024)",
+          "source_url": "https://nation.africa/kenya/counties/report-low-tax-incomes-messing-county-finances--4663300"
+        }
+      ]
+    },
+    {
+      "slug": "ke-025-senator-samburu-steve-ltumbesi-lelegwe",
+      "full_name": "Steve Ltumbesi Lelegwe",
+      "seat_level": "senator",
+      "county": "Samburu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9955)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/samburu"
+    },
+    {
+      "slug": "ke-025-woman_rep-samburu-pauline-lenguris",
+      "full_name": "Pauline Lenguris",
+      "seat_level": "woman_rep",
+      "county": "Samburu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9951)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/samburu"
+    },
+    {
+      "slug": "ke-025-mp-samburu-north-dominic-eli-letipila",
+      "full_name": "Dominic Eli Letipila",
+      "seat_level": "mp",
+      "county": "Samburu",
+      "constituency": "Samburu North",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-025-mp-samburu-east-jackson-lekumontare-lentoijoni",
+      "full_name": "Jackson Lekumontare Lentoijoni",
+      "seat_level": "mp",
+      "county": "Samburu",
+      "constituency": "Samburu East",
+      "ward": null,
+      "party_or_movement": "KANU",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-025-mp-samburu-west-josephine-naisula-lesuuda",
+      "full_name": "Josephine Naisula Lesuuda",
+      "seat_level": "mp",
+      "county": "Samburu",
+      "constituency": "Samburu West",
+      "ward": null,
+      "party_or_movement": "KANU",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-025-mca-samburu-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Samburu",
+      "constituency": null,
+      "ward": "All 15 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

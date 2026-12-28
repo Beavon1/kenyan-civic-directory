@@ -1,0 +1,152 @@
+{
+  "county_code": "033",
+  "county_name": "Narok",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 6 constituency MPs verified from IEBC 2022 General Election Gazette declarations compiled on VotePulse (https://votepulse.co.ke/kenya-elections/leaders). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-033-governor-narok-patrick-keturet-ole-ntutu",
+      "full_name": "Patrick Keturet Ole Ntutu",
+      "seat_level": "governor",
+      "county": "Narok",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9949)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/narok",
+      "pledges": [
+        {
+          "pledge_id": "narok-033-own-source-revenue",
+          "sector": "Public Finance",
+          "promise": "Expand own-source revenue collection toward the county's annual target.",
+          "status": "in_progress",
+          "evidence_summary": "Controller of Budget reported Narok County targeted KES 4.8 billion in own-source revenue and collected KES 2.9 billion (about 60%), among the better-performing counties.",
+          "source_name": "Eastleigh Voice citing Controller of Budget report (December 2024)",
+          "source_url": "https://eastleighvoice.co.ke/county%20governments/100561/controller-of-budget-report-shows-counties-failed-to-meet-set-revenue-targets"
+        },
+        {
+          "pledge_id": "narok-033-development-budget-absorption",
+          "sector": "Public Finance",
+          "promise": "Increase absorption and execution of the approved development budget to deliver physical projects.",
+          "status": "completed",
+          "evidence_summary": "Controller of Budget reported Narok County achieved the highest development budget absorption rate nationally at 54.4% in the first half of FY 2023/24.",
+          "source_name": "Africa Check citing Controller of Budget County Budget Implementation Review (2024)",
+          "source_url": "https://africacheck.org/sites/default/files/media/documents/2024-04/Kenya%20county%20budgets%20-2023-24-COB.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "ke-033-senator-narok-ledama-ole-kina",
+      "full_name": "Ledama Ole Kina",
+      "seat_level": "senator",
+      "county": "Narok",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9955)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/narok"
+    },
+    {
+      "slug": "ke-033-woman_rep-narok-rebecca-noonaishi-tonkei",
+      "full_name": "Rebecca Noonaishi Tonkei",
+      "seat_level": "woman_rep",
+      "county": "Narok",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9951)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/narok"
+    },
+    {
+      "slug": "ke-033-mp-kilgoris-julius-lekakeny-ole-sunkuli",
+      "full_name": "Julius Lekakeny Ole Sunkuli",
+      "seat_level": "mp",
+      "county": "Narok",
+      "constituency": "Kilgoris",
+      "ward": null,
+      "party_or_movement": "KANU",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-033-mp-emurua-dikirr-johana-ngeno-kipyegon",
+      "full_name": "Johana Ng'eno Kipyegon",
+      "seat_level": "mp",
+      "county": "Narok",
+      "constituency": "Emurua Dikirr",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-033-mp-narok-north-agnes-mantaine-pareyio",
+      "full_name": "Agnes Mantaine Pareyio",
+      "seat_level": "mp",
+      "county": "Narok",
+      "constituency": "Narok North",
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-033-mp-narok-east-lemanken-aramat",
+      "full_name": "Lemanken Aramat",
+      "seat_level": "mp",
+      "county": "Narok",
+      "constituency": "Narok East",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-033-mp-narok-south-ole-ntutu-kitilai",
+      "full_name": "Ole Ntutu Kitilai",
+      "seat_level": "mp",
+      "county": "Narok",
+      "constituency": "Narok South",
+      "ward": null,
+      "party_or_movement": "IND",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-033-mp-narok-west-gabriel-koshal-tongoyo",
+      "full_name": "Gabriel Koshal Tongoyo",
+      "seat_level": "mp",
+      "county": "Narok",
+      "constituency": "Narok West",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-033-mca-narok-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Narok",
+      "constituency": null,
+      "ward": "All 30 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

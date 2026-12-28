@@ -1,0 +1,212 @@
+{
+  "county_code": "032",
+  "county_name": "Nakuru",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 11 constituency MPs verified from IEBC 2022 General Election Gazette declarations compiled on VotePulse (https://votepulse.co.ke/kenya-elections/leaders). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-032-governor-nakuru-susan-kihika",
+      "full_name": "Susan Kihika",
+      "seat_level": "governor",
+      "county": "Nakuru",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9949)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/nakuru",
+      "pledges": [
+        {
+          "pledge_id": "nakuru-032-own-source-revenue",
+          "sector": "Public Finance",
+          "promise": "Expand own-source revenue collection toward the county's annual target.",
+          "status": "stalled",
+          "evidence_summary": "Controller of Budget reported Nakuru County targeted KES 2.2 billion in own-source revenue but collected only KES 600.8 million, a significant shortfall.",
+          "source_name": "Eastleigh Voice citing Controller of Budget report (December 2024)",
+          "source_url": "https://eastleighvoice.co.ke/county%20governments/100561/controller-of-budget-report-shows-counties-failed-to-meet-set-revenue-targets"
+        },
+        {
+          "pledge_id": "nakuru-032-overall-budget-absorption",
+          "sector": "Public Finance",
+          "promise": "Improve overall budget absorption and execution of the approved county budget.",
+          "status": "stalled",
+          "evidence_summary": "Controller of Budget reported Nakuru County achieved only a 30.5% overall budget absorption rate in the first half of FY 2023/24, below the national average.",
+          "source_name": "Africa Check citing Controller of Budget County Budget Implementation Review (2024)",
+          "source_url": "https://africacheck.org/sites/default/files/media/documents/2024-04/Kenya%20county%20budgets%20-2023-24-COB.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "ke-032-senator-nakuru-tabitha-karanja",
+      "full_name": "Tabitha Karanja",
+      "seat_level": "senator",
+      "county": "Nakuru",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9955)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/nakuru"
+    },
+    {
+      "slug": "ke-032-woman_rep-nakuru-liza-chepkorir-chelule",
+      "full_name": "Liza Chepkorir Chelule",
+      "seat_level": "woman_rep",
+      "county": "Nakuru",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9951)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/nakuru"
+    },
+    {
+      "slug": "ke-032-mp-molo-francis-kuria-kimani",
+      "full_name": "Francis Kuria Kimani",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Molo",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-njoro-charity-kathambi-chepkwony",
+      "full_name": "Charity Kathambi Chepkwony",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Njoro",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-naivasha-jayne-wanjiru-njeri",
+      "full_name": "Jayne Wanjiru Njeri",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Naivasha",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-gilgil-martha-wangari-wanjira",
+      "full_name": "Martha Wangari Wanjira",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Gilgil",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-kuresoi-south-joseph-kipkosgei-tonui",
+      "full_name": "Joseph Kipkosgei Tonui",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Kuresoi South",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-kuresoi-north-alfred-kiprono-mutai",
+      "full_name": "Alfred Kiprono Mutai",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Kuresoi North",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-subukia-samuel-kinuthia-gachobe",
+      "full_name": "Samuel Kinuthia Gachobe",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Subukia",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-rongai-paul-chebor",
+      "full_name": "Paul Chebor",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Rongai",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-bahati-irene-njoki-mrembo",
+      "full_name": "Irene Njoki Mrembo",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Bahati",
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-nakuru-town-west-samwel-arama",
+      "full_name": "Samwel Arama",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Nakuru Town West",
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mp-nakuru-town-east-david-gikaria",
+      "full_name": "David Gikaria",
+      "seat_level": "mp",
+      "county": "Nakuru",
+      "constituency": "Nakuru Town East",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-032-mca-nakuru-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Nakuru",
+      "constituency": null,
+      "ward": "All 55 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

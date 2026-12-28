@@ -1,0 +1,152 @@
+{
+  "county_code": "029",
+  "county_name": "Nandi",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 6 constituency MPs verified from IEBC 2022 General Election Gazette declarations compiled on VotePulse (https://votepulse.co.ke/kenya-elections/leaders). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-029-governor-nandi-stephen-kipyego-sang",
+      "full_name": "Stephen Kipyego Sang",
+      "seat_level": "governor",
+      "county": "Nandi",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9949)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/nandi",
+      "pledges": [
+        {
+          "pledge_id": "nandi-029-own-source-revenue",
+          "sector": "Public Finance",
+          "promise": "Strengthen own-source revenue collection toward the county's annual target.",
+          "status": "completed",
+          "evidence_summary": "Controller of Budget FY 2023/24 data showed Nandi County collected 81.1% of its annual own-source revenue target, among the higher-performing counties.",
+          "source_name": "Controller of Budget County Budget Implementation Review (FY 2023/24)",
+          "source_url": "https://machakosassembly.go.ke/wp-content/uploads/2024/10/Summary-THE-BUDGET-AND-APPROPRIATIONS-COMMITTEES-FIRST-REPORT.pdf"
+        },
+        {
+          "pledge_id": "nandi-029-overall-budget-absorption",
+          "sector": "Public Finance",
+          "promise": "Improve overall budget absorption and execution of the approved county budget.",
+          "status": "in_progress",
+          "evidence_summary": "Controller of Budget reported Nandi County achieved a 57.9% overall budget absorption rate, among the higher-performing counties for FY 2023/24.",
+          "source_name": "Controller of Budget County Budget Implementation Review (FY 2023/24)",
+          "source_url": "https://machakosassembly.go.ke/wp-content/uploads/2024/10/Summary-THE-BUDGET-AND-APPROPRIATIONS-COMMITTEES-FIRST-REPORT.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "ke-029-senator-nandi-samson-k-cherarkey",
+      "full_name": "Samson K Cherarkey",
+      "seat_level": "senator",
+      "county": "Nandi",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9955)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/nandi"
+    },
+    {
+      "slug": "ke-029-woman_rep-nandi-cynthia-jepkosgei-muge",
+      "full_name": "Cynthia Jepkosgei Muge",
+      "seat_level": "woman_rep",
+      "county": "Nandi",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9951)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/nandi"
+    },
+    {
+      "slug": "ke-029-mp-tinderet-julius-meli-kipbiwot",
+      "full_name": "Julius Meli Kipbiwot",
+      "seat_level": "mp",
+      "county": "Nandi",
+      "constituency": "Tinderet",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-029-mp-aldai-marianne-jebet-kitany",
+      "full_name": "Marianne Jebet Kitany",
+      "seat_level": "mp",
+      "county": "Nandi",
+      "constituency": "Aldai",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-029-mp-nandi-hills-bernard-kibor-kitur",
+      "full_name": "Bernard Kibor Kitur",
+      "seat_level": "mp",
+      "county": "Nandi",
+      "constituency": "Nandi Hills",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-029-mp-chesumei-paul-kibichy-biego",
+      "full_name": "Paul Kibichy Biego",
+      "seat_level": "mp",
+      "county": "Nandi",
+      "constituency": "Chesumei",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-029-mp-emgwen-josses-kiptoo-kosgey",
+      "full_name": "Josses Kiptoo Kosgey",
+      "seat_level": "mp",
+      "county": "Nandi",
+      "constituency": "Emgwen",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-029-mp-mosop-abraham-kipsang-kirwa",
+      "full_name": "Abraham Kipsang Kirwa",
+      "seat_level": "mp",
+      "county": "Nandi",
+      "constituency": "Mosop",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-029-mca-nandi-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Nandi",
+      "constituency": null,
+      "ward": "All 30 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
