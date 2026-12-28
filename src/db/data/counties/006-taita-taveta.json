@@ -1,0 +1,108 @@
+{
+  "county_code": "006",
+  "county_name": "Taita Taveta",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 4 constituency MPs verified from IEBC 2022 Gazette declarations via VotePulse, Kenya News Agency, and The Star. Ward MCAs remain pending_gazette_import until full Taita Taveta County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-006-governor-taita-taveta-andrew-mwadime",
+      "full_name": "Andrew Mwadime",
+      "seat_level": "governor",
+      "county": "Taita Taveta",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "Independent",
+      "term_status": "incumbent",
+      "source_name": "Kenya News Agency / IEBC 2022 Gazette",
+      "source_url": "https://www.kenyanews.go.ke/samboja-loses-governors-seat-congratulates-the-winner/"
+    },
+    {
+      "slug": "ke-006-senator-taita-taveta-johnes-mwashushe-mwaruma",
+      "full_name": "Johnes Mwashushe Mwaruma",
+      "seat_level": "senator",
+      "county": "Taita Taveta",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/leaders"
+    },
+    {
+      "slug": "ke-006-woman_rep-taita-taveta-lydia-haika-mnene-mizighi",
+      "full_name": "Lydia Haika Mnene Mizighi",
+      "seat_level": "woman_rep",
+      "county": "Taita Taveta",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/leaders"
+    },
+    {
+      "slug": "ke-006-mp-taveta-john-bwire-okano",
+      "full_name": "John Bwire Okano",
+      "seat_level": "mp",
+      "county": "Taita Taveta",
+      "constituency": "Taveta",
+      "ward": null,
+      "party_or_movement": "Wiper",
+      "term_status": "incumbent",
+      "source_name": "Kenya News Agency / IEBC 2022 Results",
+      "source_url": "https://www.kenyanews.go.ke/chome-wins-voi-mp-after-25-year-wait/"
+    },
+    {
+      "slug": "ke-006-mp-wundanyi-danson-mwashako-mwakuwona",
+      "full_name": "Danson Mwashako Mwakuwona",
+      "seat_level": "mp",
+      "county": "Taita Taveta",
+      "constituency": "Wundanyi",
+      "ward": null,
+      "party_or_movement": "Wiper",
+      "term_status": "incumbent",
+      "source_name": "Kenya News Agency / IEBC 2022 Results",
+      "source_url": "https://www.kenyanews.go.ke/chome-wins-voi-mp-after-25-year-wait/"
+    },
+    {
+      "slug": "ke-006-mp-mwatate-peter-shake-mbogho",
+      "full_name": "Peter Shake Mbogho",
+      "seat_level": "mp",
+      "county": "Taita Taveta",
+      "constituency": "Mwatate",
+      "ward": null,
+      "party_or_movement": "Jubilee Party",
+      "term_status": "incumbent",
+      "source_name": "Kenya News Agency / IEBC 2022 Results",
+      "source_url": "https://www.kenyanews.go.ke/chome-wins-voi-mp-after-25-year-wait/"
+    },
+    {
+      "slug": "ke-006-mp-voi-khamis-abdi-chome",
+      "full_name": "Khamis Abdi Chome",
+      "seat_level": "mp",
+      "county": "Taita Taveta",
+      "constituency": "Voi",
+      "ward": null,
+      "party_or_movement": "Wiper",
+      "term_status": "incumbent",
+      "source_name": "Kenya News Agency / IEBC 2022 Results",
+      "source_url": "https://www.kenyanews.go.ke/chome-wins-voi-mp-after-25-year-wait/"
+    },
+    {
+      "slug": "ke-006-mca-taita-taveta-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Taita Taveta",
+      "constituency": null,
+      "ward": "All 20 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Taita Taveta County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

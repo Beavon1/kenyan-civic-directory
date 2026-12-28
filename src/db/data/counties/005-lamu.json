@@ -1,0 +1,84 @@
+{
+  "county_code": "005",
+  "county_name": "Lamu",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 2 constituency MPs verified from IEBC 2022 Gazette declarations via VotePulse, KenyaMOJA (Parliament of Kenya profile), and The Eastleigh Voice. Ward MCAs remain pending_gazette_import until full Lamu County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-005-governor-lamu-issa-abdalla-timamy",
+      "full_name": "Issa Abdalla Timamy",
+      "seat_level": "governor",
+      "county": "Lamu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ANC",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/leaders"
+    },
+    {
+      "slug": "ke-005-senator-lamu-joseph-githuku-kamau",
+      "full_name": "Joseph Githuku Kamau",
+      "seat_level": "senator",
+      "county": "Lamu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "Jubilee Party",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/leaders"
+    },
+    {
+      "slug": "ke-005-woman_rep-lamu-monicah-muthoni-marubu",
+      "full_name": "Monicah Muthoni Marubu",
+      "seat_level": "woman_rep",
+      "county": "Lamu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "Independent",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / VotePulse",
+      "source_url": "https://www.kenyamoja.com/government/people/marubu-muthoni-monicah"
+    },
+    {
+      "slug": "ke-005-mp-lamu-west-stanley-muthama",
+      "full_name": "Stanley Muthama",
+      "seat_level": "mp",
+      "county": "Lamu",
+      "constituency": "Lamu West",
+      "ward": null,
+      "party_or_movement": "Jubilee Party",
+      "term_status": "incumbent",
+      "source_name": "The Eastleigh Voice / IEBC 2022 Results",
+      "source_url": "https://eastleighvoice.co.ke/coast/47286/lamu-countys-diverse-leadership-proves-voters-are-discerning-and-non-party-aligned"
+    },
+    {
+      "slug": "ke-005-mp-lamu-east-ruweida-mohamed-obo",
+      "full_name": "Ruweida Mohamed Obo",
+      "seat_level": "mp",
+      "county": "Lamu",
+      "constituency": "Lamu East",
+      "ward": null,
+      "party_or_movement": "Jubilee Party",
+      "term_status": "incumbent",
+      "source_name": "The Eastleigh Voice / IEBC 2022 Results",
+      "source_url": "https://eastleighvoice.co.ke/coast/47286/lamu-countys-diverse-leadership-proves-voters-are-discerning-and-non-party-aligned"
+    },
+    {
+      "slug": "ke-005-mca-lamu-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Lamu",
+      "constituency": null,
+      "ward": "All 10 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Lamu County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

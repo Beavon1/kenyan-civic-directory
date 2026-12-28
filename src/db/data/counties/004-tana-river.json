@@ -1,0 +1,96 @@
+{
+  "county_code": "004",
+  "county_name": "Tana River",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 3 constituency MPs verified from County Government of Tana River, IEBC 2022 Gazette declarations via VotePulse, and The Star. Ward MCAs remain pending_gazette_import until full Tana River County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-004-governor-tana-river-dhadho-gaddae-godhana",
+      "full_name": "Dhadho Gaddae Godhana",
+      "seat_level": "governor",
+      "county": "Tana River",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "County Government of Tana River / IEBC 2022 Gazette",
+      "source_url": "https://web.tanariver.go.ke/office-of-the-governor/"
+    },
+    {
+      "slug": "ke-004-senator-tana-river-danson-buya-mungatana",
+      "full_name": "Danson Buya Mungatana",
+      "seat_level": "senator",
+      "county": "Tana River",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/leaders"
+    },
+    {
+      "slug": "ke-004-woman_rep-tana-river-amina-dika-abdullahi",
+      "full_name": "Amina Dika Abdullahi",
+      "seat_level": "woman_rep",
+      "county": "Tana River",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "KANU",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/leaders"
+    },
+    {
+      "slug": "ke-004-mp-garsen-ali-wario-guyo",
+      "full_name": "Ali Wario Guyo",
+      "seat_level": "mp",
+      "county": "Tana River",
+      "constituency": "Garsen",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "The Star / IEBC 2022 Election Results",
+      "source_url": "https://www.the-star.co.ke/counties/central/2022-08-14-azimio-wins-nine-seats-in-14-wards-of-tana-river"
+    },
+    {
+      "slug": "ke-004-mp-galole-said-buya-hiribae",
+      "full_name": "Said Buya Hiribae",
+      "seat_level": "mp",
+      "county": "Tana River",
+      "constituency": "Galole",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "The Star / IEBC 2022 Election Results",
+      "source_url": "https://www.the-star.co.ke/counties/central/2022-08-14-azimio-wins-nine-seats-in-14-wards-of-tana-river"
+    },
+    {
+      "slug": "ke-004-mp-bura-yakub-dubow-kuno",
+      "full_name": "Yakub Dubow Kuno",
+      "seat_level": "mp",
+      "county": "Tana River",
+      "constituency": "Bura",
+      "ward": null,
+      "party_or_movement": "UPIA",
+      "term_status": "incumbent",
+      "source_name": "The Star / 2022 Elected MPs Registry",
+      "source_url": "https://victormatara.com/list-of-elected-mps-in-tana-river-county/"
+    },
+    {
+      "slug": "ke-004-mca-tana-river-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Tana River",
+      "constituency": null,
+      "ward": "All 15 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Tana River County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

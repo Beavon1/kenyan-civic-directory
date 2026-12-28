@@ -15,7 +15,7 @@ interface SeedTrackItem {
   verificationStatus: "Verified" | "Disputed";
 }
 
-interface SeedLeader {
+interface SeedLeaderCamel {
   slug: string;
   fullName: string;
   photoUrl?: string;
@@ -35,15 +35,118 @@ interface SeedLeader {
   trackRecord?: SeedTrackItem[];
 }
 
-interface CountySeedFile {
+interface SeedLeaderSnake {
+  slug: string;
+  full_name: string | null;
+  seat_level: string;
   county: string;
+  constituency: string | null;
+  ward: string | null;
+  party_or_movement: string | null;
+  term_status: string;
+  verification_status?: string;
+  source_name?: string;
+  source_url?: string;
+  photo_url?: string;
+  bio_summary?: string;
+}
+
+interface CountySeedFile {
+  // Existing camelCase schema
+  county?: string;
   countyCode?: string;
-  sourceNote: string;
+  sourceNote?: string;
   pendingSlots?: {
     level: string;
     note: string;
   }[];
-  leaders: SeedLeader[];
+  // New snake_case schema
+  county_code?: string;
+  county_name?: string;
+  term?: string;
+  coverage_status?: string;
+  last_verified_date?: string;
+  aspirants_2027?: unknown[];
+  leaders: (SeedLeaderCamel | SeedLeaderSnake)[];
+}
+
+function isSnakeLeader(entry: SeedLeaderCamel | SeedLeaderSnake): entry is SeedLeaderSnake {
+  return "full_name" in entry;
+}
+
+function formatSeatLevel(seat: string): string {
+  switch (seat.toLowerCase()) {
+    case "governor":
+      return "Governor";
+    case "senator":
+      return "Senator";
+    case "woman_rep":
+    case "woman representative":
+      return "Woman Representative";
+    case "mp":
+      return "MP";
+    case "mca":
+      return "MCA";
+    default:
+      return seat;
+  }
+}
+
+function normalizeLeader(
+  entry: SeedLeaderCamel | SeedLeaderSnake,
+  fallbackDate: string
+): SeedLeaderCamel | null {
+  if (!isSnakeLeader(entry)) {
+    return entry;
+  }
+
+  // Skip pending/unverified slots with null full_name
+  if (entry.full_name === null || entry.verification_status === "pending_gazette_import") {
+    return null;
+  }
+
+  const seatLabel = formatSeatLevel(entry.seat_level);
+  const constituency = entry.constituency ?? "";
+  const ward = entry.ward ?? "";
+  const areaLabel = ward
+    ? `${ward} Ward, ${entry.county}`
+    : constituency
+      ? `${constituency} Constituency, ${entry.county}`
+      : `${entry.county} County`;
+  const isIncumbent = entry.term_status.toLowerCase() === "incumbent";
+
+  return {
+    slug: entry.slug,
+    fullName: entry.full_name,
+    photoUrl: entry.photo_url ?? "",
+    seatLevel: seatLabel,
+    currentRoleStatus: isIncumbent ? "Incumbent" : "Former Officeholder",
+    currentPositionTitle: `${seatLabel}, ${areaLabel} (2022–2027)`,
+    currentElectoralArea: {
+      country: "Kenya",
+      county: entry.county,
+      constituency,
+      ward,
+    },
+    vyingSeatLevel: seatLabel,
+    vyingElectoralArea: {
+      country: "Kenya",
+      county: entry.county,
+      constituency,
+      ward,
+    },
+    iebcClearanceStatus: "Aspirant (Pre-Nomination)",
+    partyOrMovement: entry.party_or_movement ?? "Independent",
+    bidStatus: isIncumbent ? "Incumbent" : "Declared",
+    bioSummary:
+      entry.bio_summary ??
+      `${entry.full_name} is the ${isIncumbent ? "incumbent " : ""}${seatLabel} for ${areaLabel} (${entry.party_or_movement ?? "Independent"}). Source: ${entry.source_name ?? "Public record"}.`,
+    education: [],
+    careerTimeline: isIncumbent
+      ? [{ role: `${seatLabel}, ${areaLabel}`, years: "2022–present" }]
+      : [],
+    lastVerifiedDate: fallbackDate,
+  };
 }
 
 async function main() {
@@ -62,19 +165,81 @@ async function main() {
     return;
   }
 
-  const db = getDb();
-  let leadersUpserted = 0;
-  let trackItemsInserted = 0;
-  let trackItemsSkipped = 0;
+  const validateOnly = process.argv.includes("--validate-only");
+  const loadedFiles: {
+    file: string;
+    parsed: CountySeedFile;
+    countyLabel: string;
+    verified: SeedLeaderCamel[];
+    pendingCount: number;
+    aspirantsCount: number;
+  }[] = [];
+
+  const seenSlugs = new Map<string, string>();
+  const duplicateSlugs: string[] = [];
 
   for (const file of files) {
     const filePath = path.join(dataDir, file);
     const raw = fs.readFileSync(filePath, "utf8");
     const parsed = JSON.parse(raw) as CountySeedFile;
+    const countyLabel = parsed.county_name ?? parsed.county ?? file;
+    const fallbackDate = parsed.last_verified_date ?? new Date().toISOString().slice(0, 10);
 
-    console.log(`Processing ${parsed.county} (${file}) — ${parsed.leaders.length} verified records…`);
+    const verified: SeedLeaderCamel[] = [];
+    let pendingCount = 0;
 
-    for (const entry of parsed.leaders) {
+    for (const rawEntry of parsed.leaders) {
+      if (!rawEntry.slug || typeof rawEntry.slug !== "string") {
+        throw new Error(`Missing or invalid slug in ${file}`);
+      }
+      const prevFile = seenSlugs.get(rawEntry.slug);
+      if (prevFile) {
+        duplicateSlugs.push(`${rawEntry.slug} (in ${prevFile} and ${file})`);
+      } else {
+        seenSlugs.set(rawEntry.slug, file);
+      }
+
+      const normalized = normalizeLeader(rawEntry, fallbackDate);
+      if (normalized === null) {
+        pendingCount++;
+      } else {
+        verified.push(normalized);
+      }
+    }
+
+    const aspirantsCount = Array.isArray(parsed.aspirants_2027) ? parsed.aspirants_2027.length : 0;
+    console.log(
+      `[validate] ${countyLabel} (${file}): ${verified.length} verified, ${pendingCount} pending_gazette_import, ${aspirantsCount} aspirants_2027`
+    );
+    loadedFiles.push({ file, parsed, countyLabel, verified, pendingCount, aspirantsCount });
+  }
+
+  if (duplicateSlugs.length > 0) {
+    throw new Error(
+      `Duplicate leader slugs detected before upsert:\n  - ${duplicateSlugs.join("\n  - ")}`
+    );
+  }
+
+  if (validateOnly) {
+    const totalVerified = loadedFiles.reduce((acc, f) => acc + f.verified.length, 0);
+    const totalPending = loadedFiles.reduce((acc, f) => acc + f.pendingCount, 0);
+    console.log(
+      `Validation passed across ${loadedFiles.length} files: ${totalVerified} verified leaders, ${totalPending} pending slots, 0 duplicate slugs.`
+    );
+    return;
+  }
+
+  const db = getDb();
+  let leadersUpserted = 0;
+  let trackItemsInserted = 0;
+  let trackItemsSkipped = 0;
+
+  for (const { file, parsed, countyLabel, verified, pendingCount } of loadedFiles) {
+    console.log(
+      `Processing ${countyLabel} (${file}) — ${verified.length} verified records (${pendingCount} pending skipped)…`
+    );
+
+    for (const entry of verified) {
       const [upserted] = await db
         .insert(leaders)
         .values({
