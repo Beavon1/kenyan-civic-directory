@@ -1,0 +1,138 @@
+{
+  "county_code": "028",
+  "county_name": "Elgeyo-Marakwet",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives and 4 constituency MPs verified from IEBC 2022 General Election Gazette declarations compiled on VotePulse (https://votepulse.co.ke/kenya-elections/leaders). Senator seat reflects verified succession: Onesimus Murkomen (2022 winner) was appointed Cabinet Secretary, and William Kisang won the 4 January 2023 by-election (Elgeyo Marakwet County Government). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-028-governor-elgeyo-marakwet-wisley-kipyegon-rotich",
+      "full_name": "Wisley Kipyegon Rotich",
+      "seat_level": "governor",
+      "county": "Elgeyo-Marakwet",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9949)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/elgeyo-marakwet",
+      "pledges": [
+        {
+          "pledge_id": "elgeyo-marakwet-028-pending-bills-settlement",
+          "sector": "Public Finance",
+          "promise": "Settle verified eligible pending bills owed to county suppliers and contractors.",
+          "status": "completed",
+          "evidence_summary": "Controller of Budget reported Elgeyo Marakwet County had the lowest outstanding pending bills nationally, at KES 2.73 million as of 31 March 2024 (KES 6.14 million as of 30 September 2023).",
+          "source_name": "The Star citing Controller of Budget report (December 2023)",
+          "source_url": "https://the-star.co.ke/news/2023-12-21-crisis-as-county-pending-bills-shoot-by-sh38-billion-in-three-months"
+        },
+        {
+          "pledge_id": "elgeyo-marakwet-028-development-budget-absorption",
+          "sector": "Public Finance",
+          "promise": "Increase absorption and execution of the approved development budget to deliver physical projects.",
+          "status": "stalled",
+          "evidence_summary": "Controller of Budget reported Elgeyo Marakwet County recorded the lowest development budget absorption rate at 3.9%, far below the 30% development-spending threshold.",
+          "source_name": "KBC citing Controller of Budget County Budget Implementation Review (February 2024)",
+          "source_url": "https://www.kbc.co.ke/counties-overspent-on-wages-and-benefits-during-first-half-of-the-year-report/"
+        },
+        {
+          "pledge_id": "elgeyo-marakwet-028-own-source-revenue",
+          "sector": "Public Finance",
+          "promise": "Expand own-source revenue collection to the annual target.",
+          "status": "completed",
+          "evidence_summary": "Controller of Budget FY 2023/24 data showed Elgeyo Marakwet County collected KES 258.51 million of a KES 271.31 million own-source revenue target (95.3%), the best nationally.",
+          "source_name": "Office of the Controller of Budget via Afro.co.ke (FY 2023/24)",
+          "source_url": "https://blog.afro.co.ke/county-revenue-collection/2023-24/"
+        }
+      ]
+    },
+    {
+      "slug": "ke-028-senator-elgeyo-marakwet-william-kisang",
+      "full_name": "William Kisang",
+      "seat_level": "senator",
+      "county": "Elgeyo-Marakwet",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "office_start_year": "2023",
+      "source_name": "Elgeyo Marakwet County Government (4 January 2023 by-election)",
+      "source_url": "https://elgeyomarakwet.go.ke/governance/"
+    },
+    {
+      "slug": "ke-028-woman_rep-elgeyo-marakwet-caroline-jeptoo-ngelechei",
+      "full_name": "Caroline Jeptoo Ng'elechei",
+      "seat_level": "woman_rep",
+      "county": "Elgeyo-Marakwet",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "IND",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9951)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/elgeyo-marakwet"
+    },
+    {
+      "slug": "ke-028-mp-marakwet-east-david-kongogo-bowen",
+      "full_name": "David Kongogo Bowen",
+      "seat_level": "mp",
+      "county": "Elgeyo-Marakwet",
+      "constituency": "Marakwet East",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-028-mp-marakwet-west-timothy-kipchumba-toroitich",
+      "full_name": "Timothy Kipchumba Toroitich",
+      "seat_level": "mp",
+      "county": "Elgeyo-Marakwet",
+      "constituency": "Marakwet West",
+      "ward": null,
+      "party_or_movement": "IND",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-028-mp-keiyo-north-adams-kipsanai-korir",
+      "full_name": "Adams Kipsanai Korir",
+      "seat_level": "mp",
+      "county": "Elgeyo-Marakwet",
+      "constituency": "Keiyo North",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-028-mp-keiyo-south-gideon-kimaiyo-kipkoech",
+      "full_name": "Gideon Kimaiyo Kipkoech",
+      "seat_level": "mp",
+      "county": "Elgeyo-Marakwet",
+      "constituency": "Keiyo South",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-028-mca-elgeyo-marakwet-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Elgeyo-Marakwet",
+      "constituency": null,
+      "ward": "All 20 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

@@ -1,0 +1,140 @@
+{
+  "county_code": "034",
+  "county_name": "Kajiado",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 5 constituency MPs verified from IEBC 2022 General Election Gazette declarations compiled on VotePulse (https://votepulse.co.ke/kenya-elections/leaders). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-034-governor-kajiado-joseph-jama-ole-lenku",
+      "full_name": "Joseph Jama Ole Lenku",
+      "seat_level": "governor",
+      "county": "Kajiado",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9949)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/kajiado",
+      "pledges": [
+        {
+          "pledge_id": "kajiado-034-2022-manifesto-promises",
+          "sector": "Multi-sector Development",
+          "promise": "Deliver the 2022 manifesto seven-point development agenda, including infrastructure, municipalities, land tenure regularisation and social services.",
+          "status": "in_progress",
+          "evidence_summary": "InfoHub Kenya Governor Promises Tracker recorded 38 of Kajiado Governor Joseph Ole Lenku's 2022 manifesto promises, with 1 completed and 20 in progress against county budget and Auditor-General records.",
+          "source_name": "InfoHub Kenya Governor Promises Tracker",
+          "source_url": "https://infohub.co.ke/elections/leaders/"
+        },
+        {
+          "pledge_id": "kajiado-034-own-source-revenue",
+          "sector": "Public Finance",
+          "promise": "Expand own-source revenue collection toward the county's annual target.",
+          "status": "stalled",
+          "evidence_summary": "Controller of Budget reported Kajiado County targeted KES 1.2 billion in own-source revenue but collected only KES 143.9 million (about 9%), among the worst-performing counties.",
+          "source_name": "Eastleigh Voice citing Controller of Budget report (December 2024)",
+          "source_url": "https://eastleighvoice.co.ke/county%20governments/100561/controller-of-budget-report-shows-counties-failed-to-meet-set-revenue-targets"
+        }
+      ]
+    },
+    {
+      "slug": "ke-034-senator-kajiado-seki-lenku-ole-kanar",
+      "full_name": "Seki Lenku Ole Kanar",
+      "seat_level": "senator",
+      "county": "Kajiado",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9955)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/kajiado"
+    },
+    {
+      "slug": "ke-034-woman_rep-kajiado-leah-sopiato-sankaire",
+      "full_name": "Leah Sopiato Sankaire",
+      "seat_level": "woman_rep",
+      "county": "Kajiado",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9951)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/counties/kajiado"
+    },
+    {
+      "slug": "ke-034-mp-kajiado-north-onesmus-ngogoyo-nguro",
+      "full_name": "Onesmus Ngogoyo Nguro",
+      "seat_level": "mp",
+      "county": "Kajiado",
+      "constituency": "Kajiado North",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-034-mp-kajiado-central-elijah-memusi-kanchory",
+      "full_name": "Elijah Memusi Kanchory",
+      "seat_level": "mp",
+      "county": "Kajiado",
+      "constituency": "Kajiado Central",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-034-mp-kajiado-east-kakuta-maimai-hamisi",
+      "full_name": "Kakuta Maimai Hamisi",
+      "seat_level": "mp",
+      "county": "Kajiado",
+      "constituency": "Kajiado East",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-034-mp-kajiado-west-george-risa-sunkuyia",
+      "full_name": "George Risa Sunkuyia",
+      "seat_level": "mp",
+      "county": "Kajiado",
+      "constituency": "Kajiado West",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-034-mp-kajiado-south-samuel-sakimba-parashina",
+      "full_name": "Samuel Sakimba Parashina",
+      "seat_level": "mp",
+      "county": "Kajiado",
+      "constituency": "Kajiado South",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 9950)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-034-mca-kajiado-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Kajiado",
+      "constituency": null,
+      "ward": "All 25 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
