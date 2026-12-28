@@ -41,7 +41,7 @@ export default function ComparePicker({
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
       <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-        <Scale className="h-4 w-4 text-[#0f3d2e]" aria-hidden />
+        <Scale className="h-4 w-4 text-[#1E293B]" aria-hidden />
         Pick 2–3 leaders to compare ({selected.length}/3 selected)
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
@@ -56,15 +56,15 @@ export default function ComparePicker({
               disabled={disabled}
               className={`inline-flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-[11px] font-bold transition-all ${
                 active
-                  ? "border-[#0f3d2e] bg-[#0f3d2e] text-[#f5f1e6] shadow"
+                  ? "border-[#1E293B] bg-[#1E293B] text-[#F8FAFC] shadow"
                   : disabled
                     ? "cursor-not-allowed border-slate-200 bg-slate-50 text-slate-400"
-                    : "border-slate-300 bg-white text-slate-700 hover:border-[#0f3d2e] hover:text-[#0f3d2e]"
+                    : "border-slate-300 bg-white text-slate-700 hover:border-[#1E293B] hover:text-[#1E293B]"
               }`}
             >
               <span
                 aria-hidden
-                className={`flex h-6 w-6 items-center justify-center rounded-full text-[9px] font-black text-[#f5f1e6] ${avatarHue(l.slug)}`}
+                className={`flex h-6 w-6 items-center justify-center rounded-full text-[9px] font-black text-[#F8FAFC] ${avatarHue(l.slug)}`}
               >
                 {initialsOf(l.fullName)}
               </span>

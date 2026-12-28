@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getLeadersForCompare } from "@/lib/queries";
 import ComparePicker from "@/components/ComparePicker";
+import WhatsAppShareButton from "@/components/WhatsAppShareButton";
 import { formatElectoralArea } from "@/lib/locations";
 import {
   avatarHue,
@@ -32,6 +33,20 @@ export const metadata: Metadata = {
   description:
     "Side-by-side comparison of Kenya 2027 presidential aspirants: careers, verified achievements, documented criticisms, live court cases and recent campaign activity — every cell sourced.",
   alternates: { canonical: "/compare" },
+  openGraph: {
+    type: "website",
+    url: "/compare",
+    title: "Compare Kenya 2027 Aspirants Side-by-Side",
+    description:
+      "Compare verified achievements, audit flags, court cases and career timelines side by side.",
+    images: [
+      {
+        url: "/api/og?title=Compare%202027%20Aspirants&subtitle=Side-by-side%20careers%2C%20verified%20records%20and%20court%20cases&badge=SIDE-BY-SIDE%20COMPARE",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
 };
 
 const pick = (v: string | string[] | undefined): string =>
@@ -50,7 +65,14 @@ export default async function ComparePage({
     .map((s) => s.trim())
     .filter(Boolean);
 
-  const allSlugs = ["fred-matiangi", "edwin-sifuna", "kalonzo-musyoka", "rigathi-gachagua"];
+  const allSlugs = [
+    "william-ruto",
+    "kithure-kindiki",
+    "fred-matiangi",
+    "edwin-sifuna",
+    "kalonzo-musyoka",
+    "rigathi-gachagua",
+  ];
   const validRequested = requested.filter((s) => allSlugs.includes(s));
   let selected = [...new Set(validRequested)];
   for (const d of DEFAULTS) {
@@ -68,13 +90,20 @@ export default async function ComparePage({
   return (
     <div className="mx-auto max-w-6xl px-3 py-6 sm:px-4 sm:py-8">
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#0f3d2e]">
+        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#1E293B]">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> All leaders
         </Link>
       </nav>
-      <h1 className="mt-2 font-serif text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-        Compare the <span className="text-[#0f3d2e]">2027 aspirants</span>
-      </h1>
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
+        <h1 className="font-serif text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+          Compare the <span className="text-[#1E293B]">2027 aspirants</span>
+        </h1>
+        <WhatsAppShareButton
+          title="Compare Kenya 2027 Aspirants — Know Your Leader"
+          description={`Side-by-side record: ${selected.join(" vs ")}`}
+          url={`/compare?leaders=${encodeURIComponent(selected.join(","))}`}
+        />
+      </div>
       <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
         Career history, achievements, criticisms, active cases and recent activity — side by side,
         with every cell traceable to a named source. Pick up to three leaders.
@@ -110,20 +139,20 @@ export default async function ComparePage({
                     <div className="flex items-center gap-2">
                       <span
                         aria-hidden
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-black text-[#f5f1e6] ${avatarHue(leader.slug)}`}
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-black text-[#F8FAFC] ${avatarHue(leader.slug)}`}
                       >
                         {initialsOf(leader.fullName)}
                       </span>
                       <span className="min-w-0">
                         <Link
                           href={`/leaders/${leader.slug}`}
-                          className="block font-serif text-sm leading-tight font-black text-slate-900 hover:text-[#0f3d2e]"
+                          className="block font-serif text-sm leading-tight font-black text-slate-900 hover:text-[#1E293B]"
                         >
                           {leader.fullName.replace(/^(Dr|Hon)\.?\s*/, "")}
                         </Link>
                         <Link
                           href={`/leaders/${leader.slug}`}
-                          className="mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-bold text-[#0f3d2e] hover:underline"
+                          className="mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-bold text-[#1E293B] hover:underline"
                         >
                           Full profile <ArrowRight className="h-3 w-3" aria-hidden />
                         </Link>
@@ -213,7 +242,7 @@ export default async function ComparePage({
                           {items.map((t) => (
                             <li key={t.id}>
                               • {t.title}{" "}
-                              <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="whitespace-nowrap font-bold text-[#0f3d2e] hover:underline">
+                              <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="whitespace-nowrap font-bold text-[#1E293B] hover:underline">
                                 [{t.sourceName}]
                               </a>
                             </li>

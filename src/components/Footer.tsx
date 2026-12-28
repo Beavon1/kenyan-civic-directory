@@ -11,10 +11,10 @@ export default function Footer() {
   return (
     <footer className="mt-16 bg-slate-950 text-slate-300">
       {/* ── Permanent non-affiliation banner (footer) ─────────────────── */}
-      <div className="border-b border-white/10 bg-[#0f3d2e]">
+      <div className="border-b border-white/10 bg-[#1E293B]">
         <div className="mx-auto flex max-w-6xl items-start gap-3 px-4 py-4 sm:items-center">
-          <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-[#e9c767] sm:mt-0" aria-hidden />
-          <p className="text-xs leading-relaxed font-semibold text-[#f5f1e6] sm:text-sm">
+          <ShieldAlert className="mt-0.5 h-6 w-6 shrink-0 text-[#D97706] sm:mt-0" aria-hidden />
+          <p className="text-xs leading-relaxed font-semibold text-[#F8FAFC] sm:text-sm">
             {t("disclaimer")}
           </p>
         </div>
@@ -23,7 +23,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <div className="flex items-center gap-2">
-            <Vote className="h-5 w-5 text-[#e9c767]" aria-hidden />
+            <Vote className="h-5 w-5 text-[#D97706]" aria-hidden />
             <p className="font-serif text-lg font-black text-white">Know Your Leader</p>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-slate-400">{t("footer_about")}</p>
@@ -36,7 +36,7 @@ export default function Footer() {
               href="https://www.iebc.or.ke"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-[#e9c767] underline underline-offset-2 hover:text-white"
+              className="inline-flex items-center gap-1 font-semibold text-[#D97706] underline underline-offset-2 hover:text-white"
             >
               iebc.or.ke <ExternalLink className="h-3 w-3" aria-hidden />
             </a>
@@ -75,7 +75,7 @@ export default function Footer() {
           </p>
           <p className="mt-3 text-[11px] text-slate-500">
             Found an error? Use{" "}
-            <Link href="/submit-tip" className="font-semibold text-[#e9c767] hover:underline">
+            <Link href="/submit-tip" className="font-semibold text-[#D97706] hover:underline">
               Correction / Right of Reply
             </Link>{" "}
             — campaign teams may respond and we publish corrections with equal prominence.

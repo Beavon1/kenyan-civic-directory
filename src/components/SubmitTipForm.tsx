@@ -91,7 +91,7 @@ export default function SubmitTipForm({
   }
 
   const inputCls =
-    "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition-shadow placeholder:text-slate-400 focus:border-[#0f3d2e] focus:ring-2 focus:ring-[#0f3d2e]/20";
+    "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition-shadow placeholder:text-slate-400 focus:border-[#1E293B] focus:ring-2 focus:ring-[#1E293B]/20";
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4" noValidate>
@@ -175,7 +175,7 @@ export default function SubmitTipForm({
       <button
         type="submit"
         disabled={!canSubmit}
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f3d2e] px-5 py-3 text-sm font-bold text-[#f5f1e6] shadow-sm transition-all enabled:hover:-translate-y-0.5 enabled:hover:bg-[#155136] disabled:cursor-not-allowed disabled:opacity-40"
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E293B] px-5 py-3 text-sm font-bold text-[#F8FAFC] shadow-sm transition-all enabled:hover:-translate-y-0.5 enabled:hover:bg-[#334155] disabled:cursor-not-allowed disabled:opacity-40"
       >
         {busy ? (
           <>
