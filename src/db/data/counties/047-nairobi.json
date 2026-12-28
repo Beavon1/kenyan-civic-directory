@@ -4,7 +4,7 @@
   "term": "2022-2027",
   "coverage_status": "partial",
   "last_verified_date": "2026-12-28",
-  "source_note": "Migrated from the legacy nairobi.json seed (Governor Johnson Sakaja, Senator Edwine Sifuna, Woman Rep Esther Passaris, Embakasi East MP Paul Ongili Babu Owino) and extended to all 17 constituency MPs. Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/nairobi/) and VotePulse 2022 leaders archive (https://votepulse.co.ke/kenya-elections/leaders). Governor pledges documented from Citizen Digital's six-point manifesto review (https://citizen.digital/article/six-major-promises-governor-sakaja-made-to-nairobians-n304521) and The Star (https://www.the-star.co.ke/counties/nairobi/2022-07-20-sakaja-promises-20-markets-orderly-city-if-elected-governor/). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "source_note": "Migrated from the legacy nairobi.json seed (Governor Johnson Sakaja, Senator Edwin Sifuna, Woman Rep Esther Passaris, Embakasi East MP Paul Ongili Babu Owino) and extended to all 17 constituency MPs. Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/nairobi/) and VotePulse 2022 leaders archive (https://votepulse.co.ke/kenya-elections/leaders). Governor pledges documented from Citizen Digital's six-point manifesto review (https://citizen.digital/article/six-major-promises-governor-sakaja-made-to-nairobians-n304521) and The Star (https://www.the-star.co.ke/counties/nairobi/2022-07-20-sakaja-promises-20-markets-orderly-city-if-elected-governor/). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
   "leaders": [
     {
       "slug": "ke-047-governor-nairobi-johnson-arthur-sakaja",
@@ -66,8 +66,8 @@
       ]
     },
     {
-      "slug": "ke-047-senator-nairobi-edwine-watenya-sifuna",
-      "full_name": "Edwine Watenya Sifuna",
+      "slug": "ke-047-senator-nairobi-edwin-watenya-sifuna",
+      "full_name": "Edwin Watenya Sifuna",
       "seat_level": "senator",
       "county": "Nairobi",
       "constituency": null,

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Scale, Users } from "lucide-react";
 import {
   applyDirectoryFilters,
+  dedupeLeaderCards,
   getFilterOptions,
   getLeaderDirectory,
 } from "@/lib/queries";
@@ -33,15 +34,7 @@ export default async function LeaderDirectory({
   const tier = pick(searchParams.tier);
 
   const directoryRaw = await getLeaderDirectory();
-  // Deduplicate by canonical slug so figures never appear as duplicate cards.
-  const seenSlugs = new Set<string>();
-  const directory = directoryRaw.filter((card) => {
-    const key = card.leader.slug;
-    if (seenSlugs.has(key)) return false;
-    seenSlugs.add(key);
-    return true;
-  });
-  const filteredAll = applyDirectoryFilters(directory, {
+  const filteredRaw = applyDirectoryFilters(directoryRaw, {
     q: q || undefined,
     seat: seat || undefined,
     status: status || undefined,
@@ -50,6 +43,11 @@ export default async function LeaderDirectory({
     ward: ward || undefined,
     tier: tier || undefined,
   });
+  // Canonical-identity de-duplication happens after filtering/merging so the
+  // same person (e.g. a county incumbent record + a national aspirant record)
+  // renders as one card and every displayed count reflects unique people.
+  const directory = dedupeLeaderCards(directoryRaw);
+  const filteredAll = dedupeLeaderCards(filteredRaw);
   const filtered = maxItems ? filteredAll.slice(0, maxItems) : filteredAll;
   const hasFilters = Boolean(q || seat || status || county || constituency || ward || tier);
 

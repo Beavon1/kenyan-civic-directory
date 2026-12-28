@@ -16,6 +16,13 @@ import {
 } from "@/db/schema";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import type { VerificationTier } from "./meta";
+import {
+  canonicalDisplayName,
+  canonicalSlug,
+  mergeAffiliations,
+  personIdentityKey,
+  shortSlug,
+} from "./identity";
 
 export interface LeaderCardData {
   leader: Leader;
@@ -39,6 +46,99 @@ export function tierFor(
   return "verified";
 }
 
+/** Identity key for a leader record (normalized name, honorifics stripped). */
+export function leaderIdentityKey(leader: Pick<Leader, "fullName">): string {
+  return personIdentityKey(leader.fullName);
+}
+
+/** Group leader records that describe the same person under different slugs. */
+function groupLeadersByIdentity(rows: Leader[]): Map<string, Leader[]> {
+  const groups = new Map<string, Leader[]>();
+  for (const row of rows) {
+    const key = leaderIdentityKey(row);
+    const group = groups.get(key);
+    if (group) group.push(row);
+    else groups.set(key, [row]);
+  }
+  return groups;
+}
+
+function isNationalArea(area: Leader["currentElectoralArea"]): boolean {
+  return !area?.county || area.county === "National";
+}
+
+/**
+ * Rank records so the best representative of a person wins: the canonical
+ * short slug first, then a real county seat over a national placeholder, then
+ * an active 2027 bid, then the richest bio.
+ */
+function leaderScore(leader: Leader): number {
+  const name = leader.fullName ?? "";
+  let score = 0;
+  if (leader.slug === shortSlug(name)) score += 100;
+  if (leader.slug === canonicalSlug(name)) score += 50;
+  if (!isNationalArea(leader.currentElectoralArea)) score += 20;
+  if (leader.officeStatus === "incumbent") score += 10;
+  if (leader.aspirant2027) score += 5;
+  if (leader.vyingSeatLevel !== "Not Vying / Unconfirmed") score += 3;
+  score += Math.min(leader.bioSummary?.length ?? 0, 200) / 200;
+  return score;
+}
+
+export function choosePrimaryLeader(leaders: Leader[]): Leader {
+  if (leaders.length <= 1) return leaders[0];
+  return [...leaders].sort(
+    (a, b) => leaderScore(b) - leaderScore(a) || a.slug.localeCompare(b.slug)
+  )[0];
+}
+
+/**
+ * Collapse every record describing the same person into one view. The primary
+ * record supplies the slug/IDs; secondary records still contribute their
+ * party/movement affiliations, a real county seat, an active 2027 bid and a
+ * richer bio instead of being dropped as a duplicate card.
+ */
+export function mergeLeaderIdentities(leaders: Leader[]): Leader {
+  if (leaders.length <= 1) return leaders[0];
+  const primary = choosePrimaryLeader(leaders);
+  const current = [...leaders].sort(
+    (a, b) =>
+      Number(!isNationalArea(b.currentElectoralArea)) -
+        Number(!isNationalArea(a.currentElectoralArea)) ||
+      leaderScore(b) - leaderScore(a)
+  )[0];
+  const vying = [...leaders].sort(
+    (a, b) =>
+      Number(b.vyingSeatLevel !== "Not Vying / Unconfirmed") -
+        Number(a.vyingSeatLevel !== "Not Vying / Unconfirmed") ||
+      Number(b.aspirant2027 ?? false) - Number(a.aspirant2027 ?? false) ||
+      leaderScore(b) - leaderScore(a)
+  )[0];
+  const richestBio = [...leaders].sort(
+    (a, b) => (b.bioSummary?.length ?? 0) - (a.bioSummary?.length ?? 0)
+  )[0];
+
+  return {
+    ...primary,
+    fullName: canonicalDisplayName(primary.fullName),
+    partyOrMovement: mergeAffiliations(leaders.map((l) => l.partyOrMovement)),
+    bioSummary: richestBio.bioSummary || primary.bioSummary,
+    officeStatus: leaders.some((l) => l.officeStatus === "incumbent")
+      ? "incumbent"
+      : primary.officeStatus,
+    aspirant2027:
+      leaders.some((l) => l.aspirant2027) || primary.aspirant2027,
+    seatLevel: current.seatLevel || primary.seatLevel,
+    currentRoleStatus: current.currentRoleStatus || primary.currentRoleStatus,
+    currentPositionTitle: current.currentPositionTitle || primary.currentPositionTitle,
+    currentElectoralArea: current.currentElectoralArea ?? primary.currentElectoralArea,
+    vyingSeatLevel: vying.vyingSeatLevel || primary.vyingSeatLevel,
+    vyingElectoralArea: vying.vyingElectoralArea ?? primary.vyingElectoralArea,
+    iebcClearanceStatus: vying.iebcClearanceStatus || primary.iebcClearanceStatus,
+    bidStatus: vying.bidStatus || primary.bidStatus,
+  };
+}
+
 export async function getLeaderDirectory(): Promise<LeaderCardData[]> {
   const [allLeaders, allTrack, allCases, allRumours, allActivity] =
     await Promise.all([
@@ -49,28 +149,42 @@ export async function getLeaderDirectory(): Promise<LeaderCardData[]> {
       getDb().select().from(dailyActivity).orderBy(desc(dailyActivity.activityDate)),
     ]);
 
-  return allLeaders
-    .map((leader) => {
-      const track = allTrack.filter((t) => t.leaderId === leader.id);
-      const cases = allCases.filter((c) => c.leaderId === leader.id);
-      const rumours = allRumours.filter((r) => r.leaderId === leader.id);
-      const latest = allActivity.find((a) => a.leaderId === leader.id) ?? null;
-      return {
-        leader,
-        tier: tierFor(track, cases),
-        verifiedCount: track.filter((t) => t.verificationStatus === "Verified").length,
-        disputedCount: track.filter((t) => t.verificationStatus === "Disputed").length,
-        activeCaseCount: cases.filter((c) =>
-          ["Active / Pending", "Appealed"].includes(c.status)
-        ).length,
-        rumourCount: rumours.length,
-        latestActivity: latest,
-      };
-    })
-    .sort((a, b) => {
-      const order = ["Declared", "Incumbent", "Exploring"];
-      return order.indexOf(a.leader.bidStatus) - order.indexOf(b.leader.bidStatus);
+  const cards: LeaderCardData[] = [];
+  for (const group of groupLeadersByIdentity(allLeaders).values()) {
+    const leader = mergeLeaderIdentities(group);
+    const ids = new Set(group.map((l) => l.id));
+    const track = allTrack.filter((t) => ids.has(t.leaderId));
+    const cases = allCases.filter((c) => ids.has(c.leaderId));
+    const rumours = allRumours.filter((r) => ids.has(r.leaderId));
+    const latest = allActivity.find((a) => ids.has(a.leaderId)) ?? null;
+    cards.push({
+      leader,
+      tier: tierFor(track, cases),
+      verifiedCount: track.filter((t) => t.verificationStatus === "Verified").length,
+      disputedCount: track.filter((t) => t.verificationStatus === "Disputed").length,
+      activeCaseCount: cases.filter((c) =>
+        ["Active / Pending", "Appealed"].includes(c.status)
+      ).length,
+      rumourCount: rumours.length,
+      latestActivity: latest,
     });
+  }
+
+  return cards.sort((a, b) => {
+    const order = ["Declared", "Incumbent", "Exploring"];
+    return order.indexOf(a.leader.bidStatus) - order.indexOf(b.leader.bidStatus);
+  });
+}
+
+/** Defensive canonical-identity de-duplication for already-merged directories. */
+export function dedupeLeaderCards(cards: LeaderCardData[]): LeaderCardData[] {
+  const seen = new Set<string>();
+  return cards.filter((card) => {
+    const key = leaderIdentityKey(card.leader);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export interface LeaderDetail {
@@ -84,37 +198,43 @@ export interface LeaderDetail {
 }
 
 export async function getLeaderDetail(slug: string): Promise<LeaderDetail | null> {
-  const rows = await getDb().select().from(leaders).where(eq(leaders.slug, slug)).limit(1);
-  const leader = rows[0];
-  if (!leader) return null;
+  const allLeaders = await getDb().select().from(leaders);
+  const group = [...groupLeadersByIdentity(allLeaders).values()].find((g) =>
+    g.some((l) => l.slug === slug)
+  );
+  if (!group) return null;
+
+  const leader = mergeLeaderIdentities(group);
+  const ids = group.map((l) => l.id);
+  const slugs = group.map((l) => l.slug);
 
   const [track, cases, activities, rumours, events] = await Promise.all([
     getDb()
       .select()
       .from(trackRecordItems)
-      .where(eq(trackRecordItems.leaderId, leader.id))
+      .where(inArray(trackRecordItems.leaderId, ids))
       .orderBy(desc(trackRecordItems.itemDate)),
     getDb()
       .select()
       .from(courtCases)
-      .where(eq(courtCases.leaderId, leader.id))
+      .where(inArray(courtCases.leaderId, ids))
       .orderBy(desc(courtCases.lastUpdated)),
     getDb()
       .select()
       .from(dailyActivity)
-      .where(eq(dailyActivity.leaderId, leader.id))
+      .where(inArray(dailyActivity.leaderId, ids))
       .orderBy(desc(dailyActivity.activityDate)),
     getDb()
       .select()
       .from(rumoursClaims)
-      .where(eq(rumoursClaims.leaderId, leader.id))
+      .where(inArray(rumoursClaims.leaderId, ids))
       .orderBy(desc(rumoursClaims.dateSpotted)),
     getDb()
       .select()
       .from(campaignEvents)
       .where(
         and(
-          eq(campaignEvents.leaderSlug, leader.slug),
+          inArray(campaignEvents.leaderSlug, slugs),
           eq(campaignEvents.verificationStatus, "verified")
         )
       )
@@ -173,18 +293,23 @@ export async function getAllActivity(): Promise<ActivityWithLeader[]> {
 }
 
 export async function getLeaderOptions() {
-  return getDb()
-    .select({ id: leaders.id, slug: leaders.slug, fullName: leaders.fullName })
-    .from(leaders);
+  const rows = await getDb().select().from(leaders);
+  return [...groupLeadersByIdentity(rows).values()].map((group) => {
+    const primary = choosePrimaryLeader(group);
+    return {
+      id: primary.id,
+      slug: primary.slug,
+      fullName: canonicalDisplayName(primary.fullName),
+    };
+  });
 }
 
 export async function getFilterOptions() {
-  const rows = await getDb()
-    .select({ party: leaders.partyOrMovement })
-    .from(leaders);
-  const uniq = (xs: (string | null)[]) =>
-    Array.from(new Set(xs.filter((x): x is string => !!x))).sort();
-  return { parties: uniq(rows.map((r) => r.party)) };
+  const rows = await getDb().select().from(leaders);
+  const parties = [...groupLeadersByIdentity(rows).values()]
+    .map((group) => mergeAffiliations(group.map((l) => l.partyOrMovement)))
+    .filter(Boolean);
+  return { parties: Array.from(new Set(parties)).sort() };
 }
 
 /** Pure directory-filtering helper shared by home, /leaders and the ballot. */
@@ -266,7 +391,7 @@ export async function getDirectoryStats() {
   const sourceCount =
     t.length + c.length + a.length + r.length;
   return {
-    leaderCount: l.length,
+    leaderCount: groupLeadersByIdentity(l).size,
     trackItems: t.length,
     cases: c.length,
     activities: a.length,
@@ -308,30 +433,55 @@ export async function getAllCases() {
 
 export async function getLeadersForCompare(slugs: string[]) {
   if (slugs.length === 0) return [];
-  const rows = await getDb().select().from(leaders).where(inArray(leaders.slug, slugs));
-  const order = new Map(slugs.map((s, i) => [s, i]));
-  rows.sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99));
+  const allLeaders = await getDb().select().from(leaders);
+  const groups = groupLeadersByIdentity(allLeaders);
+  const bySlug = new Map(allLeaders.map((l) => [l.slug, l]));
+
+  // Resolve each requested slug to its identity group's primary record and
+  // de-duplicate, so comparing a person under two slugs yields one column.
+  const requested: Leader[] = [];
+  const seenKeys = new Set<string>();
+  for (const slug of slugs) {
+    const leader = bySlug.get(slug);
+    if (!leader) continue;
+    const key = leaderIdentityKey(leader);
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    requested.push(choosePrimaryLeader(groups.get(key) ?? [leader]));
+  }
+  if (requested.length === 0) return [];
+
+  const memberIds = new Map<Leader, number[]>();
+  for (const leader of requested) {
+    const key = leaderIdentityKey(leader);
+    memberIds.set(leader, (groups.get(key) ?? [leader]).map((l) => l.id));
+  }
+  const allIds = [
+    ...new Set(requested.flatMap((leader) => memberIds.get(leader) ?? [leader.id])),
+  ];
 
   const [allTrack, allCases, allActivity] = await Promise.all([
     getDb().select().from(trackRecordItems).where(
-      inArray(trackRecordItems.leaderId, rows.map((r) => r.id))
+      inArray(trackRecordItems.leaderId, allIds)
     ),
     getDb().select().from(courtCases).where(
-      inArray(courtCases.leaderId, rows.map((r) => r.id))
+      inArray(courtCases.leaderId, allIds)
     ),
     getDb().select().from(dailyActivity)
-      .where(inArray(dailyActivity.leaderId, rows.map((r) => r.id)))
+      .where(inArray(dailyActivity.leaderId, allIds))
       .orderBy(desc(dailyActivity.activityDate)),
   ]);
 
-  return rows.map((leader) => ({
-    leader,
-    tier: tierFor(
-      allTrack.filter((t) => t.leaderId === leader.id),
-      allCases.filter((c) => c.leaderId === leader.id)
-    ),
-    track: allTrack.filter((t) => t.leaderId === leader.id),
-    cases: allCases.filter((c) => c.leaderId === leader.id),
-    activities: allActivity.filter((a) => a.leaderId === leader.id),
-  }));
+  return requested.map((leader) => {
+    const ids = new Set(memberIds.get(leader) ?? [leader.id]);
+    const track = allTrack.filter((t) => ids.has(t.leaderId));
+    const cases = allCases.filter((c) => ids.has(c.leaderId));
+    return {
+      leader,
+      tier: tierFor(track, cases),
+      track,
+      cases,
+      activities: allActivity.filter((a) => ids.has(a.leaderId)),
+    };
+  });
 }
