@@ -1,0 +1,132 @@
+{
+  "county_code": "001",
+  "county_name": "Mombasa",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 6 constituency MPs verified from IEBC 2022 General Election Gazette declarations compiled on VotePulse and Parliament of Kenya records. Ward MCAs remain pending_gazette_import until full Mombasa County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-001-governor-mombasa-abdullswamad-sheriff-nassir",
+      "full_name": "Abdullswamad Sheriff Nassir",
+      "seat_level": "governor",
+      "county": "Mombasa",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse (Gazette Notice 10535)",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-001-senator-mombasa-mohamed-faki-mwinyihaji",
+      "full_name": "Mohamed Faki Mwinyihaji",
+      "seat_level": "senator",
+      "county": "Mombasa",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/leaders"
+    },
+    {
+      "slug": "ke-001-woman_rep-mombasa-zamzam-mohamed-chimba",
+      "full_name": "Zamzam Mohamed Chimba",
+      "seat_level": "woman_rep",
+      "county": "Mombasa",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/leaders"
+    },
+    {
+      "slug": "ke-001-mp-changamwe-omar-mwinyi-shimbwa",
+      "full_name": "Omar Mwinyi Shimbwa",
+      "seat_level": "mp",
+      "county": "Mombasa",
+      "constituency": "Changamwe",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-001-mp-jomvu-bady-twalib-bady",
+      "full_name": "Bady Twalib Bady",
+      "seat_level": "mp",
+      "county": "Mombasa",
+      "constituency": "Jomvu",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-001-mp-kisauni-rashid-juma-bedzimba",
+      "full_name": "Rashid Juma Bedzimba",
+      "seat_level": "mp",
+      "county": "Mombasa",
+      "constituency": "Kisauni",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-001-mp-likoni-mishi-juma-khamisi-mboko",
+      "full_name": "Mishi Juma Khamisi Mboko",
+      "seat_level": "mp",
+      "county": "Mombasa",
+      "constituency": "Likoni",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-001-mp-mvita-mohamed-soud-machele",
+      "full_name": "Mohamed Soud Machele",
+      "seat_level": "mp",
+      "county": "Mombasa",
+      "constituency": "Mvita",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-001-mp-nyali-mohamed-ali-mohamed",
+      "full_name": "Mohamed Ali Mohamed",
+      "seat_level": "mp",
+      "county": "Mombasa",
+      "constituency": "Nyali",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette via VotePulse",
+      "source_url": "https://votepulse.co.ke/kenya-elections/2022-results"
+    },
+    {
+      "slug": "ke-001-mca-mombasa-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Mombasa",
+      "constituency": null,
+      "ward": "All 30 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Mombasa County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

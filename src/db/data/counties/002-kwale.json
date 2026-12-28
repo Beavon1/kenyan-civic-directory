@@ -1,0 +1,108 @@
+{
+  "county_code": "002",
+  "county_name": "Kwale",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 4 constituency MPs verified from IEBC 2022 Kenya Gazette declarations (Notices 9949, 9951, 9955) via Mzalendo and VotePulse. Ward MCAs remain pending_gazette_import until full Kwale County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-002-governor-kwale-fatuma-mohamed-achani",
+      "full_name": "Fatuma Mohamed Achani",
+      "seat_level": "governor",
+      "county": "Kwale",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC Kenya Gazette Notice 9949 via Mzalendo",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kwale/"
+    },
+    {
+      "slug": "ke-002-senator-kwale-issa-juma-boy",
+      "full_name": "Issa Juma Boy",
+      "seat_level": "senator",
+      "county": "Kwale",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC Kenya Gazette Notice 9955 via Mzalendo",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kwale/"
+    },
+    {
+      "slug": "ke-002-woman_rep-kwale-fatuma-hamisi-masito",
+      "full_name": "Fatuma Hamisi Masito",
+      "seat_level": "woman_rep",
+      "county": "Kwale",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC Kenya Gazette Notice 9951 via Mzalendo",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kwale/"
+    },
+    {
+      "slug": "ke-002-mp-kinango-samuel-gonzi-rai",
+      "full_name": "Samuel Gonzi Rai",
+      "seat_level": "mp",
+      "county": "Kwale",
+      "constituency": "Kinango",
+      "ward": null,
+      "party_or_movement": "PAA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo / Parliament of Kenya",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kwale/"
+    },
+    {
+      "slug": "ke-002-mp-lunga-lunga-mangale-chiforomodo",
+      "full_name": "Mangale Chiforomodo",
+      "seat_level": "mp",
+      "county": "Kwale",
+      "constituency": "Lunga Lunga",
+      "ward": null,
+      "party_or_movement": "UDM",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo / Parliament of Kenya",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kwale/"
+    },
+    {
+      "slug": "ke-002-mp-matuga-kassim-sawa-tandaza",
+      "full_name": "Kassim Sawa Tandaza",
+      "seat_level": "mp",
+      "county": "Kwale",
+      "constituency": "Matuga",
+      "ward": null,
+      "party_or_movement": "ANC",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo / Parliament of Kenya",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kwale/"
+    },
+    {
+      "slug": "ke-002-mp-msambweni-feisal-abdallah-bader-salim",
+      "full_name": "Feisal Abdallah Bader Salim",
+      "seat_level": "mp",
+      "county": "Kwale",
+      "constituency": "Msambweni",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo / Parliament of Kenya",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kwale/"
+    },
+    {
+      "slug": "ke-002-mca-kwale-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Kwale",
+      "constituency": null,
+      "ward": "All 20 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Kwale County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
