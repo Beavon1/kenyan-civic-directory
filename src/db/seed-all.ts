@@ -5,8 +5,29 @@ import { and, eq } from "drizzle-orm";
 import { getDb, getPool } from "./index";
 import { leaders, trackRecordItems, type ElectoralArea } from "./schema";
 
+interface SeedPledge {
+  pledge_id: string;
+  sector: string;
+  promise: string;
+  status:
+    | "completed"
+    | "in_progress"
+    | "stalled"
+    | "no_evidence_of_start"
+    | "conflicting_data";
+  evidence_summary: string;
+  source_name: string;
+  source_url: string;
+}
+
 interface SeedTrackItem {
-  type: "positive_achievement" | "criticism_controversy" | "policy_pledge";
+  type:
+    | "positive_achievement"
+    | "criticism_controversy"
+    | "policy_pledge"
+    | "hit"
+    | "miss"
+    | "audit_flag";
   title: string;
   summary: string;
   sourceName: string;
@@ -33,6 +54,7 @@ interface SeedLeaderCamel {
   careerTimeline: { role: string; years: string }[];
   lastVerifiedDate: string;
   trackRecord?: SeedTrackItem[];
+  pledges?: SeedPledge[];
 }
 
 interface SeedLeaderSnake {
@@ -50,6 +72,7 @@ interface SeedLeaderSnake {
   office_start_year?: string;
   photo_url?: string;
   bio_summary?: string;
+  pledges?: SeedPledge[];
 }
 
 interface CountySeedFile {
@@ -93,12 +116,43 @@ function formatSeatLevel(seat: string): string {
   }
 }
 
+function mapPledgeStatusToType(status: SeedPledge["status"]): "hit" | "miss" | "audit_flag" {
+  switch (status) {
+    case "completed":
+      return "hit";
+    case "stalled":
+    case "no_evidence_of_start":
+      return "miss";
+    case "in_progress":
+    case "conflicting_data":
+    default:
+      return "audit_flag";
+  }
+}
+
+function pledgeToTrackItem(pledge: SeedPledge, fallbackDate: string): SeedTrackItem {
+  return {
+    type: mapPledgeStatusToType(pledge.status),
+    title: `[${pledge.pledge_id}] ${pledge.sector}: ${pledge.promise}`,
+    summary: `[${pledge.status}] ${pledge.evidence_summary}`,
+    sourceName: pledge.source_name,
+    sourceUrl: pledge.source_url,
+    itemDate: fallbackDate,
+    verificationStatus: pledge.status === "conflicting_data" ? "Disputed" : "Verified",
+  };
+}
+
 function normalizeLeader(
   entry: SeedLeaderCamel | SeedLeaderSnake,
   fallbackDate: string
 ): SeedLeaderCamel | null {
   if (!isSnakeLeader(entry)) {
-    return entry;
+    const pledgeItems = (entry.pledges ?? []).map((p) => pledgeToTrackItem(p, fallbackDate));
+    if (pledgeItems.length === 0) return entry;
+    return {
+      ...entry,
+      trackRecord: [...(entry.trackRecord ?? []), ...pledgeItems],
+    };
   }
 
   // Skip pending/unverified slots with null full_name
@@ -151,6 +205,7 @@ function normalizeLeader(
       ? [{ role: `${seatLabel}, ${areaLabel}`, years: `${officeStartYear}–present` }]
       : [],
     lastVerifiedDate: fallbackDate,
+    trackRecord: (entry.pledges ?? []).map((p) => pledgeToTrackItem(p, fallbackDate)),
   };
 }
 
@@ -181,7 +236,9 @@ async function main() {
   }[] = [];
 
   const seenSlugs = new Map<string, string>();
+  const seenPledgeIds = new Map<string, string>();
   const duplicateSlugs: string[] = [];
+  const duplicatePledgeIds: string[] = [];
 
   for (const file of files) {
     const filePath = path.join(dataDir, file);
@@ -202,6 +259,17 @@ async function main() {
         duplicateSlugs.push(`${rawEntry.slug} (in ${prevFile} and ${file})`);
       } else {
         seenSlugs.set(rawEntry.slug, file);
+      }
+
+      if (Array.isArray(rawEntry.pledges)) {
+        for (const p of rawEntry.pledges) {
+          const prevPledgeFile = seenPledgeIds.get(p.pledge_id);
+          if (prevPledgeFile) {
+            duplicatePledgeIds.push(`${p.pledge_id} (in ${prevPledgeFile} and ${file})`);
+          } else {
+            seenPledgeIds.set(p.pledge_id, file);
+          }
+        }
       }
 
       const normalized = normalizeLeader(rawEntry, fallbackDate);
@@ -225,11 +293,17 @@ async function main() {
     );
   }
 
+  if (duplicatePledgeIds.length > 0) {
+    throw new Error(
+      `Duplicate pledge_id values detected before upsert:\n  - ${duplicatePledgeIds.join("\n  - ")}`
+    );
+  }
+
   if (validateOnly) {
     const totalVerified = loadedFiles.reduce((acc, f) => acc + f.verified.length, 0);
     const totalPending = loadedFiles.reduce((acc, f) => acc + f.pendingCount, 0);
     console.log(
-      `Validation passed across ${loadedFiles.length} files: ${totalVerified} verified leaders, ${totalPending} pending slots, 0 duplicate slugs.`
+      `Validation passed across ${loadedFiles.length} files: ${totalVerified} verified leaders, ${totalPending} pending slots, ${seenPledgeIds.size} pledges, 0 duplicate slugs.`
     );
     return;
   }
@@ -302,6 +376,17 @@ async function main() {
             .limit(1);
 
           if (existing.length > 0) {
+            await db
+              .update(trackRecordItems)
+              .set({
+                type: item.type,
+                summary: item.summary,
+                sourceName: item.sourceName,
+                sourceUrl: item.sourceUrl,
+                itemDate: item.itemDate,
+                verificationStatus: item.verificationStatus,
+              })
+              .where(eq(trackRecordItems.id, existing[0].id));
             trackItemsSkipped++;
             continue;
           }

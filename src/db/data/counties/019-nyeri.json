@@ -1,0 +1,143 @@
+{
+  "county_code": "019",
+  "county_name": "Nyeri",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/nyeri/) and InfoHub Kenya (https://infohub.co.ke/list-of-kenyan-governors/). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-019-governor-nyeri-edward-mwalimu-mutahi-kahiga",
+      "full_name": "Edward Mwalimu Mutahi Kahiga",
+      "seat_level": "governor",
+      "county": "Nyeri",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyeri County; Gazette 9949)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyeri/",
+      "pledges": [
+        {
+          "pledge_id": "nyeri-019-pending-bills-settlement",
+          "sector": "Public Finance",
+          "promise": "Settle all eligible verified pending bills owed to county suppliers and contractors.",
+          "status": "completed",
+          "evidence_summary": "Controller of Budget / National Treasury data (April 2023) reported that Nyeri County settled 100% of its KES 477.3 million in eligible pending bills.",
+          "source_name": "Daily Nation citing Controller of Budget report (February 2024)",
+          "source_url": "https://nation.africa/kenya/news/kiambu-nairobi-top-the-list-of-worst-counties-to-do-business-with-margaret-nyakang-o-report-reveals--4536944"
+        }
+      ]
+    },
+    {
+      "slug": "ke-019-senator-nyeri-wahome-wamatinga",
+      "full_name": "Wahome Wamatinga",
+      "seat_level": "senator",
+      "county": "Nyeri",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyeri County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyeri/"
+    },
+    {
+      "slug": "ke-019-woman_rep-nyeri-rahab-mukami-wachira",
+      "full_name": "Rahab Mukami Wachira",
+      "seat_level": "woman_rep",
+      "county": "Nyeri",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyeri County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyeri/"
+    },
+    {
+      "slug": "ke-019-mp-kieni-antony-njoroge-wainaina",
+      "full_name": "Antony Njoroge Wainaina",
+      "seat_level": "mp",
+      "county": "Nyeri",
+      "constituency": "Kieni",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyeri County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyeri/"
+    },
+    {
+      "slug": "ke-019-mp-mathira-eric-mwangi-kahugu",
+      "full_name": "Eric Mwangi Kahugu",
+      "seat_level": "mp",
+      "county": "Nyeri",
+      "constituency": "Mathira",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyeri County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyeri/"
+    },
+    {
+      "slug": "ke-019-mp-mukurweini-john-philip-gichohi-kaguchia",
+      "full_name": "John Philip Gichohi Kaguchia",
+      "seat_level": "mp",
+      "county": "Nyeri",
+      "constituency": "Mukurweini",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyeri County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyeri/"
+    },
+    {
+      "slug": "ke-019-mp-nyeri-town-duncan-maina-mathenge",
+      "full_name": "Duncan Maina Mathenge",
+      "seat_level": "mp",
+      "county": "Nyeri",
+      "constituency": "Nyeri Town",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyeri County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyeri/"
+    },
+    {
+      "slug": "ke-019-mp-othaya-michael-wambugu-wainaina",
+      "full_name": "Michael Wambugu Wainaina",
+      "seat_level": "mp",
+      "county": "Nyeri",
+      "constituency": "Othaya",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyeri County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyeri/"
+    },
+    {
+      "slug": "ke-019-mp-tetu-geoffrey-wandeto-mwangi",
+      "full_name": "Geoffrey Wandeto Mwangi",
+      "seat_level": "mp",
+      "county": "Nyeri",
+      "constituency": "Tetu",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyeri County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyeri/"
+    },
+    {
+      "slug": "ke-019-mca-nyeri-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Nyeri",
+      "constituency": null,
+      "ward": "All 30 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

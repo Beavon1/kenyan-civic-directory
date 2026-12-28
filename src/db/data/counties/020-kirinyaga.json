@@ -1,0 +1,109 @@
+{
+  "county_code": "020",
+  "county_name": "Kirinyaga",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/kirinyaga/) and InfoHub Kenya (https://infohub.co.ke/list-of-kenyan-governors/). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-020-governor-kirinyaga-anne-mumbi-waiguru",
+      "full_name": "Anne Mumbi Waiguru",
+      "seat_level": "governor",
+      "county": "Kirinyaga",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kirinyaga County; Gazette 9949)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kirinyaga/",
+      "pledges": []
+    },
+    {
+      "slug": "ke-020-senator-kirinyaga-james-kamau-murango",
+      "full_name": "James Kamau Murango",
+      "seat_level": "senator",
+      "county": "Kirinyaga",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kirinyaga County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kirinyaga/"
+    },
+    {
+      "slug": "ke-020-woman_rep-kirinyaga-jane-njeri-maina",
+      "full_name": "Jane Njeri Maina",
+      "seat_level": "woman_rep",
+      "county": "Kirinyaga",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kirinyaga County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kirinyaga/"
+    },
+    {
+      "slug": "ke-020-mp-gichugu-robert-gichimu-githinji",
+      "full_name": "Robert Gichimu Githinji",
+      "seat_level": "mp",
+      "county": "Kirinyaga",
+      "constituency": "Gichugu",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kirinyaga County)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kirinyaga/"
+    },
+    {
+      "slug": "ke-020-mp-kirinyaga-central-joseph-gachoki-gitari",
+      "full_name": "Joseph Gachoki Gitari",
+      "seat_level": "mp",
+      "county": "Kirinyaga",
+      "constituency": "Kirinyaga Central",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kirinyaga County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kirinyaga/"
+    },
+    {
+      "slug": "ke-020-mp-mwea-mary-maingi",
+      "full_name": "Mary Maingi",
+      "seat_level": "mp",
+      "county": "Kirinyaga",
+      "constituency": "Mwea",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kirinyaga County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kirinyaga/"
+    },
+    {
+      "slug": "ke-020-mp-ndia-george-macharia-kariuki",
+      "full_name": "George Macharia Kariuki",
+      "seat_level": "mp",
+      "county": "Kirinyaga",
+      "constituency": "Ndia",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Kirinyaga County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/kirinyaga/"
+    },
+    {
+      "slug": "ke-020-mca-kirinyaga-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Kirinyaga",
+      "constituency": null,
+      "ward": "All 20 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
