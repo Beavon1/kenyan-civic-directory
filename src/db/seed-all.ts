@@ -89,6 +89,8 @@ interface SeedLeaderCamel {
   slug: string;
   fullName: string;
   photoUrl?: string;
+  officeStatus?: "incumbent" | "former_officeholder" | "no_current_seat";
+  aspirant2027?: boolean;
   seatLevel: string;
   currentRoleStatus: string;
   currentPositionTitle: string;
@@ -117,6 +119,8 @@ interface SeedLeaderSnake {
   ward: string | null;
   party_or_movement: string | null;
   term_status: string;
+  office_status?: "incumbent" | "former_officeholder" | "no_current_seat";
+  aspirant_2027?: boolean;
   verification_status?: string;
   source_name?: string;
   source_url?: string;
@@ -133,6 +137,8 @@ interface SeedAspirant {
   full_name: string;
   seat_level: string;
   county?: string;
+  office_status?: "incumbent" | "former_officeholder" | "no_current_seat";
+  aspirant_2027?: boolean;
   candidacy_status: "declared_aspirant" | "party_flagbearer" | "iebc_cleared";
   party_or_movement: string;
   key_platform_points?: string[];
@@ -218,13 +224,28 @@ function normalizeAspirant(entry: SeedAspirant, fallbackDate: string): SeedLeade
     verificationStatus: "Verified",
   }));
 
+  const officeStatus = entry.office_status ?? "no_current_seat";
+  const currentRoleStatus =
+    officeStatus === "incumbent"
+      ? "Incumbent"
+      : officeStatus === "former_officeholder"
+        ? "Former Officeholder"
+        : "No Current Seat";
+
   return {
     slug: entry.slug,
     fullName: entry.full_name,
     photoUrl: entry.photo_url ?? "",
+    officeStatus,
+    aspirant2027: entry.aspirant_2027 ?? true,
     seatLevel: seatLabel,
-    currentRoleStatus: "Declared 2027 Aspirant",
-    currentPositionTitle: `2027 ${seatLabel} Aspirant (Pre-IEBC)`,
+    currentRoleStatus,
+    currentPositionTitle:
+      officeStatus === "incumbent"
+        ? `Sitting Officeholder · 2027 ${seatLabel} Aspirant (Pre-IEBC)`
+        : officeStatus === "former_officeholder"
+          ? "Former Officeholder (No Current Seat)"
+          : "No Current Seat",
     currentElectoralArea: area,
     vyingSeatLevel: seatLabel,
     vyingElectoralArea: area,
@@ -299,12 +320,22 @@ function normalizeLeader(
     ? `${entry.office_start_year}–2027`
     : "2022–2027";
 
+  const officeStatus =
+    entry.office_status ?? (isIncumbent ? "incumbent" : "former_officeholder");
+
   return {
     slug: entry.slug,
     fullName: entry.full_name,
     photoUrl: entry.photo_url ?? "",
+    officeStatus,
+    aspirant2027: entry.aspirant_2027 ?? false,
     seatLevel: seatLabel,
-    currentRoleStatus: isIncumbent ? "Incumbent" : "Former Officeholder",
+    currentRoleStatus:
+      officeStatus === "incumbent"
+        ? "Incumbent"
+        : officeStatus === "former_officeholder"
+          ? "Former Officeholder"
+          : "No Current Seat",
     currentPositionTitle: `${seatLabel}, ${areaLabel} (${positionTerm})`,
     currentElectoralArea: {
       country: "Kenya",
@@ -582,9 +613,12 @@ async function main() {
           slug: entry.slug,
           fullName: entry.fullName,
           photoUrl: rec.photo?.url ?? entry.photoUrl ?? "",
-          photoSource: rec.photo?.source ?? "",
+          photoSource: rec.photo?.source ?? "none",
           photoCredit: rec.photo?.credit ?? "",
           photoVerifiedAt: rec.photo ? new Date(`${rec.photo.verifiedAt}T00:00:00Z`) : null,
+          photoStatus: rec.photo ? "verified" : entry.photoUrl ? "unverified_portrait" : "none",
+          officeStatus: entry.officeStatus ?? "no_current_seat",
+          aspirant2027: entry.aspirant2027 ?? false,
           seatLevel: entry.seatLevel,
           currentRoleStatus: entry.currentRoleStatus,
           currentPositionTitle: entry.currentPositionTitle,
@@ -604,9 +638,12 @@ async function main() {
           set: {
             fullName: entry.fullName,
             photoUrl: rec.photo?.url ?? entry.photoUrl ?? "",
-            photoSource: rec.photo?.source ?? "",
+            photoSource: rec.photo?.source ?? "none",
             photoCredit: rec.photo?.credit ?? "",
             photoVerifiedAt: rec.photo ? new Date(`${rec.photo.verifiedAt}T00:00:00Z`) : null,
+            photoStatus: rec.photo ? "verified" : entry.photoUrl ? "unverified_portrait" : "none",
+            officeStatus: entry.officeStatus ?? "no_current_seat",
+            aspirant2027: entry.aspirant2027 ?? false,
             seatLevel: entry.seatLevel,
             currentRoleStatus: entry.currentRoleStatus,
             currentPositionTitle: entry.currentPositionTitle,
