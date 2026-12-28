@@ -6,13 +6,15 @@ import {
   dailyActivity,
   rumoursClaims,
   publicSubmissions,
+  campaignEvents,
+  type CampaignEvent,
   type Leader,
   type TrackRecordItem,
   type CourtCase,
   type DailyActivity,
   type RumourClaim,
 } from "@/db/schema";
-import { desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import type { VerificationTier } from "./meta";
 
 export interface LeaderCardData {
@@ -78,6 +80,7 @@ export interface LeaderDetail {
   cases: CourtCase[];
   activities: DailyActivity[];
   rumours: RumourClaim[];
+  campaignEvents: CampaignEvent[];
 }
 
 export async function getLeaderDetail(slug: string): Promise<LeaderDetail | null> {
@@ -85,7 +88,7 @@ export async function getLeaderDetail(slug: string): Promise<LeaderDetail | null
   const leader = rows[0];
   if (!leader) return null;
 
-  const [track, cases, activities, rumours] = await Promise.all([
+  const [track, cases, activities, rumours, events] = await Promise.all([
     getDb()
       .select()
       .from(trackRecordItems)
@@ -106,9 +109,27 @@ export async function getLeaderDetail(slug: string): Promise<LeaderDetail | null
       .from(rumoursClaims)
       .where(eq(rumoursClaims.leaderId, leader.id))
       .orderBy(desc(rumoursClaims.dateSpotted)),
+    getDb()
+      .select()
+      .from(campaignEvents)
+      .where(
+        and(
+          eq(campaignEvents.leaderSlug, leader.slug),
+          eq(campaignEvents.verificationStatus, "verified")
+        )
+      )
+      .orderBy(desc(campaignEvents.eventDate)),
   ]);
 
-  return { leader, tier: tierFor(track, cases), track, cases, activities, rumours };
+  return {
+    leader,
+    tier: tierFor(track, cases),
+    track,
+    cases,
+    activities,
+    rumours,
+    campaignEvents: events,
+  };
 }
 
 export interface ActivityWithLeader {

@@ -12,13 +12,12 @@ import {
 } from "lucide-react";
 import type { LeaderCardData } from "@/lib/queries";
 import {
-  avatarHue,
   bidStatusTone,
-  initialsOf,
   tierClasses,
   tierDot,
 } from "@/lib/meta";
 import ElectoralBadges from "@/components/ElectoralBadges";
+import LeaderPhoto from "@/components/LeaderPhoto";
 import { useLanguage } from "@/lib/i18n";
 
 export default function LeaderCard({ card }: { card: LeaderCardData }) {
@@ -28,14 +27,7 @@ export default function LeaderCard({ card }: { card: LeaderCardData }) {
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#1E293B]/30 hover:shadow-lg sm:p-5">
       <div className="flex items-start gap-3">
-        <div
-          aria-hidden
-          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-lg font-black text-[#F8FAFC] ${avatarHue(
-            leader.slug
-          )} sm:h-16 sm:w-16`}
-        >
-          {initialsOf(leader.fullName)}
-        </div>
+        <LeaderPhoto leader={leader} size="md" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span

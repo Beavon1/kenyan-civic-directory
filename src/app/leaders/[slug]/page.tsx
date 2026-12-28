@@ -30,13 +30,13 @@ import {
 import { getLeaderDetail } from "@/lib/queries";
 import ElectoralBadges from "@/components/ElectoralBadges";
 import CareerAuditReport from "@/components/CareerAuditReport";
+import CampaignTrail, { parseTrailTab } from "@/components/CampaignTrail";
+import LeaderPhoto from "@/components/LeaderPhoto";
 import WhatsAppShareButton from "@/components/WhatsAppShareButton";
 import { formatElectoralArea } from "@/lib/locations";
 import {
-  avatarHue,
   bidStatusTone,
   caseStatusTone,
-  initialsOf,
   rumourStatusTone,
   tierClasses,
   tierDot,
@@ -51,6 +51,7 @@ const TABS = [
   { key: "feed", label: "Daily Feed", icon: Megaphone },
   { key: "record", label: "Track Record", icon: ListChecks },
   { key: "cases", label: "Cases & Disputes", icon: Gavel },
+  { key: "trail", label: "Campaign Trail & Events", icon: MapPin },
   { key: "rumours", label: "Rumours & Fact-Checks", icon: MessageSquareWarning },
 ] as const;
 
@@ -112,11 +113,13 @@ export default async function LeaderProfilePage({
 }) {
   const { slug } = await params;
   const sp = await searchParams;
-  const tab = (pick(sp.tab) || "feed") as "feed" | "record" | "cases" | "rumours";
+  const tab = (pick(sp.tab) || "feed") as "feed" | "record" | "cases" | "trail" | "rumours";
+  const trailTab = parseTrailTab(pick(sp.trail));
   const detail = await getLeaderDetail(slug);
   if (!detail) notFound();
 
-  const { leader, tier, track, cases, activities, rumours } = detail;
+  const { leader, tier, track, cases, activities, rumours, campaignEvents } = detail;
+  const verifiedEvents = campaignEvents.filter((e) => e.verificationStatus === "verified");
   const cleanName = leader.fullName.replace(/^(Dr|Hon)\.?\s*/, "");
   const achievements = track.filter((t) => t.type === "positive_achievement");
   const criticisms = track.filter((t) => t.type === "criticism_controversy");
@@ -207,15 +210,10 @@ export default async function LeaderProfilePage({
             </div>
           </div>
 
-          {/* Right rail: monogram + verification */}
+          {/* Right rail: photo (or monogram fallback) + verification */}
           <div className="flex flex-col gap-4 lg:col-span-4">
             <div className="flex items-center gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4">
-              <div
-                aria-hidden
-                className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl text-2xl font-black text-[#F8FAFC] ${avatarHue(leader.slug)}`}
-              >
-                {initialsOf(leader.fullName)}
-              </div>
+              <LeaderPhoto leader={leader} size="lg" showCredit />
               <div className="min-w-0 text-[11px] leading-snug text-slate-600">
                 <p className="flex items-center gap-1 font-bold text-slate-800">
                   <CalendarCheck2 className="h-3.5 w-3.5 text-emerald-700" aria-hidden />
@@ -288,6 +286,7 @@ export default async function LeaderProfilePage({
               key === "feed" ? activities.length
               : key === "record" ? track.length
               : key === "cases" ? cases.length
+              : key === "trail" ? verifiedEvents.length
               : rumours.length;
             return (
               <Link
@@ -472,6 +471,11 @@ export default async function LeaderProfilePage({
             )}
           </div>
         </section>
+      )}
+
+      {/* ════════ TAB: CAMPAIGN TRAIL & EVENTS ════════ */}
+      {tab === "trail" && (
+        <CampaignTrail slug={leader.slug} events={campaignEvents} activeTab={trailTab} />
       )}
 
       {/* ════════ TAB: RUMOURS & FACT-CHECKS (quarantined) ════════ */}
