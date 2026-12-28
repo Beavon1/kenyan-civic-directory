@@ -62,7 +62,7 @@ export function bidStatusTone(status: string): string {
 }
 
 export function initialsOf(fullName: string): string {
-  const cleaned = fullName
+  const cleaned = (typeof fullName === "string" ? fullName : "")
     .replace(/\b(Dr|Hon|Mr|Mrs|Ms|Prof|Eng)\.?\s*/gi, "")
     .replace(/[().,]/g, "")
     .trim();
@@ -71,6 +71,45 @@ export function initialsOf(fullName: string): string {
   const first = parts[0][0] ?? "K";
   const last = parts.length > 1 ? parts[parts.length - 1][0] : "Y";
   return (first + last).toUpperCase();
+}
+
+/**
+ * Parse a DB date value (YYYY-MM-DD string, ISO string or Date) without ever
+ * throwing. Returns null for empty/invalid input so callers can fall back to
+ * a placeholder instead of rendering "Invalid Date" or crashing on
+ * `value + "T00:00:00Z"` string concatenation.
+ */
+export function parseDbDate(value: unknown): Date | null {
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value;
+  }
+  if (typeof value !== "string" || !value.trim()) return null;
+  const text = value.trim();
+  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(text)
+    ? new Date(`${text}T00:00:00Z`)
+    : new Date(text);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+/** Locale date label for a DB date value; `fallback` when missing/invalid. */
+export function dbDateLabel(
+  value: unknown,
+  options?: Intl.DateTimeFormatOptions,
+  fallback = ""
+): string {
+  const date = parseDbDate(value);
+  if (!date) return fallback;
+  try {
+    return date.toLocaleDateString("en-KE", options);
+  } catch {
+    return fallback;
+  }
+}
+
+/** YYYY-MM-DD string for a DB date value (for <time dateTime>), or "". */
+export function dbDateString(value: unknown): string {
+  const date = parseDbDate(value);
+  return date ? date.toISOString().slice(0, 10) : "";
 }
 
 export const AVATAR_HUES = [
@@ -82,8 +121,9 @@ export const AVATAR_HUES = [
 ] as const;
 
 export function avatarHue(seed: string) {
+  const text = typeof seed === "string" ? seed : "";
   let h = 0;
-  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) >>> 0;
   return AVATAR_HUES[h % AVATAR_HUES.length];
 }
 

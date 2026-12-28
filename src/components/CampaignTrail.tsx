@@ -8,6 +8,7 @@ import {
   eventStatusLabel,
   eventStatusTone,
 } from "@/lib/media";
+import { dbDateLabel, dbDateString } from "@/lib/meta";
 
 export type TrailTab = "happened" | "upcoming";
 
@@ -24,8 +25,10 @@ export default function CampaignTrail({
   events: CampaignEvent[];
   activeTab: TrailTab;
 }) {
-  // Only verified events are ever shown on the public profile.
-  const verified = events.filter((e) => e.verificationStatus === "verified");
+  // Only verified events are ever shown on the public profile. Tolerate a
+  // missing/unseeded relation (null/undefined/non-array) as "no events".
+  const safeEvents = Array.isArray(events) ? events.filter(Boolean) : [];
+  const verified = safeEvents.filter((e) => e.verificationStatus === "verified");
   const happened = verified.filter((e) => HAPPENED_STATUSES.includes(e.status as never));
   const upcoming = verified.filter((e) => UPCOMING_STATUSES.includes(e.status as never));
   const list = activeTab === "happened" ? happened : upcoming;
@@ -78,7 +81,7 @@ export default function CampaignTrail({
         <ol className="mt-4 space-y-3">
           {list.map((ev) => {
             const county = countyNameForCode(ev.countyCode);
-            const date = new Date(ev.eventDate + "T00:00:00Z").toLocaleDateString("en-KE", {
+            const date = dbDateLabel(ev.eventDate, {
               day: "numeric",
               month: "short",
               year: "numeric",
@@ -92,7 +95,7 @@ export default function CampaignTrail({
                     </span>
                     <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500">{ev.eventType}</span>
                   </div>
-                  <time dateTime={ev.eventDate} className="text-[10px] font-bold text-slate-500">
+                  <time dateTime={dbDateString(ev.eventDate)} className="text-[10px] font-bold text-slate-500">
                     {date}
                   </time>
                 </div>

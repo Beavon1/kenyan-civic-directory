@@ -37,6 +37,8 @@ import { formatElectoralArea } from "@/lib/locations";
 import {
   bidStatusTone,
   caseStatusTone,
+  dbDateLabel,
+  parseDbDate,
   rumourStatusTone,
   tierClasses,
   tierDot,
@@ -46,6 +48,13 @@ import { SITE_URL } from "@/lib/site";
 
 const pick = (v: string | string[] | undefined): string =>
   Array.isArray(v) ? v[0] ?? "" : v ?? "";
+
+/** Null-safe string for DB fields that can be NULL on aspirant rows. */
+const str = (v: unknown): string =>
+  typeof v === "string" ? v : v == null ? "" : String(v);
+
+/** Null-safe array for relation/jsonb fields that may be missing or JSON null. */
+const asArray = <T,>(v: T[] | null | undefined): T[] => (Array.isArray(v) ? v : []);
 
 const TABS = [
   { key: "feed", label: "Daily Feed", icon: Megaphone },
@@ -65,17 +74,31 @@ export async function generateMetadata({
   const { slug } = await params;
   const sp = await searchParams;
   const tab = pick(sp.tab);
-  const detail = await getLeaderDetail(slug);
+  // Metadata must never throw (a throw here 500s the route before the page
+  // renders): any lookup failure degrades to the not-found title, and every
+  // field below is read through null-safe helpers.
+  let detail: Awaited<ReturnType<typeof getLeaderDetail>> = null;
+  try {
+    detail = await getLeaderDetail(slug);
+  } catch (err) {
+    console.error(`[leader metadata] failed to load "${slug}"`, err);
+  }
   if (!detail) return { title: "Leader not found" };
   const { leader } = detail;
-  const clean = leader.fullName.replace(/^(Dr|Hon)\.?\s*/, "");
+  const clean = str(leader.fullName).replace(/^(Dr|Hon)\.?\s*/, "") || "Leader";
+  const bio = str(leader.bioSummary);
+  const positionTitle = str(leader.currentPositionTitle);
+  const badge = str(leader.vyingSeatLevel) || str(leader.seatLevel);
+  const ogImage = `/api/og?title=${encodeURIComponent(clean)}&subtitle=${encodeURIComponent(positionTitle)}&badge=${encodeURIComponent(badge)}`;
 
   const rumoursView = tab === "rumours";
   return {
     title: rumoursView
       ? `Unverified Rumours & Fact-Checks — ${clean} (NOT confirmed facts)`
       : `${clean} — 2027 Profile, Track Record, Cases & Fact-Checks`,
-    description: `${leader.bioSummary.slice(0, 155)}…`,
+    description: bio
+      ? `${bio.slice(0, 155)}…`
+      : "Independent, source-linked profile of a 2027 Kenyan election aspirant.",
     alternates: { canonical: `/leaders/${leader.slug}` },
     robots: rumoursView
       ? { index: false, follow: false, nocache: true }
@@ -84,22 +107,14 @@ export async function generateMetadata({
       type: "profile",
       url: `/leaders/${leader.slug}`,
       title: `${clean} — Know Your Leader (2027)`,
-      description: leader.bioSummary.slice(0, 200),
-      images: [
-        {
-          url: `/api/og?title=${encodeURIComponent(clean)}&subtitle=${encodeURIComponent(leader.currentPositionTitle)}&badge=${encodeURIComponent(leader.vyingSeatLevel || leader.seatLevel)}`,
-          width: 1200,
-          height: 630,
-        },
-      ],
+      description: bio.slice(0, 200),
+      images: [{ url: ogImage, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${clean} — Know Your Leader (2027)`,
-      description: leader.bioSummary.slice(0, 200),
-      images: [
-        `/api/og?title=${encodeURIComponent(clean)}&subtitle=${encodeURIComponent(leader.currentPositionTitle)}&badge=${encodeURIComponent(leader.vyingSeatLevel || leader.seatLevel)}`,
-      ],
+      description: bio.slice(0, 200),
+      images: [ogImage],
     },
   };
 }
@@ -113,14 +128,39 @@ export default async function LeaderProfilePage({
 }) {
   const { slug } = await params;
   const sp = await searchParams;
-  const tab = (pick(sp.tab) || "feed") as "feed" | "record" | "cases" | "trail" | "rumours";
+  const tabParam = pick(sp.tab);
+  const tab = (TABS.some((t) => t.key === tabParam) ? tabParam : "feed") as (
+    typeof TABS
+  )[number]["key"];
   const trailTab = parseTrailTab(pick(sp.trail));
-  const detail = await getLeaderDetail(slug);
+  let detail: Awaited<ReturnType<typeof getLeaderDetail>> = null;
+  try {
+    detail = await getLeaderDetail(slug);
+  } catch (err) {
+    // Lookup failures (e.g. DB unavailable / schema drift that survives the
+    // query-layer fallbacks) are logged, then fall through to the clean 404
+    // below instead of an SSR 500. notFound() MUST stay outside this
+    // try/catch: it throws a special digest error that a catch would swallow.
+    console.error(`[leader page] failed to load "${slug}"`, err);
+  }
   if (!detail) notFound();
 
-  const { leader, tier, track, cases, activities, rumours, campaignEvents } = detail;
-  const verifiedEvents = campaignEvents.filter((e) => e.verificationStatus === "verified");
-  const cleanName = leader.fullName.replace(/^(Dr|Hon)\.?\s*/, "");
+  const { leader, tier } = detail;
+  const track = asArray(detail.track);
+  const cases = asArray(detail.cases);
+  const activities = asArray(detail.activities);
+  const rumours = asArray(detail.rumours);
+  const campaignEvents = asArray(detail.campaignEvents).filter(Boolean);
+  const education = asArray(leader.education).filter(
+    (e) => typeof e === "string" && e.trim()
+  );
+  const careerTimeline = asArray(leader.careerTimeline).filter(
+    (r) => !!r && typeof r === "object"
+  );
+  const verifiedEvents = campaignEvents.filter(
+    (e) => e.verificationStatus === "verified"
+  );
+  const cleanName = str(leader.fullName).replace(/^(Dr|Hon)\.?\s*/, "");
   const achievements = track.filter((t) => t.type === "positive_achievement");
   const criticisms = track.filter((t) => t.type === "criticism_controversy");
   const pledges = track.filter((t) => t.type === "policy_pledge");
@@ -129,11 +169,11 @@ export default async function LeaderProfilePage({
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: leader.fullName,
-    jobTitle: `${leader.currentPositionTitle} — 2027 General Election (${leader.partyOrMovement})`,
-    affiliation: { "@type": "Organization", name: leader.partyOrMovement },
+    name: str(leader.fullName),
+    jobTitle: `${str(leader.currentPositionTitle)} — 2027 General Election (${str(leader.partyOrMovement)})`,
+    affiliation: { "@type": "Organization", name: str(leader.partyOrMovement) },
     nationality: { "@type": "Country", name: "Kenya" },
-    description: leader.bioSummary,
+    description: str(leader.bioSummary),
     url: `${SITE_URL}/leaders/${leader.slug}`,
     mainEntityOfPage: `${SITE_URL}/leaders/${leader.slug}`,
     homeLocation: { "@type": "Place", name: areaLabel },
@@ -220,11 +260,11 @@ export default async function LeaderProfilePage({
                   Last independently verified
                 </p>
                 <p className="mt-0.5 font-serif text-lg font-black text-[#1E293B]">
-                  {new Date(leader.lastVerifiedDate + "T00:00:00Z").toLocaleDateString("en-KE", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
+                  {dbDateLabel(
+                    leader.lastVerifiedDate,
+                    { day: "numeric", month: "long", year: "numeric" },
+                    "Not yet verified"
+                  )}
                 </p>
                 <p className="mt-1 text-[10px] text-slate-500">
                   {track.length} record items · {cases.length} case files · {activities.length} feed entries · {rumours.length} rumours tracked
@@ -232,14 +272,14 @@ export default async function LeaderProfilePage({
               </div>
             </div>
 
-            {(leader.education?.length ?? 0) > 0 && (
+            {education.length > 0 && (
               <div className="rounded-xl border border-slate-100 p-4">
                 <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
                   <GraduationCap className="h-4 w-4 text-[#1E293B]" aria-hidden />
                   Education
                 </p>
                 <ul className="mt-2 grid gap-1.5">
-                  {leader.education.map((e, i) => (
+                  {education.map((e, i) => (
                     <li key={i} className="flex items-start gap-1.5 text-[11px] font-medium leading-snug text-slate-700">
                       <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#1E293B]" aria-hidden />
                       {e}
@@ -252,14 +292,14 @@ export default async function LeaderProfilePage({
         </div>
 
         {/* Career timeline */}
-        {(leader.careerTimeline?.length ?? 0) > 0 && (
+        {careerTimeline.length > 0 && (
           <div className="border-t border-slate-100 bg-slate-50/60 px-4 py-4 sm:px-6">
             <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
               <Briefcase className="h-4 w-4 text-[#1E293B]" aria-hidden />
               Roles &amp; career timeline
             </p>
             <ol className="nice-scroll mt-3 flex gap-3 overflow-x-auto pb-2">
-              {leader.careerTimeline.map((role, i) => (
+              {careerTimeline.map((role, i) => (
                 <li
                   key={i}
                   className="w-52 shrink-0 rounded-xl border border-slate-200 bg-white p-3"
@@ -328,7 +368,7 @@ export default async function LeaderProfilePage({
                   <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold">
                     <ActivityTypePill type={a.activityType} />
                     <span className="text-slate-500">
-                      {new Date(a.activityDate + "T00:00:00Z").toLocaleDateString("en-KE", {
+                      {dbDateLabel(a.activityDate, {
                         weekday: "short",
                         day: "numeric",
                         month: "short",
@@ -439,7 +479,7 @@ export default async function LeaderProfilePage({
                     {c.status}
                   </span>
                   <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                    Updated {new Date(c.lastUpdated + "T00:00:00Z").toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" })}
+                    Updated {dbDateLabel(c.lastUpdated, { day: "numeric", month: "short", year: "numeric" })}
                   </span>
                 </div>
                 <h3 className="mt-3 font-serif text-base leading-snug font-bold text-slate-900">
@@ -517,7 +557,7 @@ export default async function LeaderProfilePage({
                     {r.status}
                   </span>
                   <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                    Spotted {new Date(r.dateSpotted + "T00:00:00Z").toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" })}
+                    Spotted {dbDateLabel(r.dateSpotted, { day: "numeric", month: "short", year: "numeric" })}
                   </span>
                 </div>
                 <p className="mt-2 text-sm font-bold leading-snug text-slate-900">“{r.claimText}”</p>
@@ -580,7 +620,7 @@ function RecordCard({
           {item.verificationStatus}
         </span>
         <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-          {new Date(item.itemDate + "T00:00:00Z").getFullYear()}
+          {parseDbDate(item.itemDate)?.getFullYear() ?? ""}
         </span>
       </div>
       <h3 className="mt-1.5 text-[13px] leading-snug font-extrabold text-slate-900">
