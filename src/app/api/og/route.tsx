@@ -1,7 +1,9 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 
-export const runtime = "edge";
+// Node.js runtime: the Edge Runtime is deprecated in Next.js 16 (build
+// warning) and ImageResponse works on the default Node.js runtime.
+export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);

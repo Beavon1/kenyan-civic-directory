@@ -17,7 +17,10 @@ export default function LeaderPhoto({
   size = "md",
   showCredit = false,
 }: {
-  leader: Pick<Leader, "slug" | "fullName" | "photoUrl" | "photoVerifiedAt" | "photoCredit" | "photoSource">;
+  leader: Pick<
+    Leader,
+    "slug" | "fullName" | "photoUrl" | "photoVerifiedAt" | "photoStatus" | "photoCredit" | "photoSource"
+  >;
   size?: keyof typeof SIZES;
   showCredit?: boolean;
 }) {

@@ -5,17 +5,34 @@
 export const PHOTO_ALLOWED_HOSTS = ["upload.wikimedia.org"] as const;
 
 export interface PhotoFields {
-  photoUrl: string;
-  photoVerifiedAt: Date | string | null;
+  photoUrl?: string | null;
+  photoVerifiedAt?: Date | string | null;
+  photoStatus?: string | null;
 }
 
-/** A photo is shown only when it is verified AND hosted on an allowed origin. */
+/**
+ * A photo is shown only when it is verified AND hosted on an allowed origin;
+ * otherwise the caller renders the Kenyan flag-ring monogram fallback.
+ *
+ * Verification is signalled either by photo_verified_at being set or by
+ * photo_status = "verified" (rows seeded/migrated under only one convention
+ * exist in the wild). An explicit photo_status of "unverified_portrait"
+ * always wins and hides the photo. Missing photo_* columns (older deployed
+ * schemas, normalised to empty/default fields by the query layer) therefore
+ * cleanly fall back instead of breaking next/image.
+ */
 export function renderablePhotoUrl(leader: PhotoFields): string | null {
-  if (!leader.photoUrl || !leader.photoVerifiedAt) return null;
+  const photoUrl =
+    typeof leader?.photoUrl === "string" ? leader.photoUrl.trim() : "";
+  if (!photoUrl) return null;
+  if (leader.photoStatus === "unverified_portrait") return null;
+  const verified =
+    Boolean(leader.photoVerifiedAt) || leader.photoStatus === "verified";
+  if (!verified) return null;
   try {
-    const url = new URL(leader.photoUrl);
+    const url = new URL(photoUrl);
     if (url.protocol !== "https:") return null;
-    if (!(PHOTO_ALLOWED_HOSTS as readonly string[]).includes(url.hostname)) return null;
+    if (!(PHOTO_ALLOWED_HOSTS as readonly string[]).includes(url.hostname.toLowerCase())) return null;
     return url.toString();
   } catch {
     return null;

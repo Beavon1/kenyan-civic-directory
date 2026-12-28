@@ -20,9 +20,18 @@ export default function CareerAuditReport({
   track,
   cases,
 }: CareerAuditReportProps) {
-  const hits = track.filter((t) => t.type === "positive_achievement");
-  const misses = track.filter((t) => t.type === "criticism_controversy");
-  const cleanName = leader.fullName.replace(/^(Dr|Hon)\.?\s*/, "");
+  // Tolerate null/missing relations (unseeded DB) instead of crashing SSR.
+  const safeTrack = Array.isArray(track) ? track.filter(Boolean) : [];
+  const safeCases = Array.isArray(cases) ? cases.filter(Boolean) : [];
+  const careerTimeline = Array.isArray(leader?.careerTimeline)
+    ? leader.careerTimeline.filter(Boolean)
+    : [];
+  const hits = safeTrack.filter((t) => t.type === "positive_achievement");
+  const misses = safeTrack.filter((t) => t.type === "criticism_controversy");
+  const cleanName = (typeof leader?.fullName === "string" ? leader.fullName : "").replace(
+    /^(Dr|Hon)\.?\s*/,
+    ""
+  );
 
   return (
     <section
@@ -48,7 +57,7 @@ export default function CareerAuditReport({
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DC2626]/30 bg-[#DC2626]/10 px-3 py-1 text-[#B91C1C]">
             <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
-            {misses.length + cases.length} Flag{misses.length + cases.length === 1 ? "" : "s"} &amp; Cases
+            {misses.length + safeCases.length} Flag{misses.length + safeCases.length === 1 ? "" : "s"} &amp; Cases
           </span>
         </div>
       </div>
@@ -59,13 +68,13 @@ export default function CareerAuditReport({
           <Briefcase className="h-4 w-4 text-[#1E293B]" aria-hidden />
           Chronological Offices Held
         </h3>
-        {leader.careerTimeline.length === 0 ? (
+        {careerTimeline.length === 0 ? (
           <p className="mt-2 text-sm text-[#64748B]">
             No verified chronological offices recorded yet.
           </p>
         ) : (
           <ol className="mt-3 space-y-2.5 border-l-2 border-[#E2E8F0] pl-4">
-            {leader.careerTimeline.map((entry, idx) => (
+            {careerTimeline.map((entry, idx) => (
               <li key={`${entry.role}-${idx}`} className="relative">
                 <span
                   aria-hidden
@@ -137,7 +146,7 @@ export default function CareerAuditReport({
           <p className="mt-1 text-xs text-[#475569]">
             Stalled pledges, Auditor-General queries, and documented court rulings.
           </p>
-          {misses.length === 0 && cases.length === 0 ? (
+          {misses.length === 0 && safeCases.length === 0 ? (
             <p className="mt-3 text-xs italic text-[#64748B]">
               No audit flags or active court filings published yet for this profile.
             </p>
@@ -171,7 +180,7 @@ export default function CareerAuditReport({
                   </div>
                 </li>
               ))}
-              {cases.map((c) => (
+              {safeCases.map((c) => (
                 <li
                   key={`case-${c.id}`}
                   className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs"
@@ -229,7 +238,7 @@ export default function CareerAuditReport({
             </div>
           </div>
           <Link
-            href={`/submit-tip?leader=${encodeURIComponent(leader.slug)}&type=Correction`}
+            href={`/submit-tip?leader=${encodeURIComponent(leader?.slug ?? "")}&type=Correction`}
             className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#B45309] bg-white px-3.5 py-2 text-xs font-bold text-[#B45309] transition-colors hover:bg-[#B45309] hover:text-white"
           >
             Submit Official Response

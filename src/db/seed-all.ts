@@ -7,6 +7,7 @@ import { campaignEvents, leaders, trackRecordItems, type ElectoralArea } from ".
 import {
   canonicalDisplayName,
   canonicalSlug,
+  groupByPersonIdentity,
   mergeAffiliations,
   personIdentityKey,
   shortSlug,
@@ -591,7 +592,12 @@ function mergeSeedGroup(group: NormalizedRecord[]): NormalizedRecord {
   return {
     entry,
     photo: group.find((r) => r.photo)?.photo ?? null,
-    events: dedupeEvents(group.flatMap((r) => r.events)),
+    // Events keep the slug of the record they were listed under; rewrite them
+    // onto the canonical (primary) slug so they stay attached to the merged
+    // leader instead of being orphaned under a slug that was merged away.
+    events: dedupeEvents(
+      group.flatMap((r) => r.events).map((ev) => ({ ...ev, leaderSlug: entry.slug }))
+    ),
     pendingEvents: group.reduce((n, r) => n + r.pendingEvents, 0),
     sourceFile:
       group.find((r) => r.entry === primary)?.sourceFile ?? group[0].sourceFile,
@@ -599,17 +605,15 @@ function mergeSeedGroup(group: NormalizedRecord[]): NormalizedRecord {
 }
 
 function mergeRecordsByIdentity(records: NormalizedRecord[]): NormalizedRecord[] {
-  const groups = new Map<string, NormalizedRecord[]>();
-  for (const rec of records) {
-    const key = personIdentityKey(rec.entry.fullName);
-    const group = groups.get(key);
-    if (group) group.push(rec);
-    else groups.set(key, [rec]);
-  }
+  // Same grouping the read path uses (exact key, known-misspelling variants,
+  // and short/long name forms), so cross-listed records collapse into one
+  // canonical row at seed time instead of seeding duplicate leaders.
+  const groups = groupByPersonIdentity(records, (r) => r.entry.fullName);
 
   const merged: NormalizedRecord[] = [];
   const crossListed: string[] = [];
-  for (const [key, group] of groups) {
+  for (const group of groups) {
+    const key = personIdentityKey(group[0].entry.fullName);
     if (group.length > 1) {
       crossListed.push(
         `${key} (${group

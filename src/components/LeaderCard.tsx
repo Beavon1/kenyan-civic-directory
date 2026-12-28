@@ -13,6 +13,7 @@ import {
 import type { LeaderCardData } from "@/lib/queries";
 import {
   bidStatusTone,
+  dbDateLabel,
   tierClasses,
   tierDot,
 } from "@/lib/meta";
@@ -75,7 +76,7 @@ export default function LeaderCard({ card }: { card: LeaderCardData }) {
           <Megaphone className="mt-0.5 h-3 w-3 shrink-0 text-[#1E293B]" aria-hidden />
           <span className="line-clamp-2">
             <span className="font-bold text-slate-800">
-              {new Date(latestActivity.activityDate + "T00:00:00Z").toLocaleDateString("en-KE", { day: "numeric", month: "short" })}:
+              {dbDateLabel(latestActivity.activityDate, { day: "numeric", month: "short" })}:
             </span>{" "}
             {latestActivity.headline}
           </span>
@@ -100,11 +101,11 @@ export default function LeaderCard({ card }: { card: LeaderCardData }) {
         <p className="flex items-center gap-1 text-[9px] font-medium uppercase tracking-wide text-slate-400">
           <CalendarCheck2 className="h-3.5 w-3.5" aria-hidden />
           {t("verified_on")}:{" "}
-          {new Date(leader.lastVerifiedDate + "T00:00:00Z").toLocaleDateString("en-KE", {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-          })}
+          {dbDateLabel(
+            leader.lastVerifiedDate,
+            { day: "numeric", month: "short", year: "numeric" },
+            "—"
+          )}
         </p>
         <div className="flex items-center gap-1.5">
           <Link
