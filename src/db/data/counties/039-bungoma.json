@@ -1,0 +1,180 @@
+{
+  "county_code": "039",
+  "county_name": "Bungoma",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 9 constituency MPs verified from IEBC 2022 General Election Gazette declarations and Parliament of Kenya records. Ward MCAs remain pending_gazette_import until full Bungoma County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-039-governor-bungoma-kenneth-lusaka",
+      "full_name": "Kenneth Lusaka",
+      "seat_level": "governor",
+      "county": "Bungoma",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "FORD-Kenya",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette / Bungoma County Government",
+      "source_url": "https://bungoma.go.ke",
+      "pledges": [
+        {
+          "pledge_id": "KE-039-GOV-001",
+          "sector": "Infrastructure",
+          "promise": "Upgrade key county markets, feeder roads, and sports infrastructure including Masinde Muliro Stadium.",
+          "status": "in_progress",
+          "evidence_summary": "Masinde Muliro Stadium renovation hosted major county events; rural road upgrading remains ongoing across sub-counties.",
+          "source_name": "Bungoma County Government",
+          "source_url": "https://bungoma.go.ke"
+        }
+      ]
+    },
+    {
+      "slug": "ke-039-senator-bungoma-david-wakoli-wafula",
+      "full_name": "David Wakoli Wafula",
+      "seat_level": "senator",
+      "county": "Bungoma",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "FORD-Kenya",
+      "term_status": "incumbent",
+      "office_start_year": "2022",
+      "source_name": "Parliament of Kenya / IEBC 2022 By-Election Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-woman_rep-bungoma-catherine-wambilianga",
+      "full_name": "Catherine Wambilianga",
+      "seat_level": "woman_rep",
+      "county": "Bungoma",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "FORD-Kenya",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mp-mt-elgon-fred-kapondi",
+      "full_name": "Fred Kapondi",
+      "seat_level": "mp",
+      "county": "Bungoma",
+      "constituency": "Mt. Elgon",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mp-sirisia-john-waluke",
+      "full_name": "John Waluke",
+      "seat_level": "mp",
+      "county": "Bungoma",
+      "constituency": "Sirisia",
+      "ward": null,
+      "party_or_movement": "Jubilee",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mp-kabuchai-majimbo-kalasinga",
+      "full_name": "Majimbo Kalasinga",
+      "seat_level": "mp",
+      "county": "Bungoma",
+      "constituency": "Kabuchai",
+      "ward": null,
+      "party_or_movement": "FORD-Kenya",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mp-bumula-jack-wamboka",
+      "full_name": "Jack Wamboka",
+      "seat_level": "mp",
+      "county": "Bungoma",
+      "constituency": "Bumula",
+      "ward": null,
+      "party_or_movement": "DAP-K",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mp-kanduyi-john-makali",
+      "full_name": "John Makali",
+      "seat_level": "mp",
+      "county": "Bungoma",
+      "constituency": "Kanduyi",
+      "ward": null,
+      "party_or_movement": "FORD-Kenya",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mp-webuye-east-martin-wanyonyi",
+      "full_name": "Martin Wanyonyi",
+      "seat_level": "mp",
+      "county": "Bungoma",
+      "constituency": "Webuye East",
+      "ward": null,
+      "party_or_movement": "FORD-Kenya",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mp-webuye-west-dan-wanyama",
+      "full_name": "Dan Wanyama",
+      "seat_level": "mp",
+      "county": "Bungoma",
+      "constituency": "Webuye West",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mp-kimilili-didmus-barasa",
+      "full_name": "Didmus Barasa",
+      "seat_level": "mp",
+      "county": "Bungoma",
+      "constituency": "Kimilili",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mp-tongaren-john-chikati",
+      "full_name": "John Chikati",
+      "seat_level": "mp",
+      "county": "Bungoma",
+      "constituency": "Tongaren",
+      "ward": null,
+      "party_or_movement": "FORD-Kenya",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-039-mca-bungoma-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Bungoma",
+      "constituency": null,
+      "ward": "All 45 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Bungoma County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

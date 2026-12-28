@@ -1,0 +1,143 @@
+{
+  "county_code": "035",
+  "county_name": "Kericho",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 6 constituency MPs verified from IEBC 2022 General Election Gazette declarations and Parliament of Kenya records. Ward MCAs remain pending_gazette_import until full Kericho County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-035-governor-kericho-erick-mutai",
+      "full_name": "Erick Mutai",
+      "seat_level": "governor",
+      "county": "Kericho",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette / Kericho County Government",
+      "source_url": "https://kericho.go.ke",
+      "pledges": [
+        {
+          "pledge_id": "KE-035-GOV-001",
+          "sector": "Agriculture",
+          "promise": "Expand tea value addition and dairy support programmes for Kericho smallholder farmers.",
+          "status": "in_progress",
+          "evidence_summary": "County agricultural budget allocates funds to dairy inputs and cooperative support; value-addition factory targets remain partially delivered.",
+          "source_name": "Kericho County Government / Controller of Budget",
+          "source_url": "https://kericho.go.ke"
+        }
+      ]
+    },
+    {
+      "slug": "ke-035-senator-kericho-aaron-kipkirui-cheruiyot",
+      "full_name": "Aaron Kipkirui Cheruiyot",
+      "seat_level": "senator",
+      "county": "Kericho",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-035-woman_rep-kericho-beatrice-kemei",
+      "full_name": "Beatrice Kemei",
+      "seat_level": "woman_rep",
+      "county": "Kericho",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-035-mp-kipkelion-east-joseph-kibet-cherorot",
+      "full_name": "Joseph Kibet Cherorot",
+      "seat_level": "mp",
+      "county": "Kericho",
+      "constituency": "Kipkelion East",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-035-mp-kipkelion-west-hilary-kosgei",
+      "full_name": "Hilary Kosgei",
+      "seat_level": "mp",
+      "county": "Kericho",
+      "constituency": "Kipkelion West",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-035-mp-ainamoi-benjamin-kipkirui-langat",
+      "full_name": "Benjamin Kipkirui Langat",
+      "seat_level": "mp",
+      "county": "Kericho",
+      "constituency": "Ainamoi",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-035-mp-bureti-kibet-komingoi",
+      "full_name": "Kibet Komingoi",
+      "seat_level": "mp",
+      "county": "Kericho",
+      "constituency": "Bureti",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-035-mp-belgut-nelson-koech",
+      "full_name": "Nelson Koech",
+      "seat_level": "mp",
+      "county": "Kericho",
+      "constituency": "Belgut",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-035-mp-sigowet-soin-justice-kemei",
+      "full_name": "Justice Kemei",
+      "seat_level": "mp",
+      "county": "Kericho",
+      "constituency": "Sigowet/Soin",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-035-mca-kericho-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Kericho",
+      "constituency": null,
+      "ward": "All 30 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Kericho County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

@@ -1,0 +1,155 @@
+{
+  "county_code": "040",
+  "county_name": "Busia",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 7 constituency MPs verified from IEBC 2022 General Election Gazette declarations and Parliament of Kenya records. Ward MCAs remain pending_gazette_import until full Busia County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-040-governor-busia-paul-otuoma",
+      "full_name": "Paul Otuoma",
+      "seat_level": "governor",
+      "county": "Busia",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette / Busia County Government",
+      "source_url": "https://busiacounty.go.ke",
+      "pledges": [
+        {
+          "pledge_id": "KE-040-GOV-001",
+          "sector": "Trade & Infrastructure",
+          "promise": "Modernize cross-border trade infrastructure and expand Busia trailer park facilities.",
+          "status": "in_progress",
+          "evidence_summary": "County administration has initiated planning and phased works targeting border trade logistics at Busia and Malaba.",
+          "source_name": "Busia County Government",
+          "source_url": "https://busiacounty.go.ke"
+        }
+      ]
+    },
+    {
+      "slug": "ke-040-senator-busia-okiya-omtatah-okoiti",
+      "full_name": "Okiya Omtatah Okoiti",
+      "seat_level": "senator",
+      "county": "Busia",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "NRA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-040-woman_rep-busia-catherine-omanyo",
+      "full_name": "Catherine Omanyo",
+      "seat_level": "woman_rep",
+      "county": "Busia",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-040-mp-teso-north-oku-kaunya",
+      "full_name": "Oku Kaunya",
+      "seat_level": "mp",
+      "county": "Busia",
+      "constituency": "Teso North",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-040-mp-teso-south-mary-emase",
+      "full_name": "Mary Emase",
+      "seat_level": "mp",
+      "county": "Busia",
+      "constituency": "Teso South",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-040-mp-nambale-geoffrey-mulanya",
+      "full_name": "Geoffrey Mulanya",
+      "seat_level": "mp",
+      "county": "Busia",
+      "constituency": "Nambale",
+      "ward": null,
+      "party_or_movement": "Independent",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-040-mp-matayos-geoffrey-odanga",
+      "full_name": "Geoffrey Odanga",
+      "seat_level": "mp",
+      "county": "Busia",
+      "constituency": "Matayos",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-040-mp-butula-joseph-oyula",
+      "full_name": "Joseph Oyula",
+      "seat_level": "mp",
+      "county": "Busia",
+      "constituency": "Butula",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-040-mp-funyula-wilberforce-oundo",
+      "full_name": "Wilberforce Oundo",
+      "seat_level": "mp",
+      "county": "Busia",
+      "constituency": "Funyula",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-040-mp-budalangi-raphael-wanjala",
+      "full_name": "Raphael Wanjala",
+      "seat_level": "mp",
+      "county": "Busia",
+      "constituency": "Budalangi",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-040-mca-busia-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Busia",
+      "constituency": null,
+      "ward": "All 35 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Busia County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

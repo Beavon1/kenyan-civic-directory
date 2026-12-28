@@ -1,0 +1,155 @@
+{
+  "county_code": "042",
+  "county_name": "Kisumu",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 7 constituency MPs verified from IEBC 2022 General Election Gazette declarations and Parliament of Kenya records. Ward MCAs remain pending_gazette_import until full Kisumu County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-042-governor-kisumu-peter-anyang-nyongo",
+      "full_name": "Peter Anyang' Nyong'o",
+      "seat_level": "governor",
+      "county": "Kisumu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette / Kisumu County Government",
+      "source_url": "https://www.kisumu.go.ke",
+      "pledges": [
+        {
+          "pledge_id": "KE-042-GOV-001",
+          "sector": "Urban Development & Health",
+          "promise": "Complete urban renewal markets and strengthen Kisumu County's Marwa universal health coverage model.",
+          "status": "in_progress",
+          "evidence_summary": "Key markets such as Kibuye and Uhuru Business Market have been commissioned; Marwa UHC enrollment continues alongside SHA transition.",
+          "source_name": "Kisumu County Government",
+          "source_url": "https://www.kisumu.go.ke"
+        }
+      ]
+    },
+    {
+      "slug": "ke-042-senator-kisumu-tom-ojienda",
+      "full_name": "Tom Ojienda",
+      "seat_level": "senator",
+      "county": "Kisumu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-042-woman_rep-kisumu-ruth-odinga",
+      "full_name": "Ruth Odinga",
+      "seat_level": "woman_rep",
+      "county": "Kisumu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-042-mp-kisumu-east-shakeel-shabbir",
+      "full_name": "Shakeel Shabbir",
+      "seat_level": "mp",
+      "county": "Kisumu",
+      "constituency": "Kisumu East",
+      "ward": null,
+      "party_or_movement": "Independent",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-042-mp-kisumu-west-rosa-buyu",
+      "full_name": "Rosa Buyu",
+      "seat_level": "mp",
+      "county": "Kisumu",
+      "constituency": "Kisumu West",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-042-mp-kisumu-central-joshua-oron",
+      "full_name": "Joshua Oron",
+      "seat_level": "mp",
+      "county": "Kisumu",
+      "constituency": "Kisumu Central",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-042-mp-seme-james-nyikal",
+      "full_name": "James Nyikal",
+      "seat_level": "mp",
+      "county": "Kisumu",
+      "constituency": "Seme",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-042-mp-nyando-jared-okello",
+      "full_name": "Jared Okello",
+      "seat_level": "mp",
+      "county": "Kisumu",
+      "constituency": "Nyando",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-042-mp-muhoroni-james-oyoo",
+      "full_name": "James Oyoo",
+      "seat_level": "mp",
+      "county": "Kisumu",
+      "constituency": "Muhoroni",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-042-mp-nyakach-aduma-owuor",
+      "full_name": "Aduma Owuor",
+      "seat_level": "mp",
+      "county": "Kisumu",
+      "constituency": "Nyakach",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-042-mca-kisumu-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Kisumu",
+      "constituency": null,
+      "ward": "All 35 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Kisumu County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

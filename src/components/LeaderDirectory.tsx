@@ -73,6 +73,38 @@ export default async function LeaderDirectory({
       </div>
 
       <div className="mt-4">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <Link
+            href={basePath}
+            className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              !status
+                ? "border-[#1E293B] bg-[#1E293B] text-white"
+                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            All Leaders
+          </Link>
+          <Link
+            href={`${basePath}?status=Incumbent`}
+            className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              status === "Incumbent"
+                ? "border-[#006600] bg-[#006600] text-white"
+                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            Sitting Officeholders
+          </Link>
+          <Link
+            href={`${basePath}?status=Declared+2027+Aspirant`}
+            className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              status === "Declared 2027 Aspirant"
+                ? "border-[#BB0000] bg-[#BB0000] text-white"
+                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            2027 Aspirants (Pre-IEBC)
+          </Link>
+        </div>
         <LocationFilter
           basePath={basePath}
           state={{ q, county, constituency, ward, seat, status, tier }}

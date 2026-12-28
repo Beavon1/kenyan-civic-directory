@@ -1,0 +1,167 @@
+{
+  "county_code": "044",
+  "county_name": "Migori",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "County-wide executives, Senator, Woman Representative, and 8 constituency MPs verified from IEBC 2022 General Election Gazette declarations and Parliament of Kenya records. Ward MCAs remain pending_gazette_import until full Migori County Assembly Gazette verification.",
+  "leaders": [
+    {
+      "slug": "ke-044-governor-migori-ochilo-ayacko",
+      "full_name": "Ochilo Ayacko",
+      "seat_level": "governor",
+      "county": "Migori",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "IEBC 2022 Gazette / Migori County Government",
+      "source_url": "https://migori.go.ke",
+      "pledges": [
+        {
+          "pledge_id": "KE-044-GOV-001",
+          "sector": "Agriculture & Roads",
+          "promise": "Strengthen rural road networks and support sugarcane, maize, and sweet potato value chains across Migori.",
+          "status": "in_progress",
+          "evidence_summary": "County budgets allocate funds to feeder road grading and agricultural extension services across the 8 sub-counties.",
+          "source_name": "Migori County Government",
+          "source_url": "https://migori.go.ke"
+        }
+      ]
+    },
+    {
+      "slug": "ke-044-senator-migori-eddy-oketch",
+      "full_name": "Eddy Oketch",
+      "seat_level": "senator",
+      "county": "Migori",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-woman_rep-migori-fatuma-mohamed",
+      "full_name": "Fatuma Mohamed",
+      "seat_level": "woman_rep",
+      "county": "Migori",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "Independent",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-mp-rongo-paul-abuor",
+      "full_name": "Paul Abuor",
+      "seat_level": "mp",
+      "county": "Migori",
+      "constituency": "Rongo",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-mp-awendo-walter-owino",
+      "full_name": "Walter Owino",
+      "seat_level": "mp",
+      "county": "Migori",
+      "constituency": "Awendo",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-mp-suna-east-junet-mohamed",
+      "full_name": "Junet Mohamed",
+      "seat_level": "mp",
+      "county": "Migori",
+      "constituency": "Suna East",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-mp-suna-west-peter-masara",
+      "full_name": "Peter Masara",
+      "seat_level": "mp",
+      "county": "Migori",
+      "constituency": "Suna West",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-mp-uriri-mark-nyamita",
+      "full_name": "Mark Nyamita",
+      "seat_level": "mp",
+      "county": "Migori",
+      "constituency": "Uriri",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-mp-nyatike-tom-odege",
+      "full_name": "Tom Odege",
+      "seat_level": "mp",
+      "county": "Migori",
+      "constituency": "Nyatike",
+      "ward": null,
+      "party_or_movement": "ODM",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-mp-kuria-west-mathias-robi",
+      "full_name": "Mathias Robi",
+      "seat_level": "mp",
+      "county": "Migori",
+      "constituency": "Kuria West",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-mp-kuria-east-marwa-kitayama",
+      "full_name": "Marwa Kitayama",
+      "seat_level": "mp",
+      "county": "Migori",
+      "constituency": "Kuria East",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Parliament of Kenya / IEBC 2022 Gazette",
+      "source_url": "https://www.parliament.go.ke"
+    },
+    {
+      "slug": "ke-044-mca-migori-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Migori",
+      "constituency": null,
+      "ward": "All 40 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "Migori County Assembly / IEBC Gazette (pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
