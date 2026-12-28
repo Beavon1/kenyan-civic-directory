@@ -29,6 +29,8 @@ import {
 } from "lucide-react";
 import { getLeaderDetail } from "@/lib/queries";
 import ElectoralBadges from "@/components/ElectoralBadges";
+import CareerAuditReport from "@/components/CareerAuditReport";
+import WhatsAppShareButton from "@/components/WhatsAppShareButton";
 import { formatElectoralArea } from "@/lib/locations";
 import {
   avatarHue,
@@ -82,7 +84,21 @@ export async function generateMetadata({
       url: `/leaders/${leader.slug}`,
       title: `${clean} — Know Your Leader (2027)`,
       description: leader.bioSummary.slice(0, 200),
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+      images: [
+        {
+          url: `/api/og?title=${encodeURIComponent(clean)}&subtitle=${encodeURIComponent(leader.currentPositionTitle)}&badge=${encodeURIComponent(leader.vyingSeatLevel || leader.seatLevel)}`,
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${clean} — Know Your Leader (2027)`,
+      description: leader.bioSummary.slice(0, 200),
+      images: [
+        `/api/og?title=${encodeURIComponent(clean)}&subtitle=${encodeURIComponent(leader.currentPositionTitle)}&badge=${encodeURIComponent(leader.vyingSeatLevel || leader.seatLevel)}`,
+      ],
     },
   };
 }
@@ -129,7 +145,7 @@ export default async function LeaderProfilePage({
 
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#0f3d2e]">
+        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#1E293B]">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> All leaders
         </Link>
         <ChevronRight className="h-3.5 w-3.5 text-slate-300" aria-hidden />
@@ -156,7 +172,7 @@ export default async function LeaderProfilePage({
             </h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-600 sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
-                <Flag className="h-4 w-4 text-[#0f3d2e]" aria-hidden />
+                <Flag className="h-4 w-4 text-[#1E293B]" aria-hidden />
                 {leader.partyOrMovement}
               </span>
             </p>
@@ -171,18 +187,23 @@ export default async function LeaderProfilePage({
             <div className="mt-4 flex flex-wrap gap-2">
               <Link
                 href={`/compare?leaders=${leader.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f3d2e] px-4 py-2 text-xs font-bold text-[#f5f1e6] transition-transform hover:-translate-y-0.5 hover:bg-[#155136]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E293B] px-4 py-2 text-xs font-bold text-[#F8FAFC] transition-transform hover:-translate-y-0.5 hover:bg-[#334155]"
               >
                 <Scale className="h-4 w-4" aria-hidden />
                 Compare with others
               </Link>
               <Link
                 href={`/submit-tip?leader=${leader.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-[#0f3d2e] hover:text-[#0f3d2e]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-[#1E293B] hover:text-[#1E293B]"
               >
                 <FileWarning className="h-4 w-4" aria-hidden />
                 Correct this profile / right of reply
               </Link>
+              <WhatsAppShareButton
+                title={`${cleanName} — 2027 Civic Profile`}
+                description={leader.currentPositionTitle}
+                url={`/leaders/${leader.slug}`}
+              />
             </div>
           </div>
 
@@ -191,7 +212,7 @@ export default async function LeaderProfilePage({
             <div className="flex items-center gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4">
               <div
                 aria-hidden
-                className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl text-2xl font-black text-[#f5f1e6] ${avatarHue(leader.slug)}`}
+                className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl text-2xl font-black text-[#F8FAFC] ${avatarHue(leader.slug)}`}
               >
                 {initialsOf(leader.fullName)}
               </div>
@@ -200,7 +221,7 @@ export default async function LeaderProfilePage({
                   <CalendarCheck2 className="h-3.5 w-3.5 text-emerald-700" aria-hidden />
                   Last independently verified
                 </p>
-                <p className="mt-0.5 font-serif text-lg font-black text-[#0f3d2e]">
+                <p className="mt-0.5 font-serif text-lg font-black text-[#1E293B]">
                   {new Date(leader.lastVerifiedDate + "T00:00:00Z").toLocaleDateString("en-KE", {
                     day: "numeric",
                     month: "long",
@@ -216,13 +237,13 @@ export default async function LeaderProfilePage({
             {(leader.education?.length ?? 0) > 0 && (
               <div className="rounded-xl border border-slate-100 p-4">
                 <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-                  <GraduationCap className="h-4 w-4 text-[#0f3d2e]" aria-hidden />
+                  <GraduationCap className="h-4 w-4 text-[#1E293B]" aria-hidden />
                   Education
                 </p>
                 <ul className="mt-2 grid gap-1.5">
                   {leader.education.map((e, i) => (
                     <li key={i} className="flex items-start gap-1.5 text-[11px] font-medium leading-snug text-slate-700">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#0f3d2e]" aria-hidden />
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#1E293B]" aria-hidden />
                       {e}
                     </li>
                   ))}
@@ -236,7 +257,7 @@ export default async function LeaderProfilePage({
         {(leader.careerTimeline?.length ?? 0) > 0 && (
           <div className="border-t border-slate-100 bg-slate-50/60 px-4 py-4 sm:px-6">
             <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-              <Briefcase className="h-4 w-4 text-[#0f3d2e]" aria-hidden />
+              <Briefcase className="h-4 w-4 text-[#1E293B]" aria-hidden />
               Roles &amp; career timeline
             </p>
             <ol className="nice-scroll mt-3 flex gap-3 overflow-x-auto pb-2">
@@ -245,7 +266,7 @@ export default async function LeaderProfilePage({
                   key={i}
                   className="w-52 shrink-0 rounded-xl border border-slate-200 bg-white p-3"
                 >
-                  <p className="text-[9px] font-black uppercase tracking-wider text-[#0f3d2e]">
+                  <p className="text-[9px] font-black uppercase tracking-wider text-[#1E293B]">
                     {role.years}
                   </p>
                   <p className="mt-1 text-[11px] font-semibold leading-snug text-slate-800">
@@ -279,7 +300,7 @@ export default async function LeaderProfilePage({
                   active
                     ? key === "rumours"
                       ? "border-red-600 text-red-700"
-                      : "border-[#0f3d2e] text-[#0f3d2e]"
+                      : "border-[#1E293B] text-[#1E293B]"
                     : "border-transparent text-slate-500 hover:text-slate-900"
                 }`}
               >
@@ -297,12 +318,12 @@ export default async function LeaderProfilePage({
       {/* ════════ TAB: DAILY FEED ════════ */}
       {tab === "feed" && (
         <section role="tabpanel" className="mt-4" aria-label="Daily feed">
-          <ol className="relative ml-3 border-l-2 border-[#0f3d2e]/20 pl-6">
+          <ol className="relative ml-3 border-l-2 border-[#1E293B]/20 pl-6">
             {activities.map((a) => (
               <li key={a.id} className="relative mb-4 last:mb-0">
                 <span
                   aria-hidden
-                  className="absolute top-4 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-[#0f3d2e] bg-[#f5f1e6]"
+                  className="absolute top-4 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-[#1E293B] bg-[#F8FAFC]"
                 />
                 <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                   <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold">
@@ -330,7 +351,7 @@ export default async function LeaderProfilePage({
                     href={a.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
-                    className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#0f3d2e] underline decoration-[#e9c767] decoration-2 underline-offset-2 hover:text-[#155136]"
+                    className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#1E293B] underline decoration-[#D97706] decoration-2 underline-offset-2 hover:text-[#334155]"
                   >
                     Source: {a.sourceName}
                     <ExternalLink className="h-3 w-3" aria-hidden />
@@ -426,7 +447,7 @@ export default async function LeaderProfilePage({
                   {c.caseTitle}
                 </h3>
                 <p className="mt-1.5 flex items-start gap-1.5 text-[11px] font-semibold text-slate-600">
-                  <Landmark className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0f3d2e]" aria-hidden />
+                  <Landmark className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1E293B]" aria-hidden />
                   {c.courtName}
                 </p>
                 {c.caseNumber && (
@@ -439,7 +460,7 @@ export default async function LeaderProfilePage({
                   href={c.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#0f3d2e] px-3 py-1.5 text-[11px] font-bold text-[#0f3d2e] transition-colors hover:bg-[#0f3d2e] hover:text-[#f5f1e6]"
+                  className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#1E293B] px-3 py-1.5 text-[11px] font-bold text-[#1E293B] transition-colors hover:bg-[#1E293B] hover:text-[#F8FAFC]"
                 >
                   Read source / judgment
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -519,9 +540,11 @@ export default async function LeaderProfilePage({
         </section>
       )}
 
+      <CareerAuditReport leader={leader} track={track} cases={cases} />
+
       <p className="mt-6 text-center text-[10px] font-medium text-slate-400">
         Profile compiled 30 Dec 2026 · See something wrong?{" "}
-        <Link href={`/submit-tip?leader=${leader.slug}`} className="font-bold text-[#0f3d2e] hover:underline">
+        <Link href={`/submit-tip?leader=${leader.slug}`} className="font-bold text-[#1E293B] hover:underline">
           Submit a correction with evidence
         </Link>
       </p>
@@ -564,7 +587,7 @@ function RecordCard({
         href={item.sourceUrl}
         target="_blank"
         rel="noopener noreferrer nofollow"
-        className="mt-2 inline-flex w-fit items-center gap-1 text-[10px] font-bold text-[#0f3d2e] underline decoration-[#e9c767] decoration-2 underline-offset-2 hover:text-[#155136]"
+        className="mt-2 inline-flex w-fit items-center gap-1 text-[10px] font-bold text-[#1E293B] underline decoration-[#D97706] decoration-2 underline-offset-2 hover:text-[#334155]"
       >
         {item.sourceName}
         <ExternalLink className="h-3 w-3" aria-hidden />
@@ -575,7 +598,7 @@ function RecordCard({
 
 function ActivityTypePill({ type }: { type: string }) {
   const map: Record<string, { icon: typeof Mic2; cls: string }> = {
-    Speech: { icon: Mic2, cls: "bg-[#0f3d2e] text-[#f5f1e6]" },
+    Speech: { icon: Mic2, cls: "bg-[#1E293B] text-[#F8FAFC]" },
     Rally: { icon: Users, cls: "bg-amber-600 text-white" },
     "Parliament / Official Action": { icon: Landmark, cls: "bg-sky-700 text-white" },
     "Media Interview": { icon: Newspaper, cls: "bg-slate-700 text-white" },

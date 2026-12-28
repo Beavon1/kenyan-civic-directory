@@ -121,7 +121,7 @@ export default function AdminDashboard({
       {/* Header row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0f3d2e]">
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1E293B]">
             Editorial console
           </p>
           <h1 className="mt-0.5 font-serif text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
@@ -148,7 +148,7 @@ export default function AdminDashboard({
           {overview.totalSubmissions} total submissions
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-slate-700">
-          <Megaphone className="h-4 w-4 text-[#0f3d2e]" aria-hidden />
+          <Megaphone className="h-4 w-4 text-[#1E293B]" aria-hidden />
           {overview.totalActivities} activity entries live
         </span>
       </div>
@@ -184,7 +184,7 @@ export default function AdminDashboard({
                   <span className="rounded-full bg-slate-900 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">
                     {item.submissionType}
                   </span>
-                  <span className="text-xs font-black text-[#0f3d2e]">{item.leaderName}</span>
+                  <span className="text-xs font-black text-[#1E293B]">{item.leaderName}</span>
                   <span className="text-[10px] font-semibold text-slate-400">
                     #KYK-{String(item.id).padStart(4, "0")} ·{" "}
                     {new Date(item.createdAt).toLocaleString("en-KE", {
@@ -202,7 +202,7 @@ export default function AdminDashboard({
                   href={item.evidenceUrl}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:border-[#0f3d2e] hover:text-[#0f3d2e]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-bold text-slate-700 hover:border-[#1E293B] hover:text-[#1E293B]"
                 >
                   Open evidence <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                 </a>
@@ -257,7 +257,7 @@ export default function AdminDashboard({
                   defaultValue={c.status}
                   onChange={(e) => saveCaseStatus(c.id, e.target.value)}
                   disabled={busyId === c.id}
-                  className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-[#0f3d2e]"
+                  className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-[#1E293B]"
                 >
                   {CASE_STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -292,7 +292,7 @@ function TabButton({
       aria-selected={active}
       onClick={onClick}
       className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-xs font-bold transition-colors ${
-        active ? "border-[#0f3d2e] text-[#0f3d2e]" : "border-transparent text-slate-500 hover:text-slate-900"
+        active ? "border-[#1E293B] text-[#1E293B]" : "border-transparent text-slate-500 hover:text-slate-900"
       }`}
     >
       {icon}
@@ -346,7 +346,7 @@ function ActivityForm({
   }
 
   const cls =
-    "w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-[#0f3d2e] focus:ring-2 focus:ring-[#0f3d2e]/20";
+    "w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-[#1E293B] focus:ring-2 focus:ring-[#1E293B]/20";
   const lbl = "mb-1 block text-[10px] font-black uppercase tracking-wider text-slate-500";
 
   return (
@@ -408,7 +408,7 @@ function ActivityForm({
       <button
         type="submit"
         disabled={busy}
-        className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#0f3d2e] px-5 py-2.5 text-sm font-bold text-[#f5f1e6] hover:bg-[#155136] disabled:opacity-50"
+        className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#1E293B] px-5 py-2.5 text-sm font-bold text-[#F8FAFC] hover:bg-[#334155] disabled:opacity-50"
       >
         {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Check className="h-4 w-4" aria-hidden />}
         Publish to Daily Feed

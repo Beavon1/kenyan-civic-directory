@@ -1,19 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --kyk-green: #0f3d2e;
-  --kyk-green-deep: #155136;
-  --kyk-cream: #f5f1e6;
-  --kyk-paper: #f7f6f3;
+  --kyk-navy: #1E293B;
+  --kyk-slate: #334155;
+  --kyk-accent: #B45309;
+  --kyk-surface: #F8FAFC;
+  --kyk-card: #FFFFFF;
+  --kyk-border: #E2E8F0;
+  --kyk-verified: #0D9488;
+  --kyk-disputed: #DC2626;
+  --kyk-review: #D97706;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background-color: var(--kyk-paper);
-  color: #1c1917;
+  background-color: var(--kyk-surface);
+  color: #1E293B;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -26,12 +33,12 @@ h3.font-serif {
 }
 
 ::selection {
-  background: #e9c767;
-  color: #0f3d2e;
+  background: #FDE68A;
+  color: #1E293B;
 }
 
 :focus-visible {
-  outline: 3px solid #e9c767;
+  outline: 3px solid #B45309;
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -84,7 +91,7 @@ h3.font-serif {
 .hazard-stripes {
   background-image: repeating-linear-gradient(
     -45deg,
-    #b45309 0 12px,
-    #fbbf24 12px 24px
+    #B45309 0 12px,
+    #F59E0B 12px 24px
   );
 }

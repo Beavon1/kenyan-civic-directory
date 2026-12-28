@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import BallotSelector from "@/components/BallotSelector";
+import WhatsAppShareButton from "@/components/WhatsAppShareButton";
 import { getLeaderDirectory, type LeaderCardData } from "@/lib/queries";
 import {
   avatarHue,
@@ -34,6 +35,20 @@ export const metadata: Metadata = {
   description:
     "Pick your county, constituency and ward to see every tracked 2027 race on your ballot: President, Governor, Senator, Woman Representative, MP and MCA — each with sourced profiles. Free and non-partisan.",
   alternates: { canonical: "/ballot" },
+  openGraph: {
+    type: "website",
+    url: "/ballot",
+    title: "My Complete 2027 Ballot — Know Your Leader",
+    description:
+      "Check every tracked 2027 race on your ballot from President to MCA with verified, source-linked profiles.",
+    images: [
+      {
+        url: "/api/og?title=My%20Complete%202027%20Ballot&subtitle=President%2C%20Governor%2C%20Senator%2C%20Woman%20Rep%2C%20MP%20%26%20MCA&badge=KENYA%202027%20BALLOT",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
 };
 
 const pick = (v: string | string[] | undefined): string =>
@@ -108,18 +123,18 @@ export default async function BallotPage({
   return (
     <div className="mx-auto max-w-6xl px-3 py-6 sm:px-4 sm:py-8">
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#0f3d2e]">
+        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#1E293B]">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Home
         </Link>
       </nav>
 
       <div className="mt-2 flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0f3d2e]">
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1E293B]">
             2 · Your 2027 ballot, complete
           </p>
           <h1 className="mt-1 flex items-center gap-3 font-serif text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-            <Vote className="h-8 w-8 text-[#0f3d2e]" aria-hidden />
+            <Vote className="h-8 w-8 text-[#1E293B]" aria-hidden />
             My complete 2027 ballot
           </h1>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
@@ -127,6 +142,15 @@ export default async function BallotPage({
             matched to your exact polling area, each with sourced, verified profiles.
           </p>
         </div>
+        <WhatsAppShareButton
+          title={county ? `My 2027 Ballot — ${county}${constituency ? `, ${constituency}` : ""}` : "My Complete 2027 Ballot — Know Your Leader"}
+          description="Check every tracked 2027 race from President to MCA on Know Your Leader."
+          url={
+            county
+              ? `/ballot?county=${encodeURIComponent(county)}${constituency ? `&constituency=${encodeURIComponent(constituency)}` : ""}${ward ? `&ward=${encodeURIComponent(ward)}` : ""}`
+              : "/ballot"
+          }
+        />
         {countyObj && (
           <div className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold text-slate-600 sm:text-[11px]">
             <span className="text-slate-400">Your area:</span> {ward ? `${ward} Ward · ` : ""}{constituency ? `${constituency} · ` : ""}{county}
@@ -150,7 +174,7 @@ export default async function BallotPage({
             { icon: Home, seat: "MCA", note: "Your ward's seat in the County Assembly." },
           ].map(({ icon: Icon, seat, note }) => (
             <div key={seat} className="rounded-2xl border border-dashed border-slate-300 bg-white p-5">
-              <Icon className="h-6 w-6 text-[#0f3d2e]" aria-hidden />
+              <Icon className="h-6 w-6 text-[#1E293B]" aria-hidden />
               <p className="mt-2 font-serif text-lg font-black text-slate-900">{seat}</p>
               <p className="mt-0.5 text-xs text-slate-600">{note}</p>
             </div>
@@ -200,14 +224,14 @@ export default async function BallotPage({
                       <p className="text-xs leading-relaxed text-slate-600">
                         <strong className="text-slate-800">No tracked candidate yet.</strong> Nominations open
                         in 2027 — if someone has declared, help document them:{" "}
-                        <Link href="/submit-tip" className="font-bold text-[#0f3d2e] underline underline-offset-2">
+                        <Link href="/submit-tip" className="font-bold text-[#1E293B] underline underline-offset-2">
                           submit a source URL
                         </Link>.
                       </p>
                     </div>
                     <Link
                       href="/submit-tip"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#0f3d2e] px-3 py-1.5 text-[10px] font-bold text-[#0f3d2e] hover:bg-[#0f3d2e] hover:text-[#f5f1e6]"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#1E293B] px-3 py-1.5 text-[10px] font-bold text-[#1E293B] hover:bg-[#1E293B] hover:text-[#F8FAFC]"
                     >
                       Nominate this race <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                     </Link>
@@ -218,11 +242,11 @@ export default async function BallotPage({
                       <li key={leader.id}>
                         <Link
                           href={`/leaders/${leader.slug}`}
-                          className="flex h-full items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3 transition-all hover:-translate-y-0.5 hover:border-[#0f3d2e] hover:shadow-md"
+                          className="flex h-full items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3 transition-all hover:-translate-y-0.5 hover:border-[#1E293B] hover:shadow-md"
                         >
                           <span
                             aria-hidden
-                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-black text-[#f5f1e6] ${avatarHue(leader.slug)}`}
+                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-black text-[#F8FAFC] ${avatarHue(leader.slug)}`}
                           >
                             {initialsOf(leader.fullName)}
                           </span>

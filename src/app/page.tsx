@@ -80,28 +80,28 @@ export default async function HomePage({
       />
 
       {/* ════════ HERO ════════ */}
-      <section className="relative overflow-hidden border-b border-[#0f3d2e]/20 bg-[#0f3d2e] text-[#f5f1e6]">
+      <section className="relative overflow-hidden border-b border-[#1E293B]/20 bg-[#1E293B] text-[#F8FAFC]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-[0.15]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 15% 20%, #e9c767 0, transparent 32%), radial-gradient(circle at 85% 80%, #155136 0, transparent 45%)",
+              "radial-gradient(circle at 15% 20%, #D97706 0, transparent 32%), radial-gradient(circle at 85% 80%, #334155 0, transparent 45%)",
           }}
         />
         <div className="relative mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:py-14">
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#e9c767]/40 bg-white/5 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#e9c767] sm:text-[11px]">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#D97706]/40 bg-white/5 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#D97706] sm:text-[11px]">
               <Flag className="h-3.5 w-3.5" aria-hidden />
               Kenya 2027 · All 6 elective levels · All 47 counties
             </p>
             <h1 className="mt-4 font-serif text-[2.1rem] leading-[1.08] font-black tracking-tight text-[#fdfcf8] sm:text-5xl xl:text-6xl">
               Every aspirant.<br />
-              <span className="text-[#e9c767]">Every ward.</span><br />
+              <span className="text-[#D97706]">Every ward.</span><br />
               Every source.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#d7d2c4] sm:text-base">
-              The independent, source-linked record for <strong className="text-[#f5f1e6]">President, Governor, Senator,
+              The independent, source-linked record for <strong className="text-[#F8FAFC]">President, Governor, Senator,
               Woman Representative, MP and MCA</strong> — 290 constituencies, 1,450 wards. Free, non-partisan, no login.
             </p>
 
@@ -122,7 +122,7 @@ export default async function HomePage({
                 />
                 <button
                   type="submit"
-                  className="shrink-0 rounded-xl bg-[#0f3d2e] px-4 py-2.5 text-xs font-bold text-[#f5f1e6] hover:bg-[#155136] sm:text-sm"
+                  className="shrink-0 rounded-xl bg-[#1E293B] px-4 py-2.5 text-xs font-bold text-[#F8FAFC] hover:bg-[#334155] sm:text-sm"
                 >
                   Search
                 </button>
@@ -139,7 +139,7 @@ export default async function HomePage({
               </Link>
               <Link
                 href="/compare"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-4 py-2.5 text-xs font-bold text-[#f5f1e6] hover:bg-white/10 sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-4 py-2.5 text-xs font-bold text-[#F8FAFC] hover:bg-white/10 sm:text-sm"
               >
                 <Scale className="h-4 w-4" aria-hidden />
                 Compare aspirants
@@ -151,7 +151,7 @@ export default async function HomePage({
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden /> Non-partisan
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1">
-                <Scale className="h-3.5 w-3.5 text-[#e9c767]" aria-hidden /> Source-verified
+                <Scale className="h-3.5 w-3.5 text-[#D97706]" aria-hidden /> Source-verified
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1">
                 <Eye className="h-3.5 w-3.5 text-sky-300" aria-hidden /> No login, ever
@@ -161,12 +161,12 @@ export default async function HomePage({
 
           {/* Election countdown card */}
           <aside className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#e9c767]/30 bg-[#0b3325] p-5 shadow-2xl">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#D97706]/30 bg-[#0b3325] p-5 shadow-2xl">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#e9c767]">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#D97706]">
                   Countdown to 10 Aug 2027
                 </p>
-                <CalendarClock className="h-5 w-5 text-[#e9c767]" aria-hidden />
+                <CalendarClock className="h-5 w-5 text-[#D97706]" aria-hidden />
               </div>
               <div className="mt-4 flex items-end gap-3">
                 <p className="font-serif text-6xl leading-none font-black text-[#fdfcf8] tabular-nums sm:text-7xl">
@@ -209,7 +209,7 @@ export default async function HomePage({
       <section className="mx-auto max-w-6xl px-3 pb-4 sm:px-4">
         <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-[11px] leading-relaxed text-slate-600 sm:grid-cols-3 sm:p-5 sm:text-xs">
           <Method
-            icon={<FileText className="h-4 w-4 text-[#0f3d2e]" aria-hidden />}
+            icon={<FileText className="h-4 w-4 text-[#1E293B]" aria-hidden />}
             title="1 · Every claim is sourced"
             body="Track record, cases and rumours each carry a named outlet or court reference you can open and check yourself."
           />
@@ -231,8 +231,8 @@ export default async function HomePage({
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="bg-[#0f3d2e] px-2 py-3">
-      <p className="font-serif text-2xl font-black tabular-nums text-[#f5f1e6] sm:text-3xl">{value}</p>
+    <div className="bg-[#1E293B] px-2 py-3">
+      <p className="font-serif text-2xl font-black tabular-nums text-[#F8FAFC] sm:text-3xl">{value}</p>
       <p className="mt-0.5 text-[8px] font-bold uppercase leading-tight tracking-wider text-[#b9c4b8] sm:text-[9px]">
         {label}
       </p>

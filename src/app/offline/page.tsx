@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default function OfflinePage() {
   return (
     <div className="mx-auto flex max-w-lg flex-col items-center px-4 py-20 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0f3d2e]">
-        <WifiOff className="h-7 w-7 text-[#e9c767]" aria-hidden />
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1E293B]">
+        <WifiOff className="h-7 w-7 text-[#D97706]" aria-hidden />
       </div>
       <h1 className="mt-4 font-serif text-3xl font-black tracking-tight text-slate-900">
         You&apos;re offline
@@ -23,7 +23,7 @@ export default function OfflinePage() {
       </p>
       <Link
         href="/"
-        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0f3d2e] px-5 py-3 text-sm font-bold text-[#f5f1e6] hover:bg-[#155136]"
+        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#1E293B] px-5 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#334155]"
       >
         <RefreshCw className="h-4 w-4" aria-hidden />
         Retry connection

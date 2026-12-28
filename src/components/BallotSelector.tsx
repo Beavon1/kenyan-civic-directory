@@ -36,7 +36,7 @@ export default function BallotSelector({
   );
 
   const selectCls =
-    "w-full appearance-none rounded-xl border border-slate-300 bg-white py-2.5 pl-3 pr-9 text-sm font-semibold text-slate-800 outline-none focus:border-[#0f3d2e] focus:ring-2 focus:ring-[#0f3d2e]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
+    "w-full appearance-none rounded-xl border border-slate-300 bg-white py-2.5 pl-3 pr-9 text-sm font-semibold text-slate-800 outline-none focus:border-[#1E293B] focus:ring-2 focus:ring-[#1E293B]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
 
   const Wrap = ({ children }: { children: React.ReactNode }) => (
     <div className="relative">
@@ -47,11 +47,11 @@ export default function BallotSelector({
 
   return (
     <div
-      className="rounded-2xl border border-[#0f3d2e]/25 bg-white p-4 shadow-md sm:p-5"
+      className="rounded-2xl border border-[#1E293B]/25 bg-white p-4 shadow-md sm:p-5"
       role="region"
       aria-label="Choose your polling area"
     >
-      <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#0f3d2e]">
+      <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#1E293B]">
         <Vote className="h-4 w-4" aria-hidden />
         1 · Pick your polling area
       </p>

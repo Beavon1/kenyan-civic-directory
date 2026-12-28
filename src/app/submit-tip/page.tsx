@@ -38,7 +38,7 @@ export default async function SubmitTipPage({
   return (
     <div className="mx-auto max-w-6xl px-3 py-6 sm:px-4 sm:py-8">
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#0f3d2e]">
+        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#1E293B]">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Home
         </Link>
       </nav>
@@ -46,7 +46,7 @@ export default async function SubmitTipPage({
       <div className="mt-2 grid gap-6 lg:grid-cols-12">
         {/* Form */}
         <div className="lg:col-span-7">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0f3d2e]">
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1E293B]">
             Citizen desk
           </p>
           <h1 className="mt-1 font-serif text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
@@ -67,12 +67,12 @@ export default async function SubmitTipPage({
         <aside className="space-y-4 lg:col-span-5">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="flex items-center gap-2 font-serif text-base font-black text-slate-900">
-              <Inbox className="h-5 w-5 text-[#0f3d2e]" aria-hidden />
+              <Inbox className="h-5 w-5 text-[#1E293B]" aria-hidden />
               What we accept
             </h2>
             <ul className="mt-3 grid gap-2.5 text-xs leading-relaxed text-slate-700">
               <Accept
-                icon={<Megaphone className="h-4 w-4 text-[#0f3d2e]" aria-hidden />}
+                icon={<Megaphone className="h-4 w-4 text-[#1E293B]" aria-hidden />}
                 title="Daily Update"
                 body="A verifiable speech, rally, official action or interview with date, venue and a public link."
               />
@@ -94,9 +94,9 @@ export default async function SubmitTipPage({
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-[#0f3d2e]/20 bg-[#0f3d2e] p-5 text-[#f5f1e6]">
+          <div className="rounded-2xl border border-[#1E293B]/20 bg-[#1E293B] p-5 text-[#F8FAFC]">
             <h2 className="flex items-center gap-2 font-serif text-base font-black">
-              <ShieldCheck className="h-5 w-5 text-[#e9c767]" aria-hidden />
+              <ShieldCheck className="h-5 w-5 text-[#D97706]" aria-hidden />
               How we handle it
             </h2>
             <ol className="mt-3 grid list-decimal gap-1.5 pl-5 text-[11px] leading-relaxed text-[#d7d2c4]">

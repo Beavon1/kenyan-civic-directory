@@ -26,8 +26,8 @@ export default async function AdminPage() {
   if (!authed) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center px-4 py-16 text-center sm:py-24">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0f3d2e] shadow-lg">
-          <Lock className="h-7 w-7 text-[#e9c767]" aria-hidden />
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1E293B] shadow-lg">
+          <Lock className="h-7 w-7 text-[#D97706]" aria-hidden />
         </div>
         <h1 className="mt-4 font-serif text-2xl font-black tracking-tight text-slate-900">
           Moderation desk — restricted
@@ -75,7 +75,7 @@ export default async function AdminPage() {
   return (
     <div className="mx-auto max-w-6xl px-3 py-6 sm:px-4 sm:py-8">
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#0f3d2e]">
+        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#1E293B]">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Public directory
         </Link>
       </nav>

@@ -55,14 +55,14 @@ export default async function DailyFeedPage({
   return (
     <div className="mx-auto max-w-4xl px-3 py-6 sm:px-4 sm:py-8">
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#0f3d2e]">
+        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#1E293B]">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Home
         </Link>
       </nav>
 
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0f3d2e]">
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1E293B]">
             Verified activity wire
           </p>
           <h1 className="mt-1 font-serif text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
@@ -81,7 +81,7 @@ export default async function DailyFeedPage({
             id="leader"
             name="leader"
             defaultValue={leader}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-[#0f3d2e]"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-[#1E293B]"
           >
             <option value="">All leaders</option>
             {options.map((o) => (
@@ -92,7 +92,7 @@ export default async function DailyFeedPage({
           </select>
           <button
             type="submit"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#0f3d2e] text-[#f5f1e6] hover:bg-[#155136]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E293B] text-[#F8FAFC] hover:bg-[#334155]"
             aria-label="Apply filter"
           >
             <Filter className="h-4 w-4" aria-hidden />
@@ -123,8 +123,8 @@ export default async function DailyFeedPage({
                   key={a.id}
                   className="grid grid-cols-[auto_1fr] gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0f3d2e]/10">
-                    <Icon className="h-5 w-5 text-[#0f3d2e]" aria-hidden />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E293B]/10">
+                    <Icon className="h-5 w-5 text-[#1E293B]" aria-hidden />
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 text-[9px] font-black uppercase tracking-wider">
@@ -133,7 +133,7 @@ export default async function DailyFeedPage({
                       </span>
                       <Link
                         href={`/leaders/${l.slug}`}
-                        className="text-[#0f3d2e] hover:underline"
+                        className="text-[#1E293B] hover:underline"
                       >
                         {l.fullName.replace(/^(Dr|Hon)\.?\s*/, "")}
                       </Link>
@@ -152,7 +152,7 @@ export default async function DailyFeedPage({
                       href={a.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#0f3d2e] underline decoration-[#e9c767] decoration-2 underline-offset-2 hover:text-[#155136]"
+                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#1E293B] underline decoration-[#D97706] decoration-2 underline-offset-2 hover:text-[#334155]"
                     >
                       Source: {a.sourceName}
                       <ExternalLink className="h-3 w-3" aria-hidden />
@@ -168,7 +168,7 @@ export default async function DailyFeedPage({
       {filtered.length === 0 && (
         <p className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
           Nothing logged for this leader yet.{" "}
-          <Link href="/submit-tip" className="font-bold text-[#0f3d2e] hover:underline">
+          <Link href="/submit-tip" className="font-bold text-[#1E293B] hover:underline">
             Submit an update with a source
           </Link>
           .

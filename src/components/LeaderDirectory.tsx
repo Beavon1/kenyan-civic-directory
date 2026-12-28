@@ -49,7 +49,7 @@ export default async function LeaderDirectory({
     <section className="mx-auto max-w-6xl px-3 py-6 sm:px-4 sm:py-8">
       <div className="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-3">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0f3d2e]">
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1E293B]">
             {subheading}
           </p>
           <h2 className="mt-1 font-serif text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
@@ -65,7 +65,7 @@ export default async function LeaderDirectory({
         </div>
         <Link
           href="/compare"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#0f3d2e] bg-white px-3 py-2 text-xs font-bold text-[#0f3d2e] transition-colors hover:bg-[#0f3d2e] hover:text-[#f5f1e6]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-white px-3 py-2 text-xs font-bold text-[#1E293B] transition-colors hover:bg-[#1E293B] hover:text-[#F8FAFC]"
         >
           <Scale className="h-4 w-4" aria-hidden />
           Compare side-by-side

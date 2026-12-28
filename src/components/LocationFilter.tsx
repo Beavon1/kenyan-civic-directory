@@ -55,7 +55,7 @@ export default function LocationFilter({
   const hasAny = Boolean(county || seat || status || tier || constituency || ward);
 
   const selectCls =
-    "w-full appearance-none rounded-lg border border-slate-300 bg-white py-2 pl-2.5 pr-7 text-[11px] font-semibold text-slate-800 outline-none focus:border-[#0f3d2e] focus:ring-2 focus:ring-[#0f3d2e]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 sm:text-xs";
+    "w-full appearance-none rounded-lg border border-slate-300 bg-white py-2 pl-2.5 pr-7 text-[11px] font-semibold text-slate-800 outline-none focus:border-[#1E293B] focus:ring-2 focus:ring-[#1E293B]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 sm:text-xs";
 
   const SelectWrap = ({ children }: { children: React.ReactNode }) => (
     <div className="relative">
@@ -69,12 +69,12 @@ export default function LocationFilter({
 
   return (
     <div
-      className="rounded-2xl border border-[#0f3d2e]/20 bg-white p-3 shadow-sm sm:p-4"
+      className="rounded-2xl border border-[#1E293B]/20 bg-white p-3 shadow-sm sm:p-4"
       role="region"
       aria-label="Filter leaders by area, seat and status"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#0f3d2e]">
+        <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#1E293B]">
           <MapPin className="h-4 w-4" aria-hidden />
           My Ballot / My Area — filter by ward, seat &amp; status
         </p>
@@ -185,7 +185,7 @@ export default function LocationFilter({
               aria-pressed={status === v}
               onClick={() => push({ status: v })}
               className={`rounded-md px-2.5 py-1.5 transition-colors ${
-                status === v ? "bg-[#0f3d2e] text-[#f5f1e6] shadow-sm" : "hover:text-slate-900"
+                status === v ? "bg-[#1E293B] text-[#F8FAFC] shadow-sm" : "hover:text-slate-900"
               }`}
             >
               {label}
@@ -197,7 +197,7 @@ export default function LocationFilter({
         <SelectWrap>
           <select
             aria-label="Verification tier"
-            className="appearance-none rounded-lg border border-slate-300 bg-white py-1.5 pl-2.5 pr-7 text-[10px] font-bold text-slate-700 outline-none focus:border-[#0f3d2e] sm:text-[11px]"
+            className="appearance-none rounded-lg border border-slate-300 bg-white py-1.5 pl-2.5 pr-7 text-[10px] font-bold text-slate-700 outline-none focus:border-[#1E293B] sm:text-[11px]"
             value={tier}
             onChange={(e) => push({ tier: e.target.value })}
           >

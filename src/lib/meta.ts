@@ -54,7 +54,7 @@ export function bidStatusTone(status: string): string {
     case "Incumbent":
       return "bg-sky-50 text-sky-900 border-sky-300";
     case "Declared":
-      return "bg-[#0f3d2e] text-[#f5f1e6] border-[#0f3d2e]";
+      return "bg-[#1E293B] text-[#F8FAFC] border-[#1E293B]";
     case "Exploring":
     default:
       return "bg-white text-slate-700 border-slate-300";
@@ -74,7 +74,7 @@ export function initialsOf(fullName: string): string {
 }
 
 export const AVATAR_HUES = [
-  "bg-[#0f3d2e]",
+  "bg-[#1E293B]",
   "bg-[#1e3a5f]",
   "bg-[#4a2c6d]",
   "bg-[#5b3a1e]",
@@ -117,7 +117,7 @@ export const IEBC_STATUSES = [
 export function seatLevelTone(level: string): string {
   switch (level) {
     case "President":
-      return "bg-[#0f3d2e] text-[#f5f1e6] border-[#0f3d2e]";
+      return "bg-[#1E293B] text-[#F8FAFC] border-[#1E293B]";
     case "Governor":
       return "bg-emerald-800 text-white border-emerald-800";
     case "Senator":
