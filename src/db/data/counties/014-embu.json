@@ -1,0 +1,110 @@
+{
+  "county_code": "014",
+  "county_name": "Embu",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/embu/) and VotePulse 2022 winners (https://votepulse.co.ke/kenya-elections/leaders). Mbeere North MP seat fell vacant after Geoffrey Kariuki Kiringa Ruku was appointed Cabinet Secretary; Leonard Wamuthende Leo (Leo Wa Muthende, UDA) won the November 2025 by-election. Runyenjes MP Eric Muchangi Njiru Karemba joined DCP in November 2026 (Capital FM). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-014-governor-embu-cecily-mutitu-mbarire",
+      "full_name": "Cecily Mutitu Mbarire",
+      "seat_level": "governor",
+      "county": "Embu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Embu County; Gazette 9949)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/embu/"
+    },
+    {
+      "slug": "ke-014-senator-embu-alexander-munyi-mundigi",
+      "full_name": "Alexander Munyi Mundigi",
+      "seat_level": "senator",
+      "county": "Embu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "DP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Embu County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/embu/"
+    },
+    {
+      "slug": "ke-014-woman_rep-embu-pamela-njoki-njeru",
+      "full_name": "Pamela Njoki Njeru",
+      "seat_level": "woman_rep",
+      "county": "Embu",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Embu County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/embu/"
+    },
+    {
+      "slug": "ke-014-mp-manyatta-john-gitonga-mwaniki-mukunji",
+      "full_name": "John Gitonga Mwaniki Mukunji",
+      "seat_level": "mp",
+      "county": "Embu",
+      "constituency": "Manyatta",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Embu County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/embu/"
+    },
+    {
+      "slug": "ke-014-mp-mbeere-north-leo-wa-muthende",
+      "full_name": "Leo Wa Muthende",
+      "seat_level": "mp",
+      "county": "Embu",
+      "constituency": "Mbeere North",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "office_start_year": "2025",
+      "source_name": "Mzalendo constituency profile (Mbeere North; 2025 by-election winner)",
+      "source_url": "https://mzalendo.com/research-and-knowledge/constituencies/mbeere-north/",
+      "bio_summary": "Leonard Wamuthende Leo (Leo Wa Muthende) is the incumbent MP for Mbeere North (UDA), elected in the November 2025 by-election succeeding Geoffrey Ruku."
+    },
+    {
+      "slug": "ke-014-mp-mbeere-south-nebart-bernard-muriuki",
+      "full_name": "Nebart Bernard Muriuki",
+      "seat_level": "mp",
+      "county": "Embu",
+      "constituency": "Mbeere South",
+      "ward": null,
+      "party_or_movement": "Independent",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Embu County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/embu/"
+    },
+    {
+      "slug": "ke-014-mp-runyenjes-eric-muchangi-njiru-karemba",
+      "full_name": "Eric Muchangi Njiru Karemba",
+      "seat_level": "mp",
+      "county": "Embu",
+      "constituency": "Runyenjes",
+      "ward": null,
+      "party_or_movement": "DCP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Embu County; Gazette 9950; DCP defection Nov 2026)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/embu/"
+    },
+    {
+      "slug": "ke-014-mca-embu-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Embu",
+      "constituency": null,
+      "ward": "All 20 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}

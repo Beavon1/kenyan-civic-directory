@@ -1,0 +1,122 @@
+{
+  "county_code": "018",
+  "county_name": "Nyandarua",
+  "term": "2022-2027",
+  "coverage_status": "partial",
+  "last_verified_date": "2026-12-28",
+  "source_note": "Incumbents cross-checked against Mzalendo county performance profile (https://mzalendo.com/mps-performance/counties/nyandarua/), VotePulse 2022 winners (https://votepulse.co.ke/kenya-elections/leaders), and Parliament of Kenya. Governor Kiarie Moses Ndirangu Badilisha defected from UDA to DCP in July 2026 (https://capitalfm.africa/nyandarua-governor-badilisha-dumps-uda-for-gachaguas-dcp/). Ol Kalou MP David Njuguna Kiaraho passed away in March 2026; Sammy Douglas Waweru Kamau (DCP) won the 16 July 2026 by-election and was sworn in later that month (https://www.parliament.go.ke/node/26164). Ward MCAs remain pending_gazette_import; aspirants_2027 is empty.",
+  "leaders": [
+    {
+      "slug": "ke-018-governor-nyandarua-moses-ndirangu-badilisha-kiarie",
+      "full_name": "Moses Ndirangu Badilisha Kiarie",
+      "seat_level": "governor",
+      "county": "Nyandarua",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "DCP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyandarua County; Gazette 9949; DCP defection Jul 2026)",
+      "source_url": "https://capitalfm.africa/nyandarua-governor-badilisha-dumps-uda-for-gachaguas-dcp/"
+    },
+    {
+      "slug": "ke-018-senator-nyandarua-john-methu-muhia",
+      "full_name": "John Methu Muhia",
+      "seat_level": "senator",
+      "county": "Nyandarua",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyandarua County; Gazette 9955)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyandarua/"
+    },
+    {
+      "slug": "ke-018-woman_rep-nyandarua-faith-wairimu-gitau",
+      "full_name": "Faith Wairimu Gitau",
+      "seat_level": "woman_rep",
+      "county": "Nyandarua",
+      "constituency": null,
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyandarua County; Gazette 9951)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyandarua/"
+    },
+    {
+      "slug": "ke-018-mp-kinangop-zachary-kwenya-thuku",
+      "full_name": "Zachary Kwenya Thuku",
+      "seat_level": "mp",
+      "county": "Nyandarua",
+      "constituency": "Kinangop",
+      "ward": null,
+      "party_or_movement": "JP",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyandarua County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyandarua/"
+    },
+    {
+      "slug": "ke-018-mp-kipipiri-wanjiku-muhia",
+      "full_name": "Wanjiku Muhia",
+      "seat_level": "mp",
+      "county": "Nyandarua",
+      "constituency": "Kipipiri",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyandarua County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyandarua/"
+    },
+    {
+      "slug": "ke-018-mp-ndaragwa-george-gachagua",
+      "full_name": "George Gachagua",
+      "seat_level": "mp",
+      "county": "Nyandarua",
+      "constituency": "Ndaragwa",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyandarua County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyandarua/"
+    },
+    {
+      "slug": "ke-018-mp-ol-joro-orok-michael-mwangi-muchira",
+      "full_name": "Michael Mwangi Muchira",
+      "seat_level": "mp",
+      "county": "Nyandarua",
+      "constituency": "Ol Joro Orok",
+      "ward": null,
+      "party_or_movement": "UDA",
+      "term_status": "incumbent",
+      "source_name": "Mzalendo county profile (Nyandarua County; Gazette 9950)",
+      "source_url": "https://mzalendo.com/mps-performance/counties/nyandarua/"
+    },
+    {
+      "slug": "ke-018-mp-ol-kalou-sammy-douglas-waweru-kamau",
+      "full_name": "Sammy Douglas Waweru Kamau",
+      "seat_level": "mp",
+      "county": "Nyandarua",
+      "constituency": "Ol Kalou",
+      "ward": null,
+      "party_or_movement": "DCP",
+      "term_status": "incumbent",
+      "office_start_year": "2026",
+      "source_name": "Parliament of Kenya (Swearing-in of Ol Kalou MP, 31 July 2026)",
+      "source_url": "https://www.parliament.go.ke/node/26164",
+      "bio_summary": "Sammy Douglas Waweru Kamau is the incumbent MP for Ol Kalou (DCP), elected in the 16 July 2026 by-election following the death of David Njuguna Kiaraho."
+    },
+    {
+      "slug": "ke-018-mca-nyandarua-pending-gazette-import",
+      "full_name": null,
+      "seat_level": "mca",
+      "county": "Nyandarua",
+      "constituency": null,
+      "ward": "All 25 wards (pending full gazette verification)",
+      "party_or_movement": null,
+      "term_status": "incumbent",
+      "verification_status": "pending_gazette_import",
+      "source_name": "IEBC Gazette (ward results pending import)",
+      "source_url": "https://www.iebc.or.ke"
+    }
+  ],
+  "aspirants_2027": []
+}
